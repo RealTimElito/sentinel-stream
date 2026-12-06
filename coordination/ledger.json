@@ -1,0 +1,213 @@
+{
+  "ledger_version": 1,
+  "updated_at": "2026-12-06T16:02:54+0100",
+  "repo": "https://github.com/RealTimElito/sentinel-stream",
+  "workspace": "/home/tim/gigglebyte/sentinel-stream",
+  "worktree": "/mnt/8TB1/tim/gigglebyte/sentinel-stream",
+  "branch": "main",
+  "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+  "plan_reference_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+  "comparison": {
+    "ahead_of_plan_sha": 0,
+    "behind_plan_sha": 0,
+    "commits_since_plan_sha": [],
+    "origin_head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+    "working_tree_at_start": "clean",
+    "working_tree_after_w00": "untracked coordination/ only",
+    "other_worktrees": [],
+    "other_branches": [],
+    "open_pull_requests": [],
+    "open_issues": [],
+    "ci": {
+      "authenticated_account": "RealTimElito",
+      "writes_performed": false,
+      "latest_run": {
+        "id": 34642070016,
+        "conclusion": "success",
+        "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+        "jobs": ["test:success", "lint:success"],
+        "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/34642070016"
+      }
+    }
+  },
+  "plan": {
+    "filename": "Open-World Anomaly Detection for Acoustic Safety.pdf",
+    "path": "/home/tim/.cursor/projects/home-tim-gigglebyte-sentinel-stream/uploads/06953e44-fa04-4306-9e6b-daba6ff8692b/Open-World Anomaly Detection for Acoustic Safety.pdf",
+    "sha256": "14154ead0ba57bd590f48ee99c1cb6d6c489264aa5dfa36e90af658b5fee6565",
+    "pages": 2,
+    "kind": "SafeReaction master's thesis opportunity (acoustic anomaly detection, spring 2027)",
+    "work_item_ids_extracted": [],
+    "dependency_graph": {},
+    "shared_contracts_named": [],
+    "acceptance_tests_named": [],
+    "authorization_limits_named": [],
+    "concurrency_cap_named": null,
+    "numeric_gates_named": [],
+    "engineering_plan_present": false
+  },
+  "stale_assumptions": [
+    {
+      "assumption": "The attached PDF is a Sentinel-Stream v1.0 development plan with work items after W00.",
+      "corrected_fact": "It is a two-page thesis call with no work-item IDs, contracts, acceptance tests, authorization limits, concurrency cap, or numeric gates."
+    },
+    {
+      "assumption": "HEAD may have moved on since 30533d27aeaeb1d0095987e5a3ad36ab4df3cd81.",
+      "corrected_fact": "Local main, origin/main, and origin HEAD are that SHA. git diff against it is empty."
+    },
+    {
+      "assumption": "The repository implements acoustic open-world anomaly detection.",
+      "corrected_fact": "At this SHA it is network-flow TGN detection (Redis Streams, FastAPI, React), version 0.1.0 beta."
+    },
+    {
+      "assumption": "Durable processing is Redis to PostgreSQL.",
+      "corrected_fact": "Compose has Redis 7 with AOF only. No Postgres service, schema, or client exists."
+    },
+    {
+      "assumption": "Detection, reliability, or availability targets are already met.",
+      "corrected_fact": "The PDF states no numeric targets. This baseline did not measure any."
+    }
+  ],
+  "contract_revision": {
+    "id": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory",
+    "kind": "repository interface inventory; the plan named no contracts",
+    "snapshot_dir": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory",
+    "manifest": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/MANIFEST.sha256",
+    "authorizes_edits": false
+  },
+  "single_owner_shared_paths": [
+    "src/inference/api.py",
+    "src/ingestion/capture.py",
+    "src/ingestion/redis_buffer.py",
+    "src/ml/tgn_model.py",
+    "src/ml/graph_construction.py",
+    "src/ml/explainability.py",
+    "src/utils/feature_engineering.py",
+    "configs/inference_config.yaml",
+    "configs/tgn_config.yaml",
+    "docker-compose.yml",
+    "Dockerfile.api",
+    "dashboard/src/App.js",
+    "dashboard/nginx.conf",
+    "dashboard/Dockerfile",
+    "dashboard/package.json",
+    ".github/workflows/ci.yml",
+    "pyproject.toml",
+    "requirements.txt",
+    "requirements-ci.txt",
+    "Makefile"
+  ],
+  "checks": [
+    {
+      "name": "git baseline",
+      "command": "git status; git rev-parse HEAD; git ls-remote origin HEAD; git worktree list; git branch -a",
+      "exit_code": 0,
+      "summary": "Clean main at the plan SHA. One worktree. No other branches."
+    },
+    {
+      "name": "github read-only",
+      "command": "gh pr list; gh issue list; gh run list --repo RealTimElito/sentinel-stream",
+      "exit_code": 0,
+      "summary": "No PRs, no issues. CI run 34642070016 success on this SHA."
+    },
+    {
+      "name": "pytest",
+      "command": "TORCH_DEVICE=cpu PYTHONPATH=. venv/bin/pytest tests/ -v --cov=src --cov-report=term-missing --cov-report=xml:/tmp/sentinel-w00-coverage.xml",
+      "exit_code": 0,
+      "summary": "11 passed, 2 warnings, 52% line coverage. Python 3.12.12 venv (CI specifies 3.9, which is not installed)."
+    },
+    {
+      "name": "black",
+      "command": "venv/bin/black --check src/ scripts/ tests/",
+      "exit_code": 1,
+      "summary": "Pre-existing tool drift with black 26.12.0 on tests/test_api.py. GitHub lint on this SHA succeeded. Not a source change.",
+      "classification": "pre-existing tool-version failure"
+    },
+    {
+      "name": "flake8",
+      "command": "venv/bin/flake8 src/ scripts/ tests/ --max-line-length=100 --ignore=E203,W503",
+      "exit_code": 1,
+      "summary": "Pre-existing tool drift: E226 at scripts/prepare_dataset.py:448, scripts/prepare_dataset.py:481, src/ml/training.py:82, src/ml/training.py:130. GitHub lint on this SHA succeeded.",
+      "classification": "pre-existing tool-version failure"
+    },
+    {
+      "name": "mypy",
+      "command": "venv/bin/mypy src/ --ignore-missing-imports",
+      "exit_code": 1,
+      "summary": "27 errors in 5 files. mypy 2.4.1 also rejects pyproject python_version 3.9. CI ignores this step with || true.",
+      "classification": "pre-existing; non-blocking in CI"
+    },
+    {
+      "name": "dashboard build",
+      "command": "npm install && npm run build",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "summary": "Compiled. main.1fd41d39.js 149.04 kB gzip. Generated package-lock.json removed after the build."
+    },
+    {
+      "name": "documented compose up",
+      "command": "make docker-up",
+      "exit_code": null,
+      "summary": "Skipped. Publishes host ports 6379, 8000, and 3000. Port 8000 is reserved for the OFC backend.",
+      "classification": "skipped"
+    },
+    {
+      "name": "isolated compose smoke",
+      "command": "docker compose -p sentinel-w00-smoke -f docker-compose.yml -f /tmp/sentinel-w00-compose.override.yml up -d --build",
+      "exit_code": 0,
+      "summary": "No host ports published. Redis PONG. /health healthy, model_trained true, redis_connected true. /demo/predict HTTP 200 anomaly_score 0.999652624130249 is_anomaly true on synthetic flows. Dashboard HTML served on container port 3000. Torn down with down -v --rmi local, exit 0. Not a detection-quality measurement.",
+      "follow_up_command": "docker compose -p sentinel-w00-smoke -f docker-compose.yml -f /tmp/sentinel-w00-compose.override.yml down -v --rmi local",
+      "follow_up_exit_code": 0
+    }
+  ],
+  "work_items": [
+    {
+      "id": "W00",
+      "title": "Baseline inspection",
+      "objective": "Inspect main against the plan SHA, run supported checks, freeze a contract snapshot, and write this ledger. Do not implement features.",
+      "dependencies": [],
+      "worker": "W00 baseline worker",
+      "lease": {"owner": null, "expiry": null},
+      "base_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+      "candidate_sha": null,
+      "write_scope": ["coordination/"],
+      "budget": null,
+      "state": "accepted",
+      "acceptance_scope": "baseline inspection only",
+      "evidence": [
+        "coordination/LEDGER.md",
+        "coordination/ledger.json",
+        "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/"
+      ],
+      "review_findings": [],
+      "blockers": [
+        "Attached PDF contains no implementable work breakdown. Later items cannot be extracted or dispatched."
+      ]
+    }
+  ],
+  "eligible_dispatch_order": [],
+  "worker_packets": [],
+  "recommended_concurrent_workers": 0,
+  "budget": {
+    "quote": "SafeReaction will therefore reward particularly well-executed thesis projects with SEK 30,000–50,000, based on the quality of the work, the technical contribution and its potential value for SafeReaction’s continued development.",
+    "engineering_budget_stated": false,
+    "remaining_stated": null
+  },
+  "next_gate": "Obtain a development plan that lists work-item IDs, dependencies, shared contracts, acceptance tests, authorization limits, and measured detection, reliability, and availability targets before any implementation worker is dispatched.",
+  "unmeasured": [
+    "Numeric detection, reliability, and availability targets (absent from the PDF; not measured).",
+    "Python 3.9 CI toolchain (not installed; tests ran on Python 3.12.12).",
+    "Exact black, flake8, and mypy versions that GitHub Actions resolved on 2026-09-11 (workflow does not pin them).",
+    "Host-published Compose ports (intentionally not bound).",
+    "Live capture, pilot, and production (not started).",
+    "PostgreSQL durability (no Postgres in the repo).",
+    "Acoustic or SafeReaction datasets (not in this repo; not downloaded)."
+  ],
+  "operating_limits": [
+    "No commit, push, or pull request.",
+    "No GitHub writes.",
+    "No live capture, pilot, or production.",
+    "Fixtures and files already on disk only.",
+    "No secrets in commits.",
+    "Do not reset or overwrite another worker branch."
+  ]
+}
