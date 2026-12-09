@@ -1,4 +1,6 @@
 # Core Dependencies
+# GitHub Actions installs the CPU wheel before requirements-ci.txt.
+# See .github/workflows/ci.yml and deploy/CI.md.
 torch>=2.0.0
 torch-geometric>=2.3.0
 numpy>=1.24.0

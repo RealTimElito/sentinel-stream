@@ -3,16 +3,28 @@
 from __future__ import annotations
 
 import asyncio
+import copy
 import logging
 import os
+import time
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
 import torch
+import uvicorn
 import yaml
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import (
+    Depends,
+    FastAPI,
+    HTTPException,
+    WebSocket,
+    WebSocketDisconnect,
+    WebSocketException,
+)
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from starlette import status
 
 from ..ml.explainability import TGNExplainer
 from ..ml.graph_construction import (
@@ -21,6 +33,12 @@ from ..ml.graph_construction import (
 )
 from ..ml.tgn_model import TemporalGraphNetwork
 from ..utils.feature_engineering import extract_flow_features
+from ..export.routes import router as siem_router
+from .analyst import router as analyst_router
+from .auth import Principal, principal_from_websocket, require, scoring_socket_allowed
+from ..pipeline.worker import run_production_profile_worker
+from .checkpoint import SCORER_MODEL_CONFIG, load_into
+from .readiness import FEATURE_VERSION, decide
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -33,7 +51,10 @@ async def lifespan(_: FastAPI):
     global inference_service
     try:
         inference_service = InferenceService()
-        if inference_service.redis_buffer is not None:
+        start_worker = inference_service.redis_buffer is not None
+        if os.environ.get("SENTINEL_PROFILE") == "production":
+            start_worker = True
+        if start_worker:
             asyncio.create_task(inference_service.process_redis_stream())
         logger.info("Inference service started")
     except Exception as exc:  # noqa: BLE001
@@ -57,6 +78,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(analyst_router)
+app.include_router(siem_router)
+
 
 class FlowData(BaseModel):
     src_ip: str
@@ -76,21 +100,47 @@ class PredictionResponse(BaseModel):
     topology: Optional[Dict[str, Any]] = None
 
 
+@dataclass
+class _ReadinessSnapshot:
+    state_dict: Dict[str, torch.Tensor]
+    manifest: Optional[Dict[str, Any]]
+    production_ready: bool
+    demo_compatible: bool
+    model_trained: bool
+    readiness_reason: str
+
+
 class InferenceService:
     """Inference service for real-time predictions."""
 
-    def __init__(self, config_path: str = "configs/inference_config.yaml"):
+    def __init__(
+        self,
+        config_path: str = "configs/inference_config.yaml",
+        *,
+        feature_version: Optional[str] = None,
+        allow_test_approval: bool = False,
+    ):
         with open(config_path, "r", encoding="utf-8") as handle:
             self.config = yaml.safe_load(handle)
 
         self.device = torch.device(self.config["model"].get("device", "cpu"))
         self.model_trained = False
+        self.production_ready = False
+        self.demo_compatible = False
+        self.manifest: Optional[Dict[str, Any]] = None
+        self.readiness_reason = "checkpoint_missing"
+        self._allow_test_approval = allow_test_approval is True
+        selected = FEATURE_VERSION if feature_version is None else feature_version
+        self._expected_feature_version = (
+            selected if isinstance(selected, str) and selected.strip() else None
+        )
+        self._rollback_snapshot: Optional[_ReadinessSnapshot] = None
+        self.threshold = float(self.config["model"]["threshold"])
         self.model = self._load_model()
         self.model.eval()
         self.graph_builder = NetworkGraphBuilder(
             time_window=self.config.get("data", {}).get("time_window", 60.0)
         )
-        self.threshold = float(self.config["model"]["threshold"])
         self.redis_buffer = None
         self._init_redis()
 
@@ -100,6 +150,7 @@ class InferenceService:
             logger.info("Redis stream consumer disabled by config")
             return
         try:
+            # Deferred: a missing Redis client must not prevent this module from importing.
             from ..ingestion.redis_buffer import RedisBuffer
 
             self.redis_buffer = RedisBuffer(
@@ -115,34 +166,76 @@ class InferenceService:
         model_path = os.getenv(
             "MODEL_PATH", self.config["model"].get("path", "./models/tgn_model.pt")
         )
-        model = TemporalGraphNetwork(
-            node_dim=64,
-            edge_dim=32,
-            time_dim=16,
-            memory_dim=64,
-            message_dim=64,
-            num_layers=2,
-            num_heads=4,
-            dropout=0.1,
-        )
+        model = TemporalGraphNetwork(**SCORER_MODEL_CONFIG)
+        self.model = model.to(self.device)
+        self._apply_checkpoint(model_path)
+        return self.model
 
-        if os.path.isfile(model_path):
-            checkpoint = torch.load(model_path, map_location=self.device, weights_only=False)
-            state = (
-                checkpoint["model_state_dict"]
-                if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint
-                else checkpoint
-            )
-            model.load_state_dict(state)
-            self.model_trained = True
-            logger.info("Model loaded from %s", model_path)
-        else:
+    def _apply_checkpoint(self, path: str) -> None:
+        loaded = load_into(self.model, path)
+        ready, reason = decide(
+            loaded,
+            expected_feature_version=self._expected_feature_version,
+            allow_test_approval=self._allow_test_approval,
+        )
+        self.manifest = loaded.manifest
+        self.demo_compatible = loaded.weights_loaded
+        self.model_trained = loaded.weights_loaded
+        self.production_ready = ready
+        self.readiness_reason = reason
+        if loaded.status == "missing":
             logger.warning(
                 "Model file not found at %s; using randomly initialized weights. "
                 "Run: python scripts/create_demo_model.py",
-                model_path,
+                path,
             )
-        return model.to(self.device)
+        elif self.production_ready:
+            logger.info("Production checkpoint loaded from %s", path)
+        else:
+            logger.warning("Checkpoint at %s is not production ready (%s)", path, reason)
+
+    def activate(self, checkpoint_path: str) -> bool:
+        """Replace the loaded checkpoint and return the new production_ready value."""
+        self._rollback_snapshot = self._capture_snapshot()
+        self._apply_checkpoint(checkpoint_path)
+        self.model.eval()
+        return self.production_ready
+
+    def rollback(self) -> bool:
+        """Restore the checkpoint captured by the previous activate call."""
+        snapshot = self._rollback_snapshot
+        if snapshot is None:
+            raise RuntimeError("no readiness snapshot to restore")
+        self._rollback_snapshot = None
+        self.model.load_state_dict(snapshot.state_dict)
+        self.model.eval()
+        self.manifest = snapshot.manifest
+        self.production_ready = snapshot.production_ready
+        self.demo_compatible = snapshot.demo_compatible
+        self.model_trained = snapshot.model_trained
+        self.readiness_reason = snapshot.readiness_reason
+        return self.production_ready
+
+    def _capture_snapshot(self) -> _ReadinessSnapshot:
+        return _ReadinessSnapshot(
+            state_dict={
+                key: value.detach().clone() for key, value in self.model.state_dict().items()
+            },
+            manifest=copy.deepcopy(self.manifest),
+            production_ready=self.production_ready,
+            demo_compatible=self.demo_compatible,
+            model_trained=self.model_trained,
+            readiness_reason=self.readiness_reason,
+        )
+
+    def _decision_threshold(self) -> float:
+        if self.production_ready and isinstance(self.manifest, dict):
+            thresholds = self.manifest.get("thresholds")
+            if isinstance(thresholds, dict) and "decision_threshold" in thresholds:
+                value = thresholds["decision_threshold"]
+                if not isinstance(value, bool) and isinstance(value, (int, float)):
+                    return float(value)
+        return float(self.threshold)
 
     def _flows_to_dicts(self, flows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         normalized = []
@@ -204,7 +297,7 @@ class InferenceService:
             predictions, _ = self.model(graph)
             avg_score = float(torch.sigmoid(predictions.mean()).item())
 
-        is_anomaly = avg_score > self.threshold
+        is_anomaly = avg_score > self._decision_threshold()
         result: Dict[str, Any] = {
             "anomaly_score": avg_score,
             "is_anomaly": is_anomaly,
@@ -226,6 +319,9 @@ class InferenceService:
         return result
 
     async def process_redis_stream(self) -> None:
+        if os.environ.get("SENTINEL_PROFILE") == "production":
+            await run_production_profile_worker(self)
+            return
         if self.redis_buffer is None:
             return
 
@@ -273,6 +369,17 @@ class InferenceService:
                 await asyncio.sleep(1)
 
 
+def _production_declined(service: InferenceService) -> HTTPException:
+    return HTTPException(
+        status_code=503,
+        detail={
+            "error": "production_scoring_declined",
+            "production_ready": False,
+            "reason": service.readiness_reason,
+        },
+    )
+
+
 @app.get("/")
 async def root() -> Dict[str, str]:
     return {"message": "Sentinel-Stream Inference API", "status": "running"}
@@ -287,13 +394,21 @@ async def health() -> Dict[str, Any]:
         "redis_connected": bool(
             inference_service.redis_buffer is not None if inference_service else False
         ),
+        "production_ready": bool(
+            inference_service.production_ready if inference_service else False
+        ),
     }
 
 
 @app.post("/predict", response_model=PredictionResponse)
-async def predict(flows: List[FlowData]) -> PredictionResponse:
+async def predict(
+    flows: List[FlowData],
+    _: Principal = Depends(require("act")),
+) -> PredictionResponse:
     if inference_service is None:
         raise HTTPException(status_code=503, detail="Inference service not initialized")
+    if not inference_service.production_ready:
+        raise _production_declined(inference_service)
     flows_dict = [flow.model_dump() for flow in flows]
     try:
         result = inference_service.predict(flows_dict)
@@ -308,7 +423,15 @@ async def demo_predict() -> PredictionResponse:
     """Score a small synthetic flow batch (useful for dashboard smoke tests)."""
     if inference_service is None:
         raise HTTPException(status_code=503, detail="Inference service not initialized")
-    import time
+    if not inference_service.demo_compatible:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "error": "demo_scoring_unavailable",
+                "production_ready": False,
+                "reason": inference_service.readiness_reason,
+            },
+        )
 
     now = time.time()
     flows = [
@@ -345,6 +468,9 @@ async def demo_predict() -> PredictionResponse:
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket) -> None:
+    principal = principal_from_websocket(websocket)
+    if not scoring_socket_allowed(principal):
+        raise WebSocketException(code=status.WS_1008_POLICY_VIOLATION, reason="unauthorized")
     await websocket.accept()
     try:
         while True:
@@ -352,11 +478,20 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
             if inference_service is None:
                 await websocket.send_json({"error": "Inference service not initialized"})
                 continue
-            if "flows" in data:
-                result = inference_service.predict(data["flows"])
-                await websocket.send_json(result)
-            else:
+            if "flows" not in data:
                 await websocket.send_json({"error": "Invalid request format"})
+                continue
+            if not inference_service.production_ready:
+                await websocket.send_json(
+                    {
+                        "error": "production_scoring_declined",
+                        "production_ready": False,
+                        "reason": inference_service.readiness_reason,
+                    }
+                )
+                continue
+            result = inference_service.predict(data["flows"])
+            await websocket.send_json(result)
     except WebSocketDisconnect:
         logger.info("WebSocket disconnected")
     except Exception as exc:  # noqa: BLE001
@@ -365,8 +500,6 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
 
 
 if __name__ == "__main__":
-    import uvicorn
-
     with open("configs/inference_config.yaml", "r", encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
     server_config = config["server"]

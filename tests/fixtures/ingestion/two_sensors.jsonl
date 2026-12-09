@@ -1,0 +1,4 @@
+{"fixture_id":"two-sensors","input_class":"synthetic_fixture","source_id":"flow_metadata","sensor_id":"sensor-unused"}
+{"record_id":"a1","sensor_id":"sensor-a","event_timestamp":"1700000200","src_ip":"10.4.0.1","dst_ip":"10.4.0.2","src_port":10,"dst_port":20,"protocol":6,"packet_size":80}
+{"record_id":"b1","sensor_id":"sensor-b","event_timestamp":"1700000201","src_ip":"10.5.0.1","dst_ip":"10.5.0.2","src_port":11,"dst_port":21,"protocol":17,"packet_size":90}
+{"record_id":"a-bad","sensor_id":"sensor-a","event_timestamp":"1700000202","src_ip":"10.4.0.3","dst_ip":"not-an-ip","src_port":12,"dst_port":22,"protocol":6,"packet_size":70}

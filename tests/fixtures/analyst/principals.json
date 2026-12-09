@@ -1,0 +1,15 @@
+{
+  "input_class": "synthetic_fixture",
+  "principals": [
+    {
+      "principal_id": "fixture-analyst",
+      "role": "analyst",
+      "token": "fixture-analyst-token"
+    },
+    {
+      "principal_id": "fixture-viewer",
+      "role": "viewer",
+      "token": "fixture-viewer-token"
+    }
+  ]
+}

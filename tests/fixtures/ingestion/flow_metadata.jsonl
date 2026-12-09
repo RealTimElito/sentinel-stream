@@ -1,0 +1,2 @@
+{"fixture_id":"flow-metadata-ok","input_class":"synthetic_fixture","source_id":"flow_metadata","sensor_id":"sensor-flow-1"}
+{"record_id":"flow-1","event_timestamp":"1700000100.5","src_ip":"10.3.0.1","dst_ip":"10.3.0.2","src_port":1234,"dst_port":53,"protocol":17,"packet_size":96,"duration":0.5,"total_bytes":96}

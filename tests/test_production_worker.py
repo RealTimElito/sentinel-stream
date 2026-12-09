@@ -1,0 +1,200 @@
+"""Production profile rejects the demo checkpoint and does not score it.
+
+The fixture checkpoint stays checkpoint_demo_only. production_ready stays
+false. Ordering of predict, commit, and ACK is checked with a stand-in
+service, not by relabeling the fixture checkpoint.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from src.pipeline.scored_path import load_fixture_service, write_fixture_inference_config
+from src.pipeline.worker import (
+    ProductionCheckpointRejected,
+    production_decision,
+    run_production_scored_batch,
+)
+from src.processing.schema import canonical_event_id
+
+os.environ.setdefault("TORCH_DEVICE", "cpu")
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = Path(os.environ.get("W08_MODEL_PATH", str(ROOT / "models" / "tgn_model.pt")))
+DURABLE_EVENTS = ROOT / "tests" / "fixtures" / "durable" / "events.json"
+DOCUMENTED_COMMAND = "python -m uvicorn src.inference.api:app --host 0.0.0.0 --port 8000"
+
+
+def _sealed_event() -> dict:
+    document = json.loads(DURABLE_EVENTS.read_text(encoding="utf-8"))
+    body = dict(document["basic"][0])
+    body.pop("event_id", None)
+    body["event_id"] = canonical_event_id(body)
+    return body
+
+
+class _ReadyService:
+    production_ready = True
+    readiness_reason = "ready"
+    manifest = {"provenance": {"demo_only": False}}
+
+    def __init__(self, order: list[str]) -> None:
+        self.order = order
+        self.flows: list[dict] = []
+
+    def predict(self, flows: list[dict]) -> dict:
+        self.order.append("predict")
+        self.flows.extend(flows)
+        return {"anomaly_score": 0.2, "is_anomaly": False}
+
+
+class _Store:
+    def __init__(self, order: list[str]) -> None:
+        self.order = order
+
+    def begin_attempt(self, **_kwargs: object) -> int:
+        self.order.append("begin")
+        return 1
+
+    def identity_exists(self, _parsed: object) -> bool:
+        self.order.append("exists")
+        return False
+
+    def commit(self, _parsed: object, _stream_id: str) -> bool:
+        self.order.append("commit")
+        return True
+
+
+class _Buffer:
+    def __init__(self, order: list[str], event: dict) -> None:
+        self.order = order
+        self.event = event
+        self.sent = False
+
+    def ensure_consumer_group(self, _group: str) -> None:
+        return None
+
+    def read_pending(self, *_args: object, **_kwargs: object) -> list:
+        return []
+
+    def claim_stale(self, *_args: object, **_kwargs: object) -> list:
+        return []
+
+    def read_new(self, *_args: object, **_kwargs: object) -> list:
+        if self.sent:
+            return []
+        self.sent = True
+        return [{"id": "1-0", "fields": {"event_json": json.dumps(self.event)}}]
+
+    def acknowledge_result(self, _group: str, message_id: str) -> int:
+        self.order.append("ack")
+        assert message_id == "1-0"
+        return 1
+
+
+class _Explode:
+    def __getattr__(self, name: str) -> object:
+        raise AssertionError(f"production path touched {name}")
+
+
+def test_documented_command_is_the_production_profile() -> None:
+    compose = (ROOT / "deploy" / "docker-compose.prod.yml").read_text(encoding="utf-8")
+    document = (ROOT / "deploy" / "CI.md").read_text(encoding="utf-8")
+    assert DOCUMENTED_COMMAND in document
+    assert "SENTINEL_PROFILE: production" in compose
+    assert "src.inference.api:app" in compose
+    assert "8000:8000" not in compose
+    assert "6379:6379" not in compose
+    assert "3000:3000" not in compose
+    assert "8443:8443" not in compose
+
+
+def test_demo_checkpoint_is_rejected_before_scoring(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if not MODEL.is_file():
+        raise RuntimeError(f"fixture checkpoint is missing: {MODEL}")
+    config = write_fixture_inference_config(tmp_path, MODEL)
+    service = load_fixture_service(config)
+    assert service.production_ready is False
+    assert service.readiness_reason == "checkpoint_demo_only"
+    calls = {"n": 0}
+
+    def _count(_module: object, _inputs: object, _output: object) -> None:
+        calls["n"] += 1
+
+    hook = service.model.register_forward_hook(_count)
+    try:
+        with pytest.raises(ProductionCheckpointRejected) as refused:
+            run_production_scored_batch(_Explode(), _Explode(), service)
+        assert refused.value.reason == "checkpoint_demo_only"
+        decision = production_decision(service)
+        assert decision["profile"] == "production"
+        assert decision["uses_scored_path"] is True
+        assert decision["allowed"] is False
+        assert decision["scored"] is False
+        assert decision["predict_calls"] == 0
+        assert decision["production_ready"] is False
+        assert decision["readiness_reason"] == "checkpoint_demo_only"
+        assert service.production_ready is False
+
+        monkeypatch.setenv("SENTINEL_PROFILE", "production")
+        service.redis_buffer = _Explode()
+
+        async def _run() -> None:
+            task = asyncio.create_task(service.process_redis_stream())
+            for _ in range(50):
+                if getattr(service, "production_worker_decision", None):
+                    break
+                await asyncio.sleep(0.05)
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+
+        asyncio.run(_run())
+    finally:
+        hook.remove()
+
+    assert calls["n"] == 0
+    recorded = service.production_worker_decision
+    assert recorded["scored"] is False
+    assert recorded["production_ready"] is False
+    assert recorded["readiness_reason"] == "checkpoint_demo_only"
+
+
+def test_demo_only_manifest_is_not_scored_when_flag_is_set() -> None:
+    class _Mislabeled:
+        production_ready = True
+        readiness_reason = "ready"
+        manifest = {"provenance": {"demo_only": True}}
+
+        def predict(self, _flows: list[dict]) -> dict:
+            raise AssertionError("scored a demo_only manifest")
+
+    service = _Mislabeled()
+    decision = production_decision(service)
+    assert decision["scored"] is False
+    assert decision["allowed"] is False
+    assert decision["readiness_reason"] == "checkpoint_demo_only"
+    assert service.production_ready is True
+    with pytest.raises(ProductionCheckpointRejected):
+        run_production_scored_batch(_Explode(), _Explode(), service)
+
+
+def test_ready_standin_predicts_before_commit_then_acks() -> None:
+    order: list[str] = []
+    service = _ReadyService(order)
+    event = _sealed_event()
+    result = run_production_scored_batch(_Buffer(order, event), _Store(order), service)
+    assert result["scored"] is True
+    assert result["predict_calls"] == 1
+    assert result["acked"] == 1
+    assert result["production_ready"] is True
+    assert service.flows[0]["src_ip"] == event["src_ip"]
+    assert order == ["begin", "exists", "predict", "commit", "ack"]

@@ -1,5 +1,9 @@
 # Dataset Preparation Guide
 
+Fixture qualification writes lineage, a comparison report, and checkpoint metadata under `eval/`. That output uses synthetic fixtures only. It does not measure the release scorecard. Recall at least 95 percent, precision at least 90 percent, and false positives at most 1 percent stay open until approved held-out data exists. Files under `data/raw/` are not that held-out set, including any CIC-IDS2017 names left from an earlier local copy. `scripts/download_dataset.py` is not part of fixture qualification and must not be run to produce a quality claim.
+
+Feature processing version `sentinel.features.v1` is `extract_flow_features` plus normalization statistics fit on the training split only. The qualification split holds out whole capture environments, then splits the remaining rows by time, and only then fits. A row whose features use a later timestamp, another capture environment, the label, or a packet payload is rejected and is not fit. Thresholds are chosen on validation scores and frozen before the held-out fixture report. The fixture checkpoint stays `demo_only` with `threshold_approval: test`.
+
 ## CIC-IDS2017 Dataset
 
 ### Automatic Download

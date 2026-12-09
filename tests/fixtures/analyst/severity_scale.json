@@ -1,0 +1,7 @@
+{
+  "input_class": "synthetic_fixture",
+  "severity_scale_id": "fixture-w05",
+  "severity_scale_status": "not_a_release_scale",
+  "values": ["fixture-high", "fixture-low"],
+  "note": "Fixture labels for local analyst tests. This is not a release scale."
+}

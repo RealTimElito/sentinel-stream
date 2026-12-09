@@ -1,3 +1,8 @@
+# Local demo stack. Service names redis, inference-api, and dashboard stay
+# stable. This file publishes host ports for a local demo. The production
+# profile is deploy/docker-compose.prod.yml and does not publish 6379, 8000,
+# or 3000. Use `make check` rather than `make docker-up` when port 8000 is taken.
+
 version: '3.8'
 
 services:

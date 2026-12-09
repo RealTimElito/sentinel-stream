@@ -16,7 +16,10 @@ logger = logging.getLogger(__name__)
 __all__ = [
     "NetworkGraphBuilder",
     "TemporalData",
+    "TemporalLeakageError",
     "aggregate_flows_by_time_window",
+    "assert_graph_flows_isolated",
+    "build_isolated_temporal_graph",
 ]
 
 
@@ -212,3 +215,52 @@ def aggregate_flows_by_time_window(packets: List[Dict], time_window: float = 60.
             }
         )
     return result
+
+
+class TemporalLeakageError(ValueError):
+    """A temporal graph would mix splits, captures, or future feature state."""
+
+
+def assert_graph_flows_isolated(flows: List[Dict]) -> None:
+    """Reject flows that would update one memory with another split or capture.
+
+    Flows that do not declare capture_id or split_role stay valid. Existing
+    demo and inference callers omit those fields.
+    """
+    if not flows:
+        raise TemporalLeakageError("temporal graph requires at least one flow")
+
+    if any("capture_id" in flow for flow in flows):
+        captures = [str(flow["capture_id"]) for flow in flows if "capture_id" in flow]
+        if len(captures) != len(flows) or len(set(captures)) > 1:
+            raise TemporalLeakageError("temporal graph mixes capture environments")
+
+    roles = {str(flow["split_role"]) for flow in flows if flow.get("split_role")}
+    if len(roles) > 1:
+        raise TemporalLeakageError("temporal graph mixes split roles")
+
+    for flow in flows:
+        sources = flow.get("feature_sources")
+        if not sources:
+            continue
+        max_timestamp_used = float(sources["max_timestamp_used"])
+        if max_timestamp_used > float(flow["timestamp"]) + 1e-9:
+            raise TemporalLeakageError(
+                "temporal graph includes a flow whose features use a future timestamp"
+            )
+        capture_id = flow.get("capture_id")
+        used = sources.get("capture_ids_used") or []
+        if capture_id is not None and set(str(item) for item in used) != {str(capture_id)}:
+            raise TemporalLeakageError(
+                "temporal graph includes a feature from another capture environment"
+            )
+
+
+def build_isolated_temporal_graph(
+    flows: List[Dict],
+    builder: Optional[NetworkGraphBuilder] = None,
+) -> TemporalData:
+    """Build one graph after rejecting cross-split and cross-capture state."""
+    assert_graph_flows_isolated(flows)
+    graph_builder = builder if builder is not None else NetworkGraphBuilder()
+    return graph_builder.build_temporal_graph(flows)

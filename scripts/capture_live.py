@@ -3,6 +3,7 @@
 
 import argparse
 import logging
+import os
 import signal
 import sys
 
@@ -16,6 +17,12 @@ logger = logging.getLogger(__name__)
 
 
 def main():
+    """Live capture entry point.
+
+    Fixture replay must use scripts/replay_fixtures.py. This function does not
+    open an interface unless SENTINEL_ALLOW_LIVE_CAPTURE=1, and tests must not
+    call it.
+    """
     parser = argparse.ArgumentParser(description="Capture live network packets")
     parser.add_argument(
         "--interface", type=str, required=True, help="Network interface to capture on (e.g., eth0)"
@@ -28,6 +35,13 @@ def main():
     )
 
     args = parser.parse_args()
+
+    if os.environ.get("SENTINEL_ALLOW_LIVE_CAPTURE") != "1":
+        logger.error(
+            "Refusing to start live capture or open a network interface. "
+            "Fixture replay uses scripts/replay_fixtures.py."
+        )
+        return 2
 
     # Initialize Redis buffer
     redis_buffer = RedisBuffer(
@@ -63,8 +77,9 @@ def main():
         capture_with_scapy_fallback(args.interface, handle_packet)
     except Exception as e:
         logger.error(f"Capture failed: {e}")
-        sys.exit(1)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

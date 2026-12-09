@@ -1,0 +1,5 @@
+{
+  "input_class": "synthetic_fixture",
+  "evidence_ref": "fixture:analyst/events.json",
+  "reason": "fixture-suppression"
+}

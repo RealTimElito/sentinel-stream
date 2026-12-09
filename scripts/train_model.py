@@ -13,11 +13,13 @@ from torch.utils.data import DataLoader
 
 from src.ml.graph_construction import NetworkGraphBuilder, aggregate_flows_by_time_window
 from src.ml.tgn_model import TemporalGraphNetwork
+from src.ml.evaluation import assert_path_not_unapproved_raw, run_qualification
 from src.ml.training import (
     TemporalGraphDataset,
     TGNTrainer,
     collate_temporal_batch,
     load_config,
+    time_ordered_split_sizes,
 )
 from src.utils.feature_engineering import extract_flow_features
 
@@ -65,8 +67,24 @@ def main() -> None:
         default=64,
         help="Limit number of training graphs for faster iteration",
     )
+    parser.add_argument(
+        "--qualify-fixture",
+        default=None,
+        help="Run synthetic fixture qualification and write a report. Does not download data.",
+    )
+    parser.add_argument(
+        "--eval-output",
+        default="eval",
+        help="Directory for fixture qualification reports",
+    )
     args = parser.parse_args()
 
+    if args.qualify_fixture:
+        run_qualification(args.qualify_fixture, output_dir=args.eval_output)
+        logger.info("Fixture qualification report written under %s", args.eval_output)
+        return
+
+    assert_path_not_unapproved_raw(args.data_path)
     config = load_config(args.config)
     model_config = config["model"]
     training_config = config["training"]
@@ -109,13 +127,19 @@ def main() -> None:
 
     logger.info("Created %s graphs", len(graphs))
     dataset = TemporalGraphDataset(graphs, graph_labels)
-    train_size = max(1, int(len(dataset) * (1 - training_config["validation_split"])))
-    val_size = len(dataset) - train_size
+    train_size, val_size = time_ordered_split_sizes(
+        len(dataset), training_config["validation_split"]
+    )
+    logger.info(
+        "Time-ordered split uses the earlier graphs for fit and the later graphs for validation. "
+        "This script does not report release metrics."
+    )
     if val_size == 0:
         train_dataset = dataset
         val_loader = None
     else:
-        train_dataset, val_dataset = torch.utils.data.random_split(dataset, [train_size, val_size])
+        train_dataset = torch.utils.data.Subset(dataset, range(train_size))
+        val_dataset = torch.utils.data.Subset(dataset, range(train_size, train_size + val_size))
         val_loader = DataLoader(
             val_dataset,
             batch_size=min(8, len(val_dataset)),

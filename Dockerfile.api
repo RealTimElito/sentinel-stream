@@ -15,6 +15,12 @@ COPY configs/ ./configs/
 COPY scripts/create_demo_model.py ./scripts/create_demo_model.py
 COPY scripts/__init__.py ./scripts/__init__.py
 
+# uid 10001 is the production profile user. The demo compose file does not
+# set a user, so this image still starts as root for the local demo.
+RUN groupadd --gid 10001 sentinel \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin sentinel \
+    && chown -R sentinel:sentinel /app
+
 ENV PYTHONPATH=/app
 EXPOSE 8000
 

@@ -1,4 +1,4 @@
-.PHONY: help setup install train test lint clean docker-up docker-down demo-model
+.PHONY: help setup install train test lint clean docker-up docker-down demo-model check
 
 help:
 	@echo "Sentinel-Stream Makefile"
@@ -11,7 +11,8 @@ help:
 	@echo "  test        - Run tests"
 	@echo "  lint        - Run linters"
 	@echo "  clean       - Clean generated files"
-	@echo "  docker-up   - Start Docker services"
+	@echo "  check       - Check deps, release files, and compose config without publishing ports"
+	@echo "  docker-up   - Start the local demo (publishes host ports 6379, 8000, and 3000)"
 	@echo "  docker-down - Stop Docker services"
 
 setup:
@@ -38,6 +39,9 @@ clean:
 	@rm -rf *.pyc */*.pyc */*/*.pyc
 	@rm -rf .pytest_cache
 	@rm -rf .coverage htmlcov
+
+check:
+	@bash deploy/check_local.sh
 
 docker-up:
 	@docker compose up -d

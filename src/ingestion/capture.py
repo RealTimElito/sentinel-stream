@@ -5,7 +5,7 @@ import socket
 import struct
 import time
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Dict, Optional
 
 try:
     import pcap
@@ -17,7 +17,12 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class PacketMetadata:
-    """Metadata extracted from captured packet."""
+    """Metadata extracted from a packet or flow.
+
+    Fields after ``tcp_flags`` are optional so existing callers, including
+    ``RedisBuffer.add_packet``, keep working. This object never stores payload
+    bytes. Filling the optional fields does not open an interface.
+    """
 
     timestamp: float
     src_ip: str
@@ -27,6 +32,15 @@ class PacketMetadata:
     protocol: int
     packet_size: int
     tcp_flags: Optional[int] = None
+    sensor_id: Optional[str] = None
+    source_id: Optional[str] = None
+    schema_version: Optional[str] = None
+    event_id: Optional[str] = None
+    ingest_timestamp: Optional[str] = None
+    adapter_record_id: Optional[str] = None
+    evidence_ref: Optional[str] = None
+    features: Optional[Dict[str, Any]] = None
+    provenance: Optional[Dict[str, Any]] = None
 
 
 class PacketCapture:

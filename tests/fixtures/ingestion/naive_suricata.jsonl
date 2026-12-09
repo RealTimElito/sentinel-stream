@@ -1,0 +1,2 @@
+{"fixture_id":"naive-suricata","input_class":"synthetic_fixture","source_id":"suricata_eve","sensor_id":"sensor-suricata-naive"}
+{"timestamp":"2023-11-14T22:13:20","event_type":"flow","flow_id":1,"src_ip":"10.2.0.1","src_port":1,"dest_ip":"10.2.0.2","dest_port":2,"proto":"TCP"}

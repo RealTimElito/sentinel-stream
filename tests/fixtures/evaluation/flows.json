@@ -1,0 +1,767 @@
+{
+  "dataset_id": "synthetic-evaluation-fixture-v1",
+  "input_class": "synthetic_fixture",
+  "description": "Synthetic flow metadata for pipeline qualification. No packet payloads and no secrets.",
+  "rows": [
+    {
+      "row_id": "lab-a-t000",
+      "timestamp": 0,
+      "capture_id": "lab-a",
+      "label": 0,
+      "src_ip": "10.1.0.1",
+      "dst_ip": "10.1.1.1",
+      "src_port": 40001,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 0,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 0,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t010",
+      "timestamp": 10,
+      "capture_id": "lab-a",
+      "label": 1,
+      "src_ip": "10.1.0.2",
+      "dst_ip": "10.1.1.2",
+      "src_port": 40002,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 10,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 10,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t020",
+      "timestamp": 20,
+      "capture_id": "lab-a",
+      "label": 0,
+      "src_ip": "10.1.0.3",
+      "dst_ip": "10.1.1.3",
+      "src_port": 40003,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 20,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 20,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t030",
+      "timestamp": 30,
+      "capture_id": "lab-a",
+      "label": 1,
+      "src_ip": "10.1.0.4",
+      "dst_ip": "10.1.1.4",
+      "src_port": 40004,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 30,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 30,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t040",
+      "timestamp": 40,
+      "capture_id": "lab-a",
+      "label": 0,
+      "src_ip": "10.1.0.5",
+      "dst_ip": "10.1.1.5",
+      "src_port": 40005,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 40,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 40,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t050",
+      "timestamp": 50,
+      "capture_id": "lab-a",
+      "label": 1,
+      "src_ip": "10.1.0.6",
+      "dst_ip": "10.1.1.6",
+      "src_port": 40006,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 50,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 50,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t060",
+      "timestamp": 60,
+      "capture_id": "lab-a",
+      "label": 0,
+      "src_ip": "10.1.0.7",
+      "dst_ip": "10.1.1.7",
+      "src_port": 40007,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 60,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 60,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-a-t070",
+      "timestamp": 70,
+      "capture_id": "lab-a",
+      "label": 1,
+      "src_ip": "10.1.0.8",
+      "dst_ip": "10.1.1.8",
+      "src_port": 40008,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 70,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 70,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t005",
+      "timestamp": 5,
+      "capture_id": "lab-b",
+      "label": 0,
+      "src_ip": "10.2.0.9",
+      "dst_ip": "10.2.1.9",
+      "src_port": 40009,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 5,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 5,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t015",
+      "timestamp": 15,
+      "capture_id": "lab-b",
+      "label": 1,
+      "src_ip": "10.2.0.10",
+      "dst_ip": "10.2.1.10",
+      "src_port": 40010,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 15,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 15,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t025",
+      "timestamp": 25,
+      "capture_id": "lab-b",
+      "label": 0,
+      "src_ip": "10.2.0.11",
+      "dst_ip": "10.2.1.11",
+      "src_port": 40011,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 25,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 25,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t035",
+      "timestamp": 35,
+      "capture_id": "lab-b",
+      "label": 1,
+      "src_ip": "10.2.0.12",
+      "dst_ip": "10.2.1.12",
+      "src_port": 40012,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 35,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 35,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t045",
+      "timestamp": 45,
+      "capture_id": "lab-b",
+      "label": 0,
+      "src_ip": "10.2.0.13",
+      "dst_ip": "10.2.1.13",
+      "src_port": 40013,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 45,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 45,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t055",
+      "timestamp": 55,
+      "capture_id": "lab-b",
+      "label": 1,
+      "src_ip": "10.2.0.14",
+      "dst_ip": "10.2.1.14",
+      "src_port": 40014,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 55,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 55,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t065",
+      "timestamp": 65,
+      "capture_id": "lab-b",
+      "label": 0,
+      "src_ip": "10.2.0.15",
+      "dst_ip": "10.2.1.15",
+      "src_port": 40015,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 65,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 65,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-b-t075",
+      "timestamp": 75,
+      "capture_id": "lab-b",
+      "label": 1,
+      "src_ip": "10.2.0.16",
+      "dst_ip": "10.2.1.16",
+      "src_port": 40016,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 75,
+        "capture_ids_used": [
+          "lab-b"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 75,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-b"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-c-t001",
+      "timestamp": 1,
+      "capture_id": "lab-c",
+      "label": 0,
+      "src_ip": "10.3.0.17",
+      "dst_ip": "10.3.1.17",
+      "src_port": 40017,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 1,
+        "capture_ids_used": [
+          "lab-c"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 1,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-c"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-c-t002",
+      "timestamp": 2,
+      "capture_id": "lab-c",
+      "label": 1,
+      "src_ip": "10.3.0.18",
+      "dst_ip": "10.3.1.18",
+      "src_port": 40018,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 2,
+        "capture_ids_used": [
+          "lab-c"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 2,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-c"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-c-t100",
+      "timestamp": 100,
+      "capture_id": "lab-c",
+      "label": 0,
+      "src_ip": "10.3.0.19",
+      "dst_ip": "10.3.1.19",
+      "src_port": 40019,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2
+      },
+      "feature_sources": {
+        "max_timestamp_used": 100,
+        "capture_ids_used": [
+          "lab-c"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 100,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-c"
+        }
+      ]
+    },
+    {
+      "row_id": "lab-c-t110",
+      "timestamp": 110,
+      "capture_id": "lab-c",
+      "label": 1,
+      "src_ip": "10.3.0.20",
+      "dst_ip": "10.3.1.20",
+      "src_port": 40020,
+      "dst_port": 4444,
+      "protocol": 6,
+      "packet_count": 40,
+      "total_bytes": 60000,
+      "duration": 5.0,
+      "features": {
+        "packet_count": 40,
+        "total_bytes": 60000,
+        "duration": 5.0,
+        "dst_port": 4444,
+        "entropy": 2.5,
+        "size_mean": 1500,
+        "inter_arrival_mean": 0.05
+      },
+      "feature_sources": {
+        "max_timestamp_used": 110,
+        "capture_ids_used": [
+          "lab-c"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 110,
+          "size": 1500,
+          "protocol": 6,
+          "capture_id": "lab-c"
+        }
+      ]
+    }
+  ]
+}

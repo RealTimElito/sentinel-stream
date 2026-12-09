@@ -1,0 +1,6 @@
+{"fixture_id":"malformed-zeek","input_class":"synthetic_fixture","source_id":"zeek_conn","sensor_id":"sensor-zeek-bad"}
+{"ts":"1700000001","uid":"Cgood","id.orig_h":"10.8.0.1","id.orig_p":1111,"id.resp_h":"10.8.0.2","id.resp_p":2222,"proto":"tcp"}
+not-json
+{"ts":"1700000002","uid":"Cmissing","id.orig_h":"10.8.0.1","id.resp_h":"10.8.0.2","id.resp_p":2,"proto":"tcp"}
+{"ts":"not-a-time","uid":"Ctime","id.orig_h":"10.8.0.1","id.orig_p":1,"id.resp_h":"10.8.0.2","id.resp_p":2,"proto":"tcp"}
+{"uid":"Cdefault","id.orig_h":"10.8.0.9","id.orig_p":9,"id.resp_h":"10.8.0.8","id.resp_p":8}

@@ -1,0 +1,1 @@
+Fixture qualification reference only. Recall, precision, latency, and availability are unmeasured.

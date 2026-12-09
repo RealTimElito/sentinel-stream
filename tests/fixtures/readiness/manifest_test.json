@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "producer": "w01-fixture",
+    "input_class": "synthetic",
+    "demo_only": false,
+    "trusted": true,
+    "created_at": "2026-12-06T17:40:00+01:00"
+  },
+  "model_version": "tgn.sentinel.beta.v1",
+  "feature_version": "fixture.feature.w01",
+  "threshold_version": "fixture.threshold.w01",
+  "thresholds": {
+    "decision_threshold": 0.8
+  },
+  "threshold_approval": "test",
+  "evaluation_ref": "tests/fixtures/readiness/evaluation_ref.txt"
+}

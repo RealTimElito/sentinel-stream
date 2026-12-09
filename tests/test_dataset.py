@@ -23,6 +23,23 @@ def test_map_cic_ids2017_features_without_ips():
     assert "dst_ip" in mapped.columns
 
 
+def test_map_preserves_capture_environment():
+    df = pd.DataFrame(
+        {
+            "Destination Port": [80],
+            "Flow Duration": [10],
+            "Total Length of Fwd Packets": [100],
+            "Protocol": [6],
+            "Label": ["BENIGN"],
+            "capture_id": ["lab-a"],
+            "environment": ["lab-a"],
+        }
+    )
+    mapped = map_cic_ids2017_features(df)
+    assert list(mapped["capture_id"]) == ["lab-a"]
+    assert list(mapped["environment"]) == ["lab-a"]
+
+
 def test_preprocess_creates_port_based_nodes():
     df = pd.DataFrame(
         {

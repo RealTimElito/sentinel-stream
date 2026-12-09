@@ -1,0 +1,453 @@
+{
+  "approved_passive_replay": false,
+  "approved_real_data": false,
+  "artifact": {
+    "format": "sentinel.checkpoint.v1",
+    "manifest": {
+      "digest": "60f51006fa535e5f5751f39504ff6ded2c18dfdabd95d5a38581d206d7201123",
+      "evaluation_ref": "eval/fixture_report.json",
+      "feature_version": "sentinel.features.v1",
+      "model_version": "sentinel.tgn.v1-beta-dims",
+      "provenance": {
+        "created_at": "2026-12-06T17:46:30+0100",
+        "demo_only": true,
+        "input_class": "synthetic_fixture",
+        "producer": "w02-evaluation",
+        "trusted": false
+      },
+      "threshold_approval": "test",
+      "threshold_version": "fixture-validation-f1-tgn-test",
+      "thresholds": {
+        "decision_threshold": 0.9192575214807344
+      }
+    },
+    "missing_fields": [
+      "model_state_dict"
+    ],
+    "missing_reason": "model_state_dict is present on the runtime sentinel.checkpoint.v1 object and hashed as model_state_dict_sha256. It is omitted from the committed JSON record because weight files matching *.pt are gitignored.",
+    "model_config": {
+      "dropout": 0.1,
+      "edge_dim": 32,
+      "memory_dim": 64,
+      "message_dim": 64,
+      "node_dim": 64,
+      "num_heads": 4,
+      "num_layers": 2,
+      "time_dim": 16
+    },
+    "model_state_dict_sha256": "a079efd5a01d9f035cad973102473d40a13c9c20e2e70703a99f085713854d3a"
+  },
+  "artifact_missing_fields": [
+    "model_state_dict"
+  ],
+  "audit": [
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "result": "passed",
+      "sequence": 1,
+      "step": "leakage_check"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "sequence": 2,
+      "step": "split"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "sequence": 3,
+      "step": "lineage"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "row_count": 8,
+      "sequence": 4,
+      "step": "fit_normalizer"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "row_count": 8,
+      "sequence": 5,
+      "step": "fit_baseline"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "row_count": 8,
+      "sequence": 6,
+      "step": "fit_tgn"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "row_count": 4,
+      "sequence": 7,
+      "step": "score_validation"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "row_count": 4,
+      "sequence": 8,
+      "step": "calibrate_validation"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "decision_threshold": 0.9192575214807344,
+      "model": "tgn",
+      "sequence": 9,
+      "step": "freeze_threshold"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "decision_threshold": 0.9182873140012744,
+      "model": "logistic_flow_baseline",
+      "sequence": 10,
+      "step": "freeze_threshold"
+    },
+    {
+      "at": "2026-12-06T17:46:30+0100",
+      "row_count": 8,
+      "sequence": 11,
+      "step": "held_out_report"
+    }
+  ],
+  "capture_live": false,
+  "comparison": {
+    "baseline": {
+      "feature_names": [
+        "packet_count",
+        "total_bytes",
+        "duration",
+        "dst_port",
+        "entropy",
+        "size_mean",
+        "inter_arrival_mean"
+      ],
+      "fit": "training_split_only",
+      "name": "logistic_flow_baseline",
+      "solver": "numpy_gradient_descent"
+    },
+    "feature_handling": {
+      "logistic_flow_baseline": "train_split_normalization_applied",
+      "tgn": "raw_flow_fields_from_the_same_split_rows"
+    },
+    "held_out_fixture": {
+      "logistic_flow_baseline": {
+        "count": 8,
+        "decision_threshold": 0.9182873140012744,
+        "false_negative": 0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "release_gate": "open",
+        "release_measurement": false,
+        "true_negative": 4,
+        "true_positive": 4
+      },
+      "tgn": {
+        "count": 8,
+        "decision_threshold": 0.9192575214807344,
+        "false_negative": 0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "release_gate": "open",
+        "release_measurement": false,
+        "true_negative": 4,
+        "true_positive": 4
+      }
+    },
+    "models": [
+      "tgn",
+      "logistic_flow_baseline"
+    ],
+    "note": "Fixture counts are not release metrics.",
+    "same_split": true,
+    "validation": {
+      "logistic_flow_baseline": {
+        "count": 4,
+        "decision_threshold": 0.9182873140012744,
+        "false_negative": 0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "release_gate": "open",
+        "release_measurement": false,
+        "true_negative": 2,
+        "true_positive": 2
+      },
+      "tgn": {
+        "count": 4,
+        "decision_threshold": 0.9192575214807344,
+        "false_negative": 0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "release_gate": "open",
+        "release_measurement": false,
+        "true_negative": 2,
+        "true_positive": 2
+      }
+    }
+  },
+  "download_executed": false,
+  "frozen_thresholds": {
+    "logistic_flow_baseline": {
+      "audit_sequence": 10,
+      "config_default_0_5_is_release_approved": false,
+      "decision_threshold": 0.9182873140012744,
+      "frozen_at": "2026-12-06T17:46:30+0100",
+      "frozen_before_held_out": true,
+      "held_out_rows_consulted": false,
+      "model": "logistic_flow_baseline",
+      "selected_on": "validation",
+      "threshold_approval": "test",
+      "threshold_version": "fixture-validation-f1-logistic_flow_baseline-test"
+    },
+    "tgn": {
+      "audit_sequence": 9,
+      "config_default_0_5_is_release_approved": false,
+      "decision_threshold": 0.9192575214807344,
+      "frozen_at": "2026-12-06T17:46:30+0100",
+      "frozen_before_held_out": true,
+      "held_out_rows_consulted": false,
+      "model": "tgn",
+      "selected_on": "validation",
+      "threshold_approval": "test",
+      "threshold_version": "fixture-validation-f1-tgn-test"
+    }
+  },
+  "github_written": false,
+  "input_class": "synthetic_fixture",
+  "lineage": {
+    "dataset": {
+      "approved_passive_replay": false,
+      "approved_real_data": false,
+      "content_sha256": "80c039a7919af0ca72b5027062e6989dd7685d7a82b604e329d66b5ac58e146f",
+      "dataset_id": "synthetic-evaluation-fixture-v1",
+      "input_class": "synthetic_fixture",
+      "path": "tests/fixtures/evaluation/flows.json",
+      "row_count": 20
+    },
+    "dependency_versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.12.12",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "not_installed",
+      "torch": "2.15.0+cpu",
+      "torch_geometric": "2.8.1"
+    },
+    "feature_processing": {
+      "extractor": "extract_flow_features",
+      "feature_version": "sentinel.features.v1",
+      "forbidden_feature_prefixes": [
+        "future_",
+        "cross_env_",
+        "cross_capture_",
+        "label_"
+      ],
+      "leakage_policy": [
+        "reject_future_timestamp",
+        "reject_other_capture_environment",
+        "reject_label_features",
+        "reject_packet_payloads"
+      ],
+      "normalization_fit": "training_split_only",
+      "normalizer": "normalize_features",
+      "time_window_seconds_default": 60.0
+    },
+    "feature_version": "sentinel.features.v1",
+    "schema_version": "sentinel.lineage.v1",
+    "seed": 7,
+    "seed_not_used_for": [
+      "row_assignment"
+    ],
+    "seed_used_for": [
+      "model_initialization",
+      "baseline_solver",
+      "calibrator_solver"
+    ],
+    "split_definition": {
+      "applied_before_fit": true,
+      "held_out_captures": [
+        "lab-c"
+      ],
+      "method": "time_and_capture_environment",
+      "role_counts": {
+        "held_out": 8,
+        "held_out_environment": 4,
+        "held_out_time": 4,
+        "train": 8,
+        "validation": 4
+      },
+      "time_holdout_start_timestamp": 60.0,
+      "train_end_timestamp": 35.0,
+      "train_quantile": 0.5,
+      "validation_end_timestamp": 55.0,
+      "validation_quantile": 0.75
+    }
+  },
+  "release_metrics_claimed": false,
+  "schema_version": "sentinel.evaluation.v1",
+  "scorecard": {
+    "measured": false,
+    "rows": {
+      "false_positives_le_1_percent": {
+        "claim": "false positives <= 1%",
+        "measured": false,
+        "reason": "Approved real held-out data is pending. This fixture run does not measure the release scorecard.",
+        "status": "open"
+      },
+      "precision_ge_90_percent": {
+        "claim": "precision >= 90%",
+        "measured": false,
+        "reason": "Approved real held-out data is pending. This fixture run does not measure the release scorecard.",
+        "status": "open"
+      },
+      "recall_ge_95_percent": {
+        "claim": "recall >= 95%",
+        "measured": false,
+        "reason": "Approved real held-out data is pending. This fixture run does not measure the release scorecard.",
+        "status": "open"
+      }
+    },
+    "status": "open"
+  },
+  "split": {
+    "definition": {
+      "applied_before_fit": true,
+      "held_out_captures": [
+        "lab-c"
+      ],
+      "method": "time_and_capture_environment",
+      "role_counts": {
+        "held_out": 8,
+        "held_out_environment": 4,
+        "held_out_time": 4,
+        "train": 8,
+        "validation": 4
+      },
+      "time_holdout_start_timestamp": 60.0,
+      "train_end_timestamp": 35.0,
+      "train_quantile": 0.5,
+      "validation_end_timestamp": 55.0,
+      "validation_quantile": 0.75
+    },
+    "held_out_environment_row_ids": [
+      "lab-c-t001",
+      "lab-c-t002",
+      "lab-c-t100",
+      "lab-c-t110"
+    ],
+    "held_out_row_ids": [
+      "lab-a-t060",
+      "lab-b-t065",
+      "lab-a-t070",
+      "lab-b-t075",
+      "lab-c-t001",
+      "lab-c-t002",
+      "lab-c-t100",
+      "lab-c-t110"
+    ],
+    "held_out_time_row_ids": [
+      "lab-a-t060",
+      "lab-b-t065",
+      "lab-a-t070",
+      "lab-b-t075"
+    ],
+    "train_row_ids": [
+      "lab-a-t000",
+      "lab-b-t005",
+      "lab-a-t010",
+      "lab-b-t015",
+      "lab-a-t020",
+      "lab-b-t025",
+      "lab-a-t030",
+      "lab-b-t035"
+    ],
+    "validation_row_ids": [
+      "lab-a-t040",
+      "lab-b-t045",
+      "lab-a-t050",
+      "lab-b-t055"
+    ]
+  },
+  "usage": {
+    "calibration_row_ids": [
+      "lab-a-t040",
+      "lab-b-t045",
+      "lab-a-t050",
+      "lab-b-t055"
+    ],
+    "calibration_stages": {
+      "logistic_flow_baseline": [
+        "lab-a-t040",
+        "lab-b-t045",
+        "lab-a-t050",
+        "lab-b-t055"
+      ],
+      "tgn": [
+        "lab-a-t040",
+        "lab-b-t045",
+        "lab-a-t050",
+        "lab-b-t055"
+      ]
+    },
+    "fit_row_ids": [
+      "lab-a-t000",
+      "lab-b-t005",
+      "lab-a-t010",
+      "lab-b-t015",
+      "lab-a-t020",
+      "lab-b-t025",
+      "lab-a-t030",
+      "lab-b-t035"
+    ],
+    "fit_stages": {
+      "baseline": [
+        "lab-a-t000",
+        "lab-b-t005",
+        "lab-a-t010",
+        "lab-b-t015",
+        "lab-a-t020",
+        "lab-b-t025",
+        "lab-a-t030",
+        "lab-b-t035"
+      ],
+      "normalizer": [
+        "lab-a-t000",
+        "lab-b-t005",
+        "lab-a-t010",
+        "lab-b-t015",
+        "lab-a-t020",
+        "lab-b-t025",
+        "lab-a-t030",
+        "lab-b-t035"
+      ],
+      "tgn": [
+        "lab-a-t000",
+        "lab-b-t005",
+        "lab-a-t010",
+        "lab-b-t015",
+        "lab-a-t020",
+        "lab-b-t025",
+        "lab-a-t030",
+        "lab-b-t035"
+      ]
+    },
+    "held_out_row_ids": [
+      "lab-a-t060",
+      "lab-b-t065",
+      "lab-a-t070",
+      "lab-b-t075",
+      "lab-c-t001",
+      "lab-c-t002",
+      "lab-c-t100",
+      "lab-c-t110"
+    ],
+    "held_out_used_for_calibration": false,
+    "held_out_used_for_fit": false
+  }
+}

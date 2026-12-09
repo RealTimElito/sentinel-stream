@@ -1,0 +1,58 @@
+{
+  "input_class": "synthetic_fixture",
+  "engine": "tgn",
+  "engine_version": "fixture-engine-0",
+  "model_version": "fixture-model",
+  "threshold_version": "fixture-threshold",
+  "severity": "fixture-low",
+  "anomaly_score": 0.42,
+  "evidence_events": [
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "fixture-sensor",
+      "event_timestamp": "1700001000.0",
+      "ingest_timestamp": "1700001001.0",
+      "src_ip": "203.0.113.10",
+      "dst_ip": "198.51.100.20",
+      "src_port": 40000,
+      "dst_port": 443,
+      "protocol": 6,
+      "packet_size": 120,
+      "tcp_flags": 16,
+      "adapter_record_id": "fixture-analyst-1",
+      "features": {
+        "feature_version": "fixture",
+        "packet_count": 1
+      },
+      "provenance": {
+        "adapter": "analyst-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:analyst/events.json"
+    },
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "fixture-sensor",
+      "event_timestamp": "1700001005.0",
+      "ingest_timestamp": "1700001006.0",
+      "src_ip": "203.0.113.10",
+      "dst_ip": "198.51.100.20",
+      "src_port": 40000,
+      "dst_port": 443,
+      "protocol": 6,
+      "packet_size": 80,
+      "adapter_record_id": "fixture-analyst-2",
+      "provenance": {
+        "adapter": "analyst-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:analyst/events.json"
+    }
+  ]
+}

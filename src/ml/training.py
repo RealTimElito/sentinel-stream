@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import random
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
@@ -79,7 +80,7 @@ class TGNTrainer:
         for epoch in range(num_epochs):
             epoch_losses = []
             iterator = (
-                tqdm(train_loader, desc=f"Pretrain Epoch {epoch+1}/{num_epochs}")
+                tqdm(train_loader, desc=f"Pretrain Epoch {epoch + 1}/{num_epochs}")
                 if verbose
                 else train_loader
             )
@@ -127,7 +128,7 @@ class TGNTrainer:
         for epoch in range(num_epochs):
             epoch_train_losses = []
             iterator = (
-                tqdm(train_loader, desc=f"Train Epoch {epoch+1}/{num_epochs}")
+                tqdm(train_loader, desc=f"Train Epoch {epoch + 1}/{num_epochs}")
                 if verbose
                 else train_loader
             )
@@ -226,3 +227,23 @@ class TGNTrainer:
 def load_config(config_path: str) -> Dict:
     with open(config_path, "r", encoding="utf-8") as handle:
         return yaml.safe_load(handle)
+
+
+def set_training_seed(seed: int) -> None:
+    """Seed model initialization and solvers. Row assignment stays with the splitter."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def time_ordered_split_sizes(num_items: int, validation_fraction: float) -> Tuple[int, int]:
+    """Keep the later items for validation. The earlier items are the only fit slice."""
+    if num_items < 0:
+        raise ValueError("num_items must be non-negative")
+    if not 0.0 <= validation_fraction < 1.0:
+        raise ValueError("validation_fraction must be in [0, 1)")
+    if num_items <= 1 or validation_fraction == 0.0:
+        return num_items, 0
+    val_size = int(round(num_items * validation_fraction))
+    val_size = min(max(val_size, 1), num_items - 1)
+    return num_items - val_size, val_size
