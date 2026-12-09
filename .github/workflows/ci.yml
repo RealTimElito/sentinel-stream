@@ -17,7 +17,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, develop, ci/sentinel-hosted-once ]
+    branches: [ main, develop, ci/sentinel-hosted-once, ci/sentinel-hosted-deps ]
   pull_request:
     branches: [ main, develop ]
 
@@ -25,13 +25,28 @@ jobs:
   test:
     runs-on: ubuntu-26.04
 
+    # Collection reads W04/W08 ports before tests run. Those tests refuse
+    # 6379, 8000, 3000, and 8443, and they connect to a live Redis and Postgres.
     services:
       redis:
         image: redis:7-alpine
         ports:
-          - 6379:6379
+          - 16379:6379
         options: >-
           --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: sentinel
+          POSTGRES_DB: sentinel_durable
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 15432:5432
+        options: >-
+          --health-cmd "pg_isready -U sentinel -d sentinel_durable"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -52,11 +67,44 @@ jobs:
         pip install torch-geometric
         pip install -r requirements-ci.txt
 
+    - name: Materialize fixture checkpoint
+      env:
+        PYTHONPATH: .
+        TORCH_DEVICE: cpu
+      run: |
+        python - <<'PY'
+        from pathlib import Path
+
+        import torch
+
+        from src.ml.tgn_model import TemporalGraphNetwork
+
+        path = Path("models/tgn_model.pt")
+        if path.is_file():
+            raise SystemExit(0)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"model_state_dict": TemporalGraphNetwork().state_dict()}, path)
+        PY
+
+    - name: Record Postgres service container
+      run: |
+        name=$(docker ps --format '{{.Names}} {{.Ports}}' | awk '/15432->/ {print $1; exit}')
+        if [ -z "$name" ]; then
+          echo "postgres service container was not found" >&2
+          docker ps
+          exit 1
+        fi
+        echo "W08_POSTGRES_CONTAINER=${name}" >> "$GITHUB_ENV"
+
     - name: Run tests
       run: |
         PYTHONPATH=. pytest tests/ -v --cov=src --cov-report=xml
       env:
         TORCH_DEVICE: cpu
+        W04_REDIS_PORT: "16379"
+        W04_DATABASE_URL: postgresql://sentinel@127.0.0.1:15432/sentinel_durable
+        W08_REDIS_PORT: "16379"
+        W08_DATABASE_URL: postgresql://sentinel@127.0.0.1:15432/sentinel_durable
 
     - name: Upload coverage
       uses: codecov/codecov-action@v4
