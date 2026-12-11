@@ -44,8 +44,6 @@ os.environ.setdefault("TORCH_DEVICE", "cpu")
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "durable"
 MIGRATIONS = ROOT / "migrations"
-BASE_SHA = "5b97c8fb06cd4a78e66408d7c036a0fd72935783"
-W04_CANDIDATE_SHA = "09e9b1101e177db116094bde1992aea5e7f5b7c9"
 STREAM = DURABLE_STREAM_NAME
 GROUP = DURABLE_CONSUMER_GROUP
 
@@ -775,38 +773,16 @@ def test_pending_read_returns_unacked_entries(
     assert buffer.pending_count(group) == 0
 
 
-def _commit_present(sha: str) -> bool:
-    probe = subprocess.run(
-        ["git", "cat-file", "-e", f"{sha}^{{commit}}"],
-        cwd=ROOT,
-        capture_output=True,
-        check=False,
-    )
-    return probe.returncode == 0
-
-
-def test_inference_api_is_unchanged() -> None:
-    # Guard the W04 candidate against the product base. The integrated tree
-    # also contains the accepted W01 readiness edit of this file. A clone that
-    # does not contain those historical commits cannot replay the range.
-    if not _commit_present(BASE_SHA) or not _commit_present(W04_CANDIDATE_SHA):
-        pytest.skip("historical commits are not in this clone")
-    diff = subprocess.run(
-        [
-            "git",
-            "diff",
-            "--exit-code",
-            f"{BASE_SHA}..{W04_CANDIDATE_SHA}",
-            "--",
-            "src/inference/api.py",
-        ],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert diff.returncode == 0, diff.stdout + diff.stderr
-
+# The historical git-diff of src/inference/api.py (5b97c8f..unpublished
+# 09e9b110) cannot run on this squash and used to skip. Those behaviors are
+# covered without those SHAs: demo checkpoint rejected and production_ready
+# false by tests/test_production_worker.py::test_demo_checkpoint_is_rejected_before_scoring
+# and tests/test_readiness.py::test_demo_checkpoint_scores_without_production_readiness;
+# /health stays healthy while production_ready is false by
+# tests/test_api.py::test_health_and_predict and that readiness test;
+# ACK after durable commit by
+# tests/test_production_worker.py::test_ready_standin_predicts_before_commit_then_acks
+# and tests/test_readiness.py::test_process_redis_stream_acknowledgement_unchanged.
 
 _KILL_CHILD = """
 import os

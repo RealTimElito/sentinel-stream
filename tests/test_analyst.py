@@ -71,11 +71,13 @@ FORBIDDEN_PATHS = [
 # The migration inventory in tests/test_durable.py must list 0001 then 0002.
 # That file is excused from matching BASE_SHA. The W08 lint lease also
 # reformats or pins the paths in W08_LINT_EXCUSED, and documents the
-# production worker command. Those paths stay listed in the guard and are
-# excluded from the diff.
+# production worker command. deploy/check_local.sh is excused with
+# deploy/CI.md so the local check can record hosted run 48890566412.
+# Those paths stay listed in the guard and are excluded from the diff.
 W08_LINT_EXCUSED = (
     ".github/workflows/ci.yml",
     "deploy/CI.md",
+    "deploy/check_local.sh",
     "deploy/docker-compose.prod.yml",
     "pyproject.toml",
     "requirements-ci.txt",

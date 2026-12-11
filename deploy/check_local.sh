@@ -41,19 +41,26 @@ if "python-version: '3.9'" in workflow or 'python-version: "3.9"' in workflow:
     errors.append("workflow still requests Python 3.9")
 for needle in (
     "47666542379",
-    "not hosted-green",
+    "48890566412",
+    "b25850ac623b02145dca4d7738222becc467477d",
     "https://download.pytorch.org/whl/cpu",
     "pip install -r requirements-ci.txt",
     "pip install torch-geometric",
 ):
     if needle not in workflow:
         errors.append(f"workflow missing {needle}")
+if "not hosted-green" in workflow:
+    errors.append("workflow still calls the runner pair unverified")
 if not re.search(r"(?m)^  test:\s*$", workflow):
     errors.append("test job missing")
 if not re.search(r"(?m)^  lint:\s*$", workflow):
     errors.append("lint job missing")
-if "not hosted-green" not in ci_doc or "47666542379" not in ci_doc:
-    errors.append("deploy/CI.md must record run 47666542379 and that the pair is not hosted-green")
+if "47666542379" not in ci_doc or "48890566412" not in ci_doc:
+    errors.append("deploy/CI.md must record runs 47666542379 and 48890566412")
+if "b25850ac623b02145dca4d7738222becc467477d" not in ci_doc:
+    errors.append("deploy/CI.md must record hosted run 48890566412 on b25850ac")
+if "not hosted-green" in ci_doc:
+    errors.append("deploy/CI.md still calls the runner pair unverified")
 
 cpu_block = (
     "pip install torch --index-url https://download.pytorch.org/whl/cpu\n"

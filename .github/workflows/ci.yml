@@ -5,19 +5,21 @@ name: CI
 # Hosted run 47666542379 on 5b97c8fb06cd4a78e66408d7c036a0fd72935783 failed
 # in actions/setup-python@v5. ubuntu-latest had moved to Ubuntu 26.04, the
 # manifest has no Python 3.9 build for that image, and the lint and test
-# steps were skipped.
+# steps were skipped. ubuntu-26.04 is pinned instead of ubuntu-latest.
+# Python 3.11 is the newest minor this repository already classifies, and
+# actions/python-versions ships it for Ubuntu 26.04 (stable linux/x64 builds
+# 3.11.15 through 3.11.18 in the manifest read locally on 2026-12-06).
+# Python 3.9 stops at platform 24.04.
 #
-# ubuntu-26.04 is pinned instead of ubuntu-latest. Python 3.11 is the newest
-# minor this repository already classifies, and actions/python-versions ships
-# it for Ubuntu 26.04 (stable linux/x64 builds 3.11.15 through 3.11.18 in the
-# manifest read locally on 2026-12-06). Python 3.9 stops at platform 24.04.
-#
-# This pairing is not hosted-green. The workflow was not pushed, and GitHub
-# Actions was not re-run, so this pair has not been executed on a hosted runner.
+# Hosted run 48890566412 on b25850ac623b02145dca4d7738222becc467477d selected
+# ubuntu-26.04 and CPython 3.11.18. black and flake8 passed. Tests passed
+# with one historical skip. That run does not cover a later commit. mypy
+# stayed non-blocking on that run. The Codecov tokenless upload did not
+# succeed.
 
 on:
   push:
-    branches: [ main, develop, ci/sentinel-hosted-once, ci/sentinel-hosted-deps ]
+    branches: [ main, develop ]
   pull_request:
     branches: [ main, develop ]
 
