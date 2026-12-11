@@ -6,7 +6,7 @@ name: CI
 # in actions/setup-python@v5. ubuntu-latest had moved to Ubuntu 26.04, the
 # manifest has no Python 3.9 build for that image, and the lint and test
 # steps were skipped. ubuntu-26.04 is pinned instead of ubuntu-latest.
-# Python 3.11 is the newest minor this repository already classifies, and
+# Python 3.11 is the minimum supported interpreter, and
 # actions/python-versions ships it for Ubuntu 26.04 (stable linux/x64 builds
 # 3.11.15 through 3.11.18 in the manifest read locally on 2026-12-06).
 # Python 3.9 stops at platform 24.04.
@@ -14,8 +14,9 @@ name: CI
 # Hosted run 48890566412 on b25850ac623b02145dca4d7738222becc467477d selected
 # ubuntu-26.04 and CPython 3.11.18. black and flake8 passed. Tests passed
 # with one historical skip. That run does not cover a later commit. mypy
-# stayed non-blocking on that run. The Codecov tokenless upload did not
-# succeed.
+# stayed non-blocking on that run. The Codecov tokenless upload logged
+# "Token required - not valid tokenless upload". coverage.xml is uploaded
+# as a workflow artifact until a Codecov token exists.
 
 on:
   push:
@@ -109,12 +110,12 @@ jobs:
         W08_DATABASE_URL: postgresql://sentinel@127.0.0.1:15432/sentinel_durable
 
     - name: Upload coverage
-      uses: codecov/codecov-action@v4
+      uses: actions/upload-artifact@v4
       continue-on-error: true
       with:
-        file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
+        name: coverage-xml
+        path: coverage.xml
+        if-no-files-found: warn
 
   lint:
     runs-on: ubuntu-26.04
@@ -139,5 +140,6 @@ jobs:
     - name: Run flake8
       run: flake8 src/ scripts/ tests/ --max-line-length=100 --ignore=E203,W503
 
+    # pyproject.toml python_version is 3.11, so this command type-checks as 3.11.
     - name: Run mypy
-      run: mypy src/ --ignore-missing-imports || true
+      run: mypy src/ --ignore-missing-imports

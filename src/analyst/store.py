@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
-from typing import Any, Callable
+from typing import Any, Callable, TypeVar, cast
 
 from .schema import (
     ASSET_SCHEMA,
@@ -30,6 +30,8 @@ from .schema import (
     require_identity,
     stable_id,
 )
+
+_T = TypeVar("_T")
 
 _DDL = """
 CREATE TABLE analyst_alerts (
@@ -532,7 +534,7 @@ class AnalystStore:
                 "suppressions": suppressions,
                 "dedup": dedup,
             }
-            return redact(document)
+            return cast(dict[str, Any], redact(document))
 
         return self._read(run)
 
@@ -562,7 +564,7 @@ class AnalystStore:
         ).fetchone()
         if row is None:
             return None
-        return json.loads(row["body"])
+        return cast(dict[str, Any], json.loads(row["body"]))
 
     def _bodies(self, table: str) -> list[dict[str, Any]]:
         if table not in {"analyst_incidents", "analyst_assets"}:
@@ -617,7 +619,7 @@ class AnalystStore:
         ).fetchone()
         return int(row["n"])
 
-    def _mutate(self, fn: Callable[[], Any]) -> Any:
+    def _mutate(self, fn: Callable[[], _T]) -> _T:
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
@@ -628,7 +630,7 @@ class AnalystStore:
             self._conn.commit()
             return result
 
-    def _read(self, fn: Callable[[], Any]) -> Any:
+    def _read(self, fn: Callable[[], _T]) -> _T:
         with self._lock:
             return fn()
 

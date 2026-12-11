@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from typing import Any, Mapping, cast
 
 import psycopg
 from psycopg.rows import dict_row
@@ -301,7 +301,7 @@ class ResultStore:
             row = self.conn.execute(f"SELECT count(*) AS n FROM {table}").fetchone()
         except psycopg.Error as exc:
             raise PersistenceError(str(exc)) from exc
-        return int(row["n"])
+        return int(cast(Mapping[str, Any], row)["n"])
 
     def event_row(self, event_id: str) -> dict[str, Any] | None:
         try:

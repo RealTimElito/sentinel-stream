@@ -462,7 +462,7 @@ def _flows_from_redis(orchestrator: ReleaseOrchestrator) -> list[dict[str, Any]]
     client = orchestrator.buffer.redis_client
     if client is None:
         raise RuntimeError("redis client is not connected")
-    rows = client.xrange(orchestrator.buffer.stream_name, "-", "+")
+    rows: Any = client.xrange(orchestrator.buffer.stream_name, "-", "+")
     flows: list[dict[str, Any]] = []
     for _stream_id, fields in rows:
         decoded = {_decode(key): _decode(value) for key, value in dict(fields).items()}

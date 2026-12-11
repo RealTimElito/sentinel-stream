@@ -13,7 +13,7 @@ import os
 import platform
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, TypedDict, cast
 
 import numpy as np
 import pandas as pd
@@ -46,7 +46,20 @@ from .training import (
 )
 
 MODEL_VERSION = "sentinel.tgn.v1-beta-dims"
-BETA_MODEL_CONFIG = {
+
+
+class _BetaModelConfig(TypedDict):
+    node_dim: int
+    edge_dim: int
+    time_dim: int
+    memory_dim: int
+    message_dim: int
+    num_layers: int
+    num_heads: int
+    dropout: float
+
+
+BETA_MODEL_CONFIG: _BetaModelConfig = {
     "node_dim": 64,
     "edge_dim": 32,
     "time_dim": 16,
@@ -266,9 +279,10 @@ def run_qualification(
         evaluation_ref=_evaluation_ref(output_dir),
         created_at=local_timestamp(),
     )
+    normalizer_ids = cast(Sequence[str], fitted["fit_row_ids"])
     fit_ids = list(
         dict.fromkeys(
-            list(fitted["fit_row_ids"])
+            list(normalizer_ids)
             + list(baseline.fit_row_ids)
             + [row["row_id"] for row in train_rows]
         )
@@ -291,7 +305,7 @@ def run_qualification(
         "usage": {
             "fit_row_ids": fit_ids,
             "fit_stages": {
-                "normalizer": list(fitted["fit_row_ids"]),
+                "normalizer": list(normalizer_ids),
                 "baseline": list(baseline.fit_row_ids),
                 "tgn": [row["row_id"] for row in train_rows],
             },

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union, cast
 
 import torch
 import torch.nn as nn
@@ -58,7 +58,7 @@ class MessageFunction(nn.Module):
         edge_attr: torch.Tensor,
     ) -> torch.Tensor:
         message_input = torch.cat([src_memory, dst_memory, edge_attr], dim=-1)
-        return self.message_net(message_input)
+        return cast(torch.Tensor, self.message_net(message_input))
 
 
 class TemporalGraphNetwork(nn.Module):
@@ -228,4 +228,4 @@ class TemporalGraphNetwork(nn.Module):
         memories = self.memory.get_memory(torch.arange(num_nodes, device=device))
         refined = self._apply_gnn(memories, src, dst, edge_encoded)
         edge_representation = torch.cat([refined[src], refined[dst]], dim=-1)
-        return self.edge_predictor(edge_representation).squeeze(-1)
+        return cast(torch.Tensor, self.edge_predictor(edge_representation).squeeze(-1))

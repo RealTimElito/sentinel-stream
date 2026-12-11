@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
 
 from src.processing.schema import (
     ALERT_ACTIONS,
@@ -123,7 +123,7 @@ def build_created_alert(
     threshold_version: str,
     severity: str,
     anomaly_score: float,
-    events: list[Mapping[str, Any]],
+    events: Sequence[Mapping[str, Any]],
     actor: str,
     at: str,
 ) -> dict[str, Any]:

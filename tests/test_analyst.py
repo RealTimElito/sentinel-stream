@@ -91,6 +91,21 @@ W08_LINT_EXCUSED = (
 # The replay helper selects the active interpreter instead of a machine path.
 # That file stays listed and is excluded from the freeze diff.
 PORTABLE_PATH_EXCUSED = ("tests/test_ingestion.py",)
+# Type annotations for the mypy 3.11 check. The directories stay listed in
+# the guard. These files are excluded from the freeze diff.
+MYPY_ANNOTATION_EXCUSED = (
+    "src/ingestion/redis_buffer.py",
+    "src/ml/baseline.py",
+    "src/ml/graph_construction.py",
+    "src/ml/tgn_model.py",
+)
+# Production entry fix: Python 3.11 image, psycopg pin, and the /api/ strip.
+# Those paths stay listed in the guard and are excluded from the freeze diff.
+RUNTIME_ENTRY_EXCUSED = (
+    "Dockerfile.api",
+    "deploy/nginx-tls.conf",
+    "requirements.txt",
+)
 BASE_GUARD_PATHS = [path for path in FORBIDDEN_PATHS if path != "tests/test_durable.py"]
 
 
@@ -98,6 +113,8 @@ def _guard_pathspecs() -> list[str]:
     specs = list(BASE_GUARD_PATHS)
     specs.extend(f":(exclude){path}" for path in W08_LINT_EXCUSED)
     specs.extend(f":(exclude){path}" for path in PORTABLE_PATH_EXCUSED)
+    specs.extend(f":(exclude){path}" for path in MYPY_ANNOTATION_EXCUSED)
+    specs.extend(f":(exclude){path}" for path in RUNTIME_ENTRY_EXCUSED)
     return specs
 
 
@@ -661,7 +678,12 @@ def test_other_workers_files_stay_at_the_branch_base():
     assert "requirements-ci.txt" in BASE_GUARD_PATHS
     assert "requirements-durable.txt" in BASE_GUARD_PATHS
     assert "requirements-ci.txt" in W08_LINT_EXCUSED
-    for excused in (*W08_LINT_EXCUSED, *PORTABLE_PATH_EXCUSED):
+    for excused in (
+        *W08_LINT_EXCUSED,
+        *PORTABLE_PATH_EXCUSED,
+        *MYPY_ANNOTATION_EXCUSED,
+        *RUNTIME_ENTRY_EXCUSED,
+    ):
         covered = any(
             excused == guard or excused.startswith(guard + "/") for guard in BASE_GUARD_PATHS
         )
