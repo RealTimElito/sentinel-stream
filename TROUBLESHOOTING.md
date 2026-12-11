@@ -28,7 +28,7 @@ bash scripts/install_system_deps.sh
 1. Update conda: `conda update -n base -c defaults conda`
 2. Try installing packages individually:
    ```bash
-   conda create -n sentinel-stream python=3.9
+   conda create -n sentinel-stream python=3.11
    conda activate sentinel-stream
    conda install pytorch numpy pandas scikit-learn -c pytorch -c conda-forge
    pip install -r requirements.txt
@@ -149,7 +149,7 @@ If you encounter issues not covered here:
    - System logs: `journalctl -u redis` (if using systemd)
 
 2. Verify system requirements:
-   - Python 3.9+
+   - Python 3.11+
    - Redis installed and running
    - libpcap-dev installed (for packet capture)
    - Sufficient disk space and memory

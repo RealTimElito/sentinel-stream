@@ -10,11 +10,11 @@ pip install torch-geometric
 pip install -r requirements-ci.txt
 ```
 
-Hosted run [47666542379](https://github.com/RealTimElito/sentinel-stream/actions/runs/47666542379) on `5b97c8fb06cd4a78e66408d7c036a0fd72935783` failed because `actions/setup-python@v5` could not find Python 3.9 on Ubuntu 26.04. Lint and test were skipped. `ubuntu-latest` had moved to that image. The `actions/python-versions` manifest, read locally on 2026-12-06, has stable linux/x64 Ubuntu 26.04 builds for Python 3.11.15 through 3.11.18 and no Python 3.9 build for 26.04. Python 3.9 on that manifest stops at Ubuntu 24.04. Python 3.11 is the newest minor already listed in `pyproject.toml`.
+Hosted run [47666542379](https://github.com/RealTimElito/sentinel-stream/actions/runs/47666542379) on `5b97c8fb06cd4a78e66408d7c036a0fd72935783` failed because `actions/setup-python@v5` could not find Python 3.9 on Ubuntu 26.04. Lint and test were skipped. `ubuntu-latest` had moved to that image. The `actions/python-versions` manifest, read locally on 2026-12-06, has stable linux/x64 Ubuntu 26.04 builds for Python 3.11.15 through 3.11.18 and no Python 3.9 build for 26.04. Python 3.9 on that manifest stops at Ubuntu 24.04. Python 3.11 is the minimum declared in `pyproject.toml`.
 
-Hosted run [48890566412](https://github.com/RealTimElito/sentinel-stream/actions/runs/48890566412) on `b25850ac623b02145dca4d7738222becc467477d` selected ubuntu-26.04 and CPython 3.11.18. black and flake8 passed. Tests passed with one historical skip. That run does not cover a later commit. mypy stayed non-blocking on that run. The Codecov tokenless upload did not succeed.
+Hosted run [48890566412](https://github.com/RealTimElito/sentinel-stream/actions/runs/48890566412) on `b25850ac623b02145dca4d7738222becc467477d` selected ubuntu-26.04 and CPython 3.11.18. black and flake8 passed. Tests passed with one historical skip. That run does not cover a later commit. mypy stayed non-blocking on that run. The Codecov tokenless upload logged `Token required - not valid tokenless upload`. The test job still writes `coverage.xml` and uploads that file as a workflow artifact until a Codecov token exists.
 
-The local conda file `environment.yml` and the demo image `Dockerfile.api` stay on Python 3.9 so the existing local demo is unchanged. That image still defaults to root. The production profile sets uid 10001, which the image creates.
+The local conda file `environment.yml` uses Python 3.11. The demo image still defaults to root. The production profile sets uid 10001, which the image creates.
 
 ## Local checks
 
@@ -62,4 +62,4 @@ PostgreSQL is opened only after that gate allows a checkpoint. The fixture check
 
 ## Lint pins
 
-The lint job installs `black==26.12.0` and `flake8==7.5.0`. Those are the versions verified locally. `command -v python3.11` was absent on that machine, so the pins were executed with Python 3.12.12, not the workflow interpreter. `mypy` stays unpinned in the workflow install and non-blocking (`|| true`).
+The lint job installs `black==26.12.0` and `flake8==7.5.0`. Those are the versions verified locally. `command -v python3.11` was absent on that machine, so the pins were executed with Python 3.12.12, not the workflow interpreter. `mypy` stays unpinned in the workflow install and non-blocking (`|| true`). `pyproject.toml` sets `python_version` to 3.11, which that command reads from the repository root.
