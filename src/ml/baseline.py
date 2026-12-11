@@ -40,7 +40,7 @@ class NumpyLogistic:
             self.constant_probability = float(labels.mean()) if labels.size else 0.0
             return
         generator = np.random.default_rng(self.seed)
-        weights = generator.normal(scale=0.01, size=features.shape[1])
+        weights = generator.normal(scale=0.01, size=int(features.shape[1]))
         bias = 0.0
         count = max(features.shape[0], 1)
         for _ in range(self.steps):
@@ -89,7 +89,8 @@ def _matrix(rows: Sequence[Mapping]) -> np.ndarray:
 
 
 def _sigmoid(logits: np.ndarray) -> np.ndarray:
-    return 1.0 / (1.0 + np.exp(-np.clip(logits, -30.0, 30.0)))
+    activated: np.ndarray = 1.0 / (1.0 + np.exp(-np.clip(logits, -30.0, 30.0)))
+    return activated
 
 
 def baseline_feature_record() -> Dict[str, object]:

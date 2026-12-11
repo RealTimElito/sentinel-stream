@@ -12,14 +12,28 @@ import hashlib
 import json
 import os
 from dataclasses import dataclass
-from typing import Any, Mapping
+from typing import Any, Mapping, TypedDict
 
 import torch
 
 CHECKPOINT_FORMAT = "sentinel.checkpoint.v1"
 
+
+class ScorerModelConfig(TypedDict):
+    """Beta scorer dimensions. A later contract revision has to change this set."""
+
+    node_dim: int
+    edge_dim: int
+    time_dim: int
+    memory_dim: int
+    message_dim: int
+    num_layers: int
+    num_heads: int
+    dropout: float
+
+
 # Beta scorer dimensions. A later contract revision has to change this set.
-SCORER_MODEL_CONFIG: dict[str, float | int] = {
+SCORER_MODEL_CONFIG: ScorerModelConfig = {
     "node_dim": 64,
     "edge_dim": 32,
     "time_dim": 16,

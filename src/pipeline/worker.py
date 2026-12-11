@@ -24,7 +24,7 @@ import json
 import logging
 import os
 import sys
-from typing import Any, Mapping
+from typing import Any, Mapping, cast
 
 from src.processing.bounds import DURABLE_CONSUMER_GROUP, LIVE_SCOPE
 from src.processing.consumer import DurableConsumer
@@ -108,7 +108,7 @@ def run_production_scored_batch(
     gate = _PredictBeforeCommit(store, service)
     consumer = DurableConsumer(
         buffer,
-        gate,
+        cast(ResultStore, gate),
         consumer_name=CONSUMER_NAME,
         consumer_group=DURABLE_CONSUMER_GROUP,
     )
@@ -129,7 +129,7 @@ def run_production_scored_batch(
 class _PredictBeforeCommit:
     """Call ``predict`` inside ``commit``, before the durable insert."""
 
-    def __init__(self, inner: Any, service: Any) -> None:
+    def __init__(self, inner: ResultStore, service: Any) -> None:
         self.inner = inner
         self._service = service
         self.predict_calls = 0

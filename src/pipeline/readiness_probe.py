@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, cast
 
 import torch
 
@@ -92,7 +92,7 @@ def _state_dict() -> dict[str, torch.Tensor]:
 
 
 def _load_manifest(path: Path) -> dict[str, Any]:
-    document = json.loads(path.read_text(encoding="utf-8"))
+    document = cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
     if document.get("model_version") != SCORER_MODEL_VERSION:
         raise RuntimeError("fixture manifest model_version does not match the scorer")
     if document.get("threshold_approval") == "release":

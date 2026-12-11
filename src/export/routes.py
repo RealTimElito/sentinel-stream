@@ -11,6 +11,7 @@ import os
 import tempfile
 import threading
 from pathlib import Path
+from typing import Any, Callable, TypeVar
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
@@ -23,6 +24,8 @@ from src.export.siem import (
     records_from_analyst_document,
 )
 from src.inference.auth import Principal, require
+
+_T = TypeVar("_T")
 
 router = APIRouter(prefix="/siem", tags=["siem"])
 
@@ -64,7 +67,7 @@ def _exporter() -> SiemExporter:
     return SiemExporter(records_from_analyst_document(document), get_cursor_store())
 
 
-def _call(fn):
+def _call(fn: Callable[[], _T]) -> _T:
     try:
         return fn()
     except SiemExportError as exc:
@@ -75,7 +78,7 @@ def _call(fn):
 def export_siem(
     limit: int = Query(default=50, ge=1, le=500),
     _: Principal = Depends(require("read")),
-) -> dict:
+) -> dict[str, Any]:
     return _call(lambda: _exporter().pull(limit))
 
 
@@ -83,5 +86,5 @@ def export_siem(
 def acknowledge_siem(
     body: AckBody,
     _: Principal = Depends(require("read")),
-) -> dict:
+) -> dict[str, Any]:
     return _call(lambda: _exporter().acknowledge(body.record_ids))

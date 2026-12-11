@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable, TypeVar
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
@@ -23,6 +23,8 @@ from src.analyst.schema import (
 )
 from src.analyst.store import get_store
 from src.inference.auth import Principal, request_limit_status, require
+
+_T = TypeVar("_T")
 
 router = APIRouter(prefix="/v1", tags=["analyst"])
 
@@ -94,7 +96,7 @@ def _json(status_code: int, payload: dict[str, Any]) -> JSONResponse:
     return JSONResponse(status_code=status_code, content=payload)
 
 
-def _call(fn: Any) -> Any:
+def _call(fn: Callable[[], _T]) -> _T:
     try:
         return fn()
     except AnalystNotFound as exc:

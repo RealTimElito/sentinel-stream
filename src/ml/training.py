@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import random
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, cast
 
 import numpy as np
 import torch
@@ -79,11 +79,12 @@ class TGNTrainer:
 
         for epoch in range(num_epochs):
             epoch_losses = []
-            iterator = (
+            progress = (
                 tqdm(train_loader, desc=f"Pretrain Epoch {epoch + 1}/{num_epochs}")
                 if verbose
-                else train_loader
+                else None
             )
+            iterator = train_loader if progress is None else progress
 
             for graphs, _ in iterator:
                 batch_loss = 0.0
@@ -97,8 +98,8 @@ class TGNTrainer:
                     batch_loss += float(loss.item())
                 self.optimizer.step()
                 epoch_losses.append(batch_loss / max(len(graphs), 1))
-                if verbose:
-                    iterator.set_postfix({"loss": epoch_losses[-1]})
+                if progress is not None:
+                    progress.set_postfix({"loss": epoch_losses[-1]})
 
             avg_loss = float(np.mean(epoch_losses)) if epoch_losses else 0.0
             losses.append(avg_loss)
@@ -127,11 +128,12 @@ class TGNTrainer:
 
         for epoch in range(num_epochs):
             epoch_train_losses = []
-            iterator = (
+            progress = (
                 tqdm(train_loader, desc=f"Train Epoch {epoch + 1}/{num_epochs}")
                 if verbose
-                else train_loader
+                else None
             )
+            iterator = train_loader if progress is None else progress
 
             for graphs, labels in iterator:
                 labels = labels.to(self.device)
@@ -146,8 +148,8 @@ class TGNTrainer:
                     batch_loss += float(loss.item())
                 self.optimizer.step()
                 epoch_train_losses.append(batch_loss / max(len(graphs), 1))
-                if verbose:
-                    iterator.set_postfix({"loss": epoch_train_losses[-1]})
+                if progress is not None:
+                    progress.set_postfix({"loss": epoch_train_losses[-1]})
 
             avg_train_loss = float(np.mean(epoch_train_losses)) if epoch_train_losses else 0.0
             train_losses.append(avg_train_loss)
@@ -224,9 +226,9 @@ class TGNTrainer:
         logger.info("Model loaded from %s", path)
 
 
-def load_config(config_path: str) -> Dict:
+def load_config(config_path: str) -> Dict[str, Any]:
     with open(config_path, "r", encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
+        return cast(Dict[str, Any], yaml.safe_load(handle))
 
 
 def set_training_seed(seed: int) -> None:
