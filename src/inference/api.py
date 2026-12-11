@@ -9,7 +9,7 @@ import os
 import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 import torch
 import uvicorn
@@ -36,9 +36,12 @@ from ..utils.feature_engineering import extract_flow_features
 from ..export.routes import router as siem_router
 from .analyst import router as analyst_router
 from .auth import Principal, principal_from_websocket, require, scoring_socket_allowed
-from ..pipeline.worker import run_production_profile_worker
+from ..pipeline.worker import checkpoint_rejected, run_production_profile_worker
 from .checkpoint import SCORER_MODEL_CONFIG, load_into
 from .readiness import FEATURE_VERSION, decide
+
+if TYPE_CHECKING:
+    from ..ingestion.redis_buffer import RedisBuffer
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -141,7 +144,7 @@ class InferenceService:
         self.graph_builder = NetworkGraphBuilder(
             time_window=self.config.get("data", {}).get("time_window", 60.0)
         )
-        self.redis_buffer = None
+        self.redis_buffer: Optional[RedisBuffer] = None
         self._init_redis()
 
     def _init_redis(self) -> None:
@@ -166,7 +169,16 @@ class InferenceService:
         model_path = os.getenv(
             "MODEL_PATH", self.config["model"].get("path", "./models/tgn_model.pt")
         )
-        model = TemporalGraphNetwork(**SCORER_MODEL_CONFIG)
+        model = TemporalGraphNetwork(
+            node_dim=_scorer_int("node_dim"),
+            edge_dim=_scorer_int("edge_dim"),
+            time_dim=_scorer_int("time_dim"),
+            memory_dim=_scorer_int("memory_dim"),
+            message_dim=_scorer_int("message_dim"),
+            num_layers=_scorer_int("num_layers"),
+            num_heads=_scorer_int("num_heads"),
+            dropout=_scorer_dropout(),
+        )
         self.model = model.to(self.device)
         self._apply_checkpoint(model_path)
         return self.model
@@ -369,6 +381,43 @@ class InferenceService:
                 await asyncio.sleep(1)
 
 
+def _scorer_int(name: str) -> int:
+    """Return one beta-scorer dimension. The shipped values are unchanged."""
+    value = SCORER_MODEL_CONFIG[name]
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    raise TypeError(f"SCORER_MODEL_CONFIG[{name}] must be an int")
+
+
+def _scorer_dropout() -> float:
+    """Return the beta-scorer dropout. The shipped value is unchanged."""
+    value = SCORER_MODEL_CONFIG["dropout"]
+    if isinstance(value, float):
+        return value
+    raise TypeError("SCORER_MODEL_CONFIG[dropout] must be a float")
+
+
+def _refuse_production_demo_checkpoint(service: InferenceService) -> None:
+    """Refuse a demo checkpoint before predict when the profile is production.
+
+    The fixture profile still scores that checkpoint. production_ready is
+    left as the service already has it.
+    """
+    if os.environ.get("SENTINEL_PROFILE") != "production":
+        return
+    reason = checkpoint_rejected(service)
+    if reason != "checkpoint_demo_only":
+        return
+    raise HTTPException(
+        status_code=503,
+        detail={
+            "error": "production_scoring_declined",
+            "production_ready": False,
+            "reason": reason,
+        },
+    )
+
+
 def _production_declined(service: InferenceService) -> HTTPException:
     return HTTPException(
         status_code=503,
@@ -423,6 +472,7 @@ async def demo_predict() -> PredictionResponse:
     """Score a small synthetic flow batch (useful for dashboard smoke tests)."""
     if inference_service is None:
         raise HTTPException(status_code=503, detail="Inference service not initialized")
+    _refuse_production_demo_checkpoint(inference_service)
     if not inference_service.demo_compatible:
         raise HTTPException(
             status_code=503,
