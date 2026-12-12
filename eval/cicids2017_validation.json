@@ -1,0 +1,479 @@
+{
+  "capture_live": false,
+  "checkpoint": {
+    "contains_raw_flows": false,
+    "file_name": "cicids2017_validation.pt",
+    "file_sha256": "3f5af3c57d7aa9174c0298cd0325055f176e61537c3c24b47d5538521eca4f04",
+    "gitignored": true,
+    "state_dict_sha256": "2e3fe13705679f8bdc8a2ed380577e3289ee74f3c02048b740d5c94e8db6e78b"
+  },
+  "dataset_files": [
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 77123859,
+      "data_rows": 225745,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 97718,
+        "DDoS": 128027
+      },
+      "name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 68,
+      "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 76906168,
+      "data_rows": 286467,
+      "endpoint_columns_present": false,
+      "environment_holdout": true,
+      "labels": {
+        "BENIGN": 127537,
+        "PortScan": 158930
+      },
+      "name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 742,
+      "sha256": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 58316725,
+      "data_rows": 191033,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 189067,
+        "Bot": 1966
+      },
+      "name": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 244,
+      "sha256": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 176927918,
+      "data_rows": 529918,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 529918
+      },
+      "name": "Monday-WorkingHours.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 874,
+      "sha256": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 83102436,
+      "data_rows": 288602,
+      "endpoint_columns_present": false,
+      "environment_holdout": true,
+      "labels": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      },
+      "name": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 414,
+      "sha256": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 52023263,
+      "data_rows": 170366,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 168186,
+        "Web Attack - Brute Force": 1507,
+        "Web Attack - Sql Injection": 21,
+        "Web Attack - XSS": 652
+      },
+      "name": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 270,
+      "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 135078995,
+      "data_rows": 445909,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 432074,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "name": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 528,
+      "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 225166395,
+      "data_rows": 692703,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 440031,
+        "DoS GoldenEye": 10293,
+        "DoS Hulk": 231073,
+        "DoS Slowhttptest": 5499,
+        "DoS slowloris": 5796,
+        "Heartbleed": 11
+      },
+      "name": "Wednesday-workingHours.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 2594,
+      "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+      "timestamp_column_present": false
+    }
+  ],
+  "download_executed": false,
+  "endpoint_columns_present": false,
+  "feature_map_version": "cicids2017.flow-export.v2",
+  "final_holdout_evaluated": false,
+  "limitations": [
+    "metrics_are_validation_not_final_holdout",
+    "threshold_was_selected_on_the_same_validation_rows",
+    "operating_metrics_are_optimistic_relative_to_the_untouched_holdout",
+    "scored_rows_are_a_systematic_sample_when_the_split_exceeds_the_cap",
+    "export_has_no_timestamp_column",
+    "time_axis_is_capture_calendar_then_file_row_order",
+    "export_has_no_endpoint_addresses",
+    "each_graph_is_one_flow_and_memory_resets_every_forward",
+    "environment_holdout_files_are_not_opened_by_the_trainer",
+    "time_holdout_rows_are_not_scored",
+    "not_a_release_measurement"
+  ],
+  "measurement": {
+    "audit": [
+      {
+        "result": "passed",
+        "sequence": 1,
+        "step": "leakage_check"
+      },
+      {
+        "sequence": 2,
+        "step": "split"
+      },
+      {
+        "held_out_environment_count": 575069,
+        "held_out_time_count": 338352,
+        "opened_for_fit": false,
+        "scored": false,
+        "sequence": 3,
+        "step": "holdout_withheld"
+      },
+      {
+        "row_count": 4000,
+        "sequence": 4,
+        "step": "fit_normalizer"
+      },
+      {
+        "row_count": 4000,
+        "sequence": 5,
+        "step": "fit_baseline"
+      },
+      {
+        "row_count": 4000,
+        "sequence": 6,
+        "step": "fit_tgn",
+        "validation_loader": false
+      },
+      {
+        "row_count": 4000,
+        "sequence": 7,
+        "step": "score_validation"
+      },
+      {
+        "row_count": 4000,
+        "sequence": 8,
+        "step": "calibrate_validation"
+      },
+      {
+        "decision_threshold": 0.03369047581171586,
+        "model": "tgn",
+        "sequence": 9,
+        "step": "freeze_threshold"
+      },
+      {
+        "decision_threshold": 0.024611421636952624,
+        "model": "logistic_flow_baseline",
+        "sequence": 10,
+        "step": "freeze_threshold"
+      }
+    ],
+    "comparison": {
+      "models": [
+        "tgn",
+        "logistic_flow_baseline"
+      ],
+      "same_split": true,
+      "validation": {
+        "logistic_flow_baseline": {
+          "count": 4000,
+          "decision_threshold": 0.024611421636952624,
+          "false_negative": 0,
+          "false_positive": 3903,
+          "false_positive_rate": 0.9979544873433904,
+          "final_holdout": false,
+          "mean_score_labeled_negative": 0.0332262477100255,
+          "mean_score_labeled_positive": 0.026483708936602082,
+          "metrics_split": "validation",
+          "per_category": {
+            "BENIGN": {
+              "labeled_positive": 0,
+              "predicted_positive": 3903,
+              "rows": 3911
+            },
+            "Bot": {
+              "labeled_positive": 3,
+              "predicted_positive": 3,
+              "rows": 3
+            },
+            "DoS GoldenEye": {
+              "labeled_positive": 54,
+              "predicted_positive": 54,
+              "rows": 54
+            },
+            "Web Attack - Brute Force": {
+              "labeled_positive": 22,
+              "predicted_positive": 22,
+              "rows": 22
+            },
+            "Web Attack - XSS": {
+              "labeled_positive": 10,
+              "predicted_positive": 10,
+              "rows": 10
+            }
+          },
+          "positive_prevalence": 0.02225,
+          "pr_auc": 0.011803219773250603,
+          "pr_auc_defined": true,
+          "precision": 0.022294589178356715,
+          "recall": 1.0,
+          "release_gate": "open",
+          "release_measurement": false,
+          "true_negative": 8,
+          "true_positive": 89
+        },
+        "tgn": {
+          "count": 4000,
+          "decision_threshold": 0.03369047581171586,
+          "false_negative": 0,
+          "false_positive": 3899,
+          "false_positive_rate": 0.9969317310150857,
+          "final_holdout": false,
+          "mean_score_labeled_negative": 0.03394950314502768,
+          "mean_score_labeled_positive": 0.033827871998131184,
+          "metrics_split": "validation",
+          "per_category": {
+            "BENIGN": {
+              "labeled_positive": 0,
+              "predicted_positive": 3899,
+              "rows": 3911
+            },
+            "Bot": {
+              "labeled_positive": 3,
+              "predicted_positive": 3,
+              "rows": 3
+            },
+            "DoS GoldenEye": {
+              "labeled_positive": 54,
+              "predicted_positive": 54,
+              "rows": 54
+            },
+            "Web Attack - Brute Force": {
+              "labeled_positive": 22,
+              "predicted_positive": 22,
+              "rows": 22
+            },
+            "Web Attack - XSS": {
+              "labeled_positive": 10,
+              "predicted_positive": 10,
+              "rows": 10
+            }
+          },
+          "positive_prevalence": 0.02225,
+          "pr_auc": 0.012144712594903052,
+          "pr_auc_defined": true,
+          "precision": 0.022316950852557672,
+          "recall": 1.0,
+          "release_gate": "open",
+          "release_measurement": false,
+          "true_negative": 12,
+          "true_positive": 89
+        }
+      }
+    },
+    "final_holdout_evaluated": false,
+    "frozen_thresholds": {
+      "logistic_flow_baseline": {
+        "config_default_0_5_is_release_approved": false,
+        "decision_threshold": 0.024611421636952624,
+        "held_out_rows_consulted": false,
+        "model": "logistic_flow_baseline",
+        "selected_on": "validation",
+        "threshold_approval": "test"
+      },
+      "tgn": {
+        "config_default_0_5_is_release_approved": false,
+        "decision_threshold": 0.03369047581171586,
+        "held_out_rows_consulted": false,
+        "model": "tgn",
+        "selected_on": "validation",
+        "threshold_approval": "test"
+      }
+    },
+    "graph_policy": "one_flow_per_graph_memory_reset_each_forward",
+    "holdout_evaluated": false,
+    "hyperparameters": {
+      "baseline_feature_names": [
+        "packet_count",
+        "total_bytes",
+        "duration",
+        "dst_port",
+        "entropy",
+        "size_mean",
+        "inter_arrival_mean"
+      ],
+      "device": "cpu",
+      "epochs": 3,
+      "held_out_captures": [
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+      ],
+      "held_out_environment_count": 575069,
+      "held_out_time_count": 338352,
+      "held_out_time_start": 4000000078426.0,
+      "learning_rate": 0.001,
+      "model_config": {
+        "dropout": 0.1,
+        "edge_dim": 32,
+        "memory_dim": 64,
+        "message_dim": 64,
+        "node_dim": 64,
+        "num_heads": 4,
+        "num_layers": 2,
+        "time_dim": 16
+      },
+      "positive_class_weight": 5.033182503770739,
+      "positive_class_weight_source": "train_rows_only",
+      "train_quantile": 0.7,
+      "validation_quantile": 0.85,
+      "weight_decay": 1e-05
+    },
+    "metrics_population": "systematic_sample_of_validation_split",
+    "metrics_split": "validation",
+    "release_metrics_claimed": false,
+    "schema_version": "sentinel.detection_validation.v1",
+    "seed": 7,
+    "seed_not_used_for": [
+      "row_assignment",
+      "systematic_sample"
+    ],
+    "split": {
+      "applied_before_fit": true,
+      "train": {
+        "count": 4000,
+        "row_ids": []
+      },
+      "validation": {
+        "count": 4000,
+        "row_ids": []
+      }
+    },
+    "threshold_and_metrics_share_validation_rows": true,
+    "threshold_selected_on": "validation",
+    "usage": {
+      "calibration_row_ids": [],
+      "fit_row_count": 4000,
+      "fit_row_ids": [],
+      "held_out_row_count": 913421,
+      "held_out_row_ids": [],
+      "held_out_scored": false,
+      "held_out_used_for_calibration": false,
+      "held_out_used_for_fit": false,
+      "scored_row_count": 4000,
+      "scored_row_ids": []
+    },
+    "validation_labels_used_during_fit": false
+  },
+  "metrics_split": "validation",
+  "production_ready": false,
+  "release_metrics_claimed": false,
+  "sample": {
+    "fit_population": "systematic_sample_of_train_split",
+    "method": "systematic_endpoints_included",
+    "scored_population": "systematic_sample_of_validation_split",
+    "seed_used_for_row_selection": false,
+    "train_rows_fit": 4000,
+    "train_rows_in_split": 1578971,
+    "validation_rows_in_split": 338351,
+    "validation_rows_scored": 4000
+  },
+  "schema_version": "sentinel.cicids2017.validation_summary.v1",
+  "split_composition_not_model_metrics": {
+    "time_holdout_unscored": {
+      "BENIGN": 208484,
+      "Bot": 1841,
+      "DDoS": 128027
+    },
+    "train": {
+      "BENIGN": 1317080,
+      "DoS GoldenEye": 5677,
+      "DoS Hulk": 231073,
+      "DoS Slowhttptest": 5499,
+      "DoS slowloris": 5796,
+      "FTP-Patator": 7938,
+      "Heartbleed": 11,
+      "SSH-Patator": 5897
+    },
+    "validation": {
+      "BENIGN": 331430,
+      "Bot": 125,
+      "DoS GoldenEye": 4616,
+      "Web Attack - Brute Force": 1507,
+      "Web Attack - Sql Injection": 21,
+      "Web Attack - XSS": 652
+    }
+  },
+  "threshold_approval": "test",
+  "time_axis": "capture_calendar_then_file_row_order",
+  "timestamp_column_present": false,
+  "untouched_holdout": {
+    "environment_filenames": [
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+    ],
+    "environment_label_counts": {
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+        "BENIGN": 127537,
+        "PortScan": 158930
+      },
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      }
+    },
+    "evaluated": false,
+    "time_holdout_first_capture": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "time_holdout_first_row_index": 78426,
+    "time_holdout_rows": 338352
+  }
+}

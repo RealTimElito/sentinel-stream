@@ -35,6 +35,9 @@ ENV/
 # Data & Models
 data/
 models/
+
+# Local detection evidence. Inventory files record absolute dataset paths.
+coordination/evidence/DETECT/
 *.pkl
 *.h5
 *.pt
