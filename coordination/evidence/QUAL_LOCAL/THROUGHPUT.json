@@ -1,0 +1,290 @@
+{
+  "capture_live": false,
+  "checkpoint_label": "fixture",
+  "dataset_downloaded": false,
+  "deployed": false,
+  "detection_quality": {
+    "approved_labeled_holdout_present": false,
+    "dataset_downloaded": false,
+    "evidence": "insufficient",
+    "false_positive_rate": null,
+    "precision": null,
+    "recall": null
+  },
+  "detection_quality_result": false,
+  "failure_injection": {
+    "commit_before_ack": {
+      "acked_before_restart": false,
+      "during_outage": "insert committed; the process stopped before XACK while Redis was paused",
+      "identities_after_restart": 1,
+      "identities_before_restart": 1,
+      "injection": "docker pause of Redis inside after_commit, after the PostgreSQL insert and before XACK, then unpause and consume the pending entry",
+      "observed_duplicate_rows": 0,
+      "observed_durable_loss_rows": 0,
+      "pending_after_restart": 0,
+      "pending_before_restart": 1,
+      "recovery_time_definition": "Wall clock of resume_scored_pending after Redis is unpaused. The pause itself is not included. This is not an agreed RTO.",
+      "recovery_time_seconds": 0.002405,
+      "resume_acked": 1,
+      "resume_committed": 0,
+      "resume_dispositions": [
+        "duplicate"
+      ],
+      "resume_durable_deduplicated": 1,
+      "rows_after_restart": 1,
+      "rows_before_restart": 1,
+      "single_durable_row": true
+    },
+    "postgresql": {
+      "after_recovery": {
+        "acked": 1,
+        "committed": 1,
+        "dispositions": [
+          "committed"
+        ],
+        "identities": 1,
+        "model_calls": 1,
+        "pending": 0,
+        "rows": 1
+      },
+      "during_outage": "refused",
+      "in_flight": "one Redis entry delivered into the pending list while PostgreSQL was down",
+      "injection": "docker kill of the ephemeral PostgreSQL container, then docker start",
+      "observed_durable_loss_rows": 0,
+      "observed_unrecovered_rows": 0,
+      "pending_after_restart_before_retry": 1,
+      "postgres_ready_seconds": 0.487782,
+      "recovered": true,
+      "recovery_time_definition": "Wall clock from docker start until the retry consume returns and the row count is read. Includes PostgreSQL ready time. This is not an agreed RTO.",
+      "recovery_time_seconds": 0.968092,
+      "refusal": {
+        "acked": 0,
+        "database_failures": 1,
+        "dispositions": [
+          "database_failure"
+        ],
+        "errors": [
+          "consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request."
+        ],
+        "seconds": 0.000776
+      },
+      "rows_after_restart_before_retry": 0,
+      "rows_before": 0,
+      "when": "after XADD of one normalized flow_replay event and before consume"
+    },
+    "redis": {
+      "acked_while_refused": 0,
+      "after_recovery": {
+        "acked": 1,
+        "committed": 1,
+        "dispositions": [
+          "committed"
+        ],
+        "identities": 1,
+        "model_calls": 1,
+        "pending": 0,
+        "rows": 1
+      },
+      "during_outage": "refused",
+      "in_flight": "one event published to Redis and not yet consumed",
+      "injection": "docker pause of the ephemeral Redis container",
+      "observed_durable_loss_rows": 0,
+      "observed_unrecovered_rows": 0,
+      "pending_after_unpause_before_retry": 0,
+      "pending_before": 0,
+      "recovered": true,
+      "recovery_time_definition": "Wall clock from docker unpause until the recovered consume returns and the row count is read. Includes Redis ready time.",
+      "recovery_time_seconds": 0.078185,
+      "redis_ready_seconds": 0.04147,
+      "refusal": {
+        "error": "Timeout reading from socket",
+        "exception_type": "TimeoutError",
+        "seconds": 2.001629
+      },
+      "rows_before": 0,
+      "rows_while_refused": 0,
+      "when": "after XADD of one normalized flow_replay event and before consume"
+    },
+    "targets": {
+      "agreement": "open",
+      "note": "Observed loss and recovery time are recorded separately. They do not set or meet an agreed RPO or RTO.",
+      "retention_duration": null,
+      "rpo": null,
+      "rto": null
+    }
+  },
+  "feature_version": null,
+  "feature_version_stays_unset": true,
+  "fixture": true,
+  "fixture_results_are_production_validation": false,
+  "fixture_source": "tests/fixtures/release/flow_replay.jsonl",
+  "gates_remaining_open": [
+    "approved labeled holdout before any recall, precision, or false-positive claim",
+    "inference p95 below 200 ms at an agreed declared load",
+    "unexplained loss within an agreed declared capacity",
+    "agreed RPO/RTO and retention",
+    "pilot authorization",
+    "production deploy",
+    "FEATURE_VERSION still unset, so a default production process stays unready",
+    "fixture checkpoint is not production-ready"
+  ],
+  "hardware": {
+    "cpu_count": 24,
+    "cpu_model": "AMD Ryzen 9 7900X 12-Core Processor",
+    "cuda_available": false,
+    "mem_total_kib": 128645704,
+    "note": "This is the machine that ran the fixture. It is not a declared production hardware envelope.",
+    "observed_device": "cpu",
+    "production_envelope": false,
+    "torch_device_env": "cpu",
+    "torch_version": "2.15.0+cpu"
+  },
+  "head_sha_at_run": "f9aaa95e32d5c21607b4ea5e9bfa5e8206f23022",
+  "input_class": "synthetic_fixture",
+  "label": "PROVISIONAL",
+  "local_branch": "qual/post-merge",
+  "measured_code_sha": "f9aaa95e32d5c21607b4ea5e9bfa5e8206f23022",
+  "model": {
+    "filename": "tgn_model.pt",
+    "gitignored_local_file": true,
+    "production_checkpoint": false,
+    "release_artifact": false,
+    "repo_relative": "models/tgn_model.pt",
+    "sha256": "4eed611e56fdb90a77cccfa7e4332ea668c922332cfcfedcf8fdaa9c2f1e377f"
+  },
+  "official_gates": {
+    "availability_99_9_percent": "open",
+    "false_positives_at_most_1_percent": "open",
+    "inference_p95_below_200ms_at_declared_load": "open",
+    "pilot": "open",
+    "precision_at_least_90_percent": "open",
+    "production": "open",
+    "recall_at_least_95_percent": "open",
+    "recovery_within_agreed_rpo_rto": "open",
+    "zero_unexplained_loss_within_declared_capacity": "open"
+  },
+  "official_gates_closed": [],
+  "origin_main_moved": false,
+  "origin_main_sha": "374912c16d295fc98f76790643d4a17426151ac0",
+  "production_ready": false,
+  "production_validation": false,
+  "pull_request_opened": false,
+  "pushed": false,
+  "readiness_reason": "checkpoint_demo_only",
+  "record_type": "provisional_throughput_and_outage",
+  "recorded_at": "2026-12-12T11:18:09.297+0100",
+  "repo_compose_up": false,
+  "schema_version": "sentinel.evidence.v1",
+  "score_class": "demo",
+  "services": {
+    "compose_project": "qual-throughput",
+    "host_ports_not_published": [
+      3000,
+      6379,
+      8000,
+      8443
+    ],
+    "postgres_bind": [
+      "127.0.0.1:15432"
+    ],
+    "postgres_container": "qual-throughput-postgres",
+    "postgres_image": "postgres:17-alpine",
+    "redis_bind": [
+      "127.0.0.1:16379"
+    ],
+    "redis_container": "qual-throughput-redis",
+    "redis_image": "redis:7-alpine",
+    "torn_down_after_run": true,
+    "torn_down_by_script": false,
+    "torn_down_note": "docker compose -p qual-throughput down -v removed the containers, volumes, and network after the script exited. The script itself does not remove them.",
+    "volumes_and_network_removed": true
+  },
+  "sustained": {
+    "achieved_ack_per_second": 146.65255,
+    "achieved_durable_rows_per_second": 109.989412,
+    "achieved_model_calls_per_second": 36.663137,
+    "achieved_throughput_definition": "Acks, durable rows, and model calls in the measured window, each divided by the same wall clock. Dedup and aggregation make the three rates different. These are provisional fixture rates.",
+    "below_200ms_is_not_the_latency_gate": true,
+    "below_200ms_on_fixture_samples": true,
+    "capacity_gate": "open",
+    "capacity_gate_reason": "Declared capacity is unagreed. A fixture replay rate does not close the unexplained-loss capacity gate.",
+    "checkpoint_label": "fixture",
+    "counts": {
+      "accepted": 6603,
+      "acked": 8804,
+      "deduplicated": 4402,
+      "dropped": 0,
+      "durable_deduplicated": 2201,
+      "model_calls": 2201,
+      "pending": 0,
+      "postgresql_rows": 6603,
+      "publisher_deduplicated": 2201,
+      "rejected": 0,
+      "source_records_seen": 8804
+    },
+    "declared_capacity_agreed": false,
+    "declared_load": null,
+    "declared_load_agreed": false,
+    "deduplicated_definition": "publisher_deduplicated plus durable_deduplicated. Those are different stages and are also stored separately.",
+    "detection_quality_result": false,
+    "duration_seconds": 60.033051,
+    "duration_seconds_meets_60s": true,
+    "fixture": true,
+    "full_path_definition": "Wall clock from the start of normalization until DurableConsumer.poll returns.",
+    "full_path_ms": {
+      "max_ms": 83.279,
+      "min_ms": 10.532,
+      "p95_ms": 36.474,
+      "percentile_method": "nearest-rank ceil(0.95 * n)",
+      "sample_count": 2201
+    },
+    "inference_ms": {
+      "max_ms": 52.204,
+      "min_ms": 1.014,
+      "p95_ms": 2.084,
+      "percentile_method": "nearest-rank ceil(0.95 * n)",
+      "sample_count": 2201
+    },
+    "input_rate_definition": "Source records in the measured window divided by the wall clock of that window, including fixture rewrite and loop overhead, excluding the warm-up.",
+    "input_rate_source_records_per_second": 146.65255,
+    "label": "PROVISIONAL",
+    "latency_gate": "open",
+    "latency_gate_reason": "Declared load is unagreed. A fixture p95 is not the release gate 'below 200 ms at declared load'.",
+    "pacing": "unpaced",
+    "pending_definition": "Redis pending entries for the consumer group at the end of the window.",
+    "processing_ack_per_second": 151.554904,
+    "processing_durable_rows_per_second": 113.666178,
+    "processing_input_rate_definition": "Source records divided by the sum of full-path durations. Full path starts at normalization and ends when DurableConsumer.poll returns. Reset time is not included because the stores are not reset between batches.",
+    "processing_input_rate_source_records_per_second": 151.554904,
+    "processing_model_calls_per_second": 37.888726,
+    "production_ready": false,
+    "production_validation": false,
+    "queue_lag_definition": "Wall clock from the return of the last XADD in the batch until DurableConsumer.poll returns. InferenceService.predict runs inside that interval, before the PostgreSQL insert and before ACK.",
+    "queue_lag_ms": {
+      "max_ms": 79.638,
+      "min_ms": 9.218,
+      "p95_ms": 32.197,
+      "percentile_method": "nearest-rank ceil(0.95 * n)",
+      "sample_count": 2201
+    },
+    "reset_between_batches": false,
+    "rows_after_window": 7755,
+    "rows_before_window_including_warmup": 1152,
+    "sample_count": 2201,
+    "score_class": "demo",
+    "score_recorded": false,
+    "timed_path_seconds": 58.091159,
+    "warmup": {
+      "batches_discarded": 384,
+      "duration_seconds": 5.001102,
+      "excluded_from_measured_counts": true,
+      "method": "The same repeated flow_replay batches run before the clock starts. Their counts, percentiles, and rates are discarded. Their durable rows stay in PostgreSQL and are excluded by using only measured-window deltas.",
+      "target_seconds": 5,
+      "window_end": "2026-12-12T11:17:05.466+0100",
+      "window_start": "2026-12-12T11:17:00.465+0100"
+    },
+    "window_end": "2026-12-12T11:18:05.499+0100",
+    "window_start": "2026-12-12T11:17:05.466+0100",
+    "workload": "Unpaced repeated synthetic fixture derived from tests/fixtures/release/flow_replay.jsonl. Each batch has two records on one 5-tuple, one record on another 5-tuple, and one exact publisher duplicate of the first line. The first normalized event is published to Redis again. Record ids and timestamps are unique per batch, so a later batch is not a durable duplicate of an earlier batch. Redis and PostgreSQL are not flushed inside the window. The file rewrite sits in the wall clock and outside full_path."
+  }
+}
