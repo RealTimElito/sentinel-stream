@@ -15,7 +15,11 @@ import numpy as np
 import pytest
 
 from src.ingestion.provenance import FEATURE_NAMES
-from src.ml.cicids2017 import ENVIRONMENT_HOLDOUT_FILENAMES, HoldoutCaptureError, features_from_values
+from src.ml.cicids2017 import (
+    ENVIRONMENT_HOLDOUT_FILENAMES,
+    HoldoutCaptureError,
+    features_from_values,
+)
 from src.ml.development_folds import (
     FORBIDDEN_ENTIRE_FILES,
     FRIDAY_DDOS_FILENAME,
