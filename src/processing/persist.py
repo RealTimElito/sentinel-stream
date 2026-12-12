@@ -29,6 +29,11 @@ def _clip(text: str, limit: int = 500) -> str:
     return text[:limit]
 
 
+def _optional_dict_row(row: Any) -> dict[str, Any] | None:
+    """Give fetchone() a concrete type when psycopg stubs are not installed."""
+    return cast(dict[str, Any] | None, row)
+
+
 class ResultStore:
     """PostgreSQL store. Each public write commits before it returns."""
 
@@ -305,19 +310,23 @@ class ResultStore:
 
     def event_row(self, event_id: str) -> dict[str, Any] | None:
         try:
-            return self.conn.execute(
-                "SELECT * FROM durable_events WHERE event_id = %s",
-                (event_id,),
-            ).fetchone()
+            return _optional_dict_row(
+                self.conn.execute(
+                    "SELECT * FROM durable_events WHERE event_id = %s",
+                    (event_id,),
+                ).fetchone()
+            )
         except psycopg.Error as exc:
             raise PersistenceError(str(exc)) from exc
 
     def alert_row(self, alert_id: str) -> dict[str, Any] | None:
         try:
-            return self.conn.execute(
-                "SELECT * FROM durable_alerts WHERE alert_id = %s",
-                (alert_id,),
-            ).fetchone()
+            return _optional_dict_row(
+                self.conn.execute(
+                    "SELECT * FROM durable_alerts WHERE alert_id = %s",
+                    (alert_id,),
+                ).fetchone()
+            )
         except psycopg.Error as exc:
             raise PersistenceError(str(exc)) from exc
 
@@ -334,19 +343,23 @@ class ResultStore:
 
     def attempt_row(self, stream_id: str) -> dict[str, Any] | None:
         try:
-            return self.conn.execute(
-                "SELECT * FROM delivery_attempts WHERE stream_id = %s",
-                (stream_id,),
-            ).fetchone()
+            return _optional_dict_row(
+                self.conn.execute(
+                    "SELECT * FROM delivery_attempts WHERE stream_id = %s",
+                    (stream_id,),
+                ).fetchone()
+            )
         except psycopg.Error as exc:
             raise PersistenceError(str(exc)) from exc
 
     def quarantine_row(self, stream_id: str) -> dict[str, Any] | None:
         try:
-            return self.conn.execute(
-                "SELECT * FROM quarantine_records WHERE stream_id = %s",
-                (stream_id,),
-            ).fetchone()
+            return _optional_dict_row(
+                self.conn.execute(
+                    "SELECT * FROM quarantine_records WHERE stream_id = %s",
+                    (stream_id,),
+                ).fetchone()
+            )
         except psycopg.Error as exc:
             raise PersistenceError(str(exc)) from exc
 
