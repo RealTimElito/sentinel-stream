@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 
 import pytest
+import yaml
 
 from src.pipeline.scored_path import load_fixture_service, write_fixture_inference_config
 from src.pipeline.worker import (
@@ -113,6 +114,22 @@ def test_documented_command_is_the_production_profile() -> None:
     assert "6379:6379" not in compose
     assert "3000:3000" not in compose
     assert "8443:8443" not in compose
+
+
+def test_tls_publish_uses_a_non_internal_network() -> None:
+    """An internal network drops published ports, so ingress needs an edge."""
+    document = yaml.safe_load(
+        (ROOT / "deploy" / "docker-compose.prod.yml").read_text(encoding="utf-8")
+    )
+    networks = document["networks"]
+    assert networks["sentinel-private"]["internal"] is True
+    assert networks["sentinel-edge"].get("internal") is not True
+    ingress_networks = document["services"]["ingress"]["networks"]
+    assert ingress_networks == ["sentinel-private", "sentinel-edge"]
+    for name, body in document["services"].items():
+        if name == "ingress":
+            continue
+        assert body["networks"] == ["sentinel-private"]
 
 
 def test_demo_checkpoint_is_rejected_before_scoring(

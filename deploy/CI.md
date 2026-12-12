@@ -30,8 +30,8 @@ bash deploy/check_local.sh
 
 The production file:
 
-- keeps Redis and PostgreSQL on an internal network with no host ports
-- publishes only the TLS ingress (default `127.0.0.1:8443`)
+- keeps Redis, PostgreSQL, the API, and the dashboard on an internal network with no host ports
+- publishes only the TLS ingress (default `127.0.0.1:8443`) on a separate non-internal edge network, because an internal network does not deliver published ports
 - injects `REDIS_PASSWORD`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, and `SENTINEL_API_TOKEN` from the environment
 - reads TLS material from `deploy/tls/` (`tls.crt`, `tls.key`), which is gitignored
 - runs Redis as uid 999, the inference API as uid 10001, and ingress as uid 101

@@ -3,7 +3,9 @@
 # and SENTINEL_API_TOKEN from the environment. See deploy/prod.env.example.
 #
 # Host ports 6379, 8000, and 3000 are not published. The only published port
-# is the TLS ingress (default 127.0.0.1:8443).
+# is the TLS ingress (default 127.0.0.1:8443). That port is reachable because
+# ingress also joins sentinel-edge, which is not an internal network.
+# Redis, Postgres, the API, and the dashboard stay on sentinel-private.
 #
 # The inference-api command is the production-profile worker. With
 # SENTINEL_PROFILE=production it rejects checkpoint_demo_only before
@@ -121,6 +123,7 @@ services:
       - dashboard
     networks:
       - sentinel-private
+      - sentinel-edge
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
@@ -167,3 +170,5 @@ volumes:
 networks:
   sentinel-private:
     internal: true
+  sentinel-edge:
+    driver: bridge

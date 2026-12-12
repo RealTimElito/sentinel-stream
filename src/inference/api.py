@@ -408,16 +408,24 @@ def _scorer_dropout() -> float:
     raise TypeError("SCORER_MODEL_CONFIG[dropout] must be a float")
 
 
-def _refuse_production_demo_checkpoint(service: InferenceService) -> None:
-    """Refuse a demo checkpoint before predict when the profile is production.
+def _production_scoring_refusal(service: InferenceService) -> str | None:
+    """Return why production must not score, or None when this profile may.
 
-    The fixture profile still scores that checkpoint. production_ready is
-    left as the service already has it.
+    The fixture profile returns None so a demo checkpoint can still be scored.
+    Production refuses every ``checkpoint_rejected`` reason: missing, corrupt,
+    incompatible, demo-only, untrusted, and a mismatched digest. Demo-only is
+    refused even when ``production_ready`` was left set. This does not change
+    ``production_ready``.
     """
     if os.environ.get("SENTINEL_PROFILE") != "production":
-        return
-    reason = checkpoint_rejected(service)
-    if reason != "checkpoint_demo_only":
+        return None
+    return checkpoint_rejected(service)
+
+
+def _refuse_production_demo_checkpoint(service: InferenceService) -> None:
+    """Raise before predict when the production profile rejects the checkpoint."""
+    reason = _production_scoring_refusal(service)
+    if reason is None:
         return
     raise HTTPException(
         status_code=503,
@@ -467,6 +475,7 @@ async def predict(
 ) -> PredictionResponse:
     if inference_service is None:
         raise HTTPException(status_code=503, detail="Inference service not initialized")
+    _refuse_production_demo_checkpoint(inference_service)
     if not inference_service.production_ready:
         raise _production_declined(inference_service)
     flows_dict = [flow.model_dump() for flow in flows]
@@ -541,6 +550,16 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
                 continue
             if "flows" not in data:
                 await websocket.send_json({"error": "Invalid request format"})
+                continue
+            refusal = _production_scoring_refusal(inference_service)
+            if refusal is not None:
+                await websocket.send_json(
+                    {
+                        "error": "production_scoring_declined",
+                        "production_ready": False,
+                        "reason": refusal,
+                    }
+                )
                 continue
             if not inference_service.production_ready:
                 await websocket.send_json(
