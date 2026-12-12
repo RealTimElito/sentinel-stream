@@ -37,7 +37,16 @@ data/
 models/
 
 # Local detection evidence. Inventory files record absolute dataset paths.
-coordination/evidence/DETECT/
+# Sanitized campaign files are tracked. Do not force-add the rest of this directory.
+coordination/evidence/DETECT/*
+!coordination/evidence/DETECT/DEVELOPMENT_FOLD_PROTOCOL.md
+!coordination/evidence/DETECT/FOLD_MANIFEST.json
+!coordination/evidence/DETECT/CALIBRATION_FOLDS.json
+!coordination/evidence/DETECT/HGB7_COMPARISON.json
+!coordination/evidence/DETECT/REPRO_SKLEARN_1_10.json
+!coordination/evidence/DETECT/REPRO_SKLEARN_1_9_1.json
+!coordination/evidence/DETECT/REPRO_SKLEARN_VERDICT.json
+!coordination/evidence/DETECT/INTEGRATION_PLAN.json
 *.pkl
 *.h5
 *.pt
