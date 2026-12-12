@@ -50,6 +50,9 @@ coordination/evidence/DETECT/*
 !coordination/evidence/DETECT/FEATURE_CONTRACT.json
 !coordination/evidence/DETECT/DEPLOYABLE_COMPARISON.json
 !coordination/evidence/DETECT/REPLAY_MEASUREMENT.json
+!coordination/evidence/DETECT/METADATA_DATASET_PROTOCOL.md
+!coordination/evidence/DETECT/RUNTIME_FEATURE_RESEARCH.json
+!coordination/evidence/DETECT/RUNTIME_FEATURE_RESEARCH.md
 *.pkl
 *.h5
 *.pt
