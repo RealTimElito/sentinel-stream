@@ -47,6 +47,8 @@ coordination/evidence/DETECT/*
 !coordination/evidence/DETECT/REPRO_SKLEARN_1_9_1.json
 !coordination/evidence/DETECT/REPRO_SKLEARN_VERDICT.json
 !coordination/evidence/DETECT/INTEGRATION_PLAN.json
+!coordination/evidence/DETECT/BOT_RECALL.json
+!coordination/evidence/DETECT/DATASET_SPEC.md
 *.pkl
 *.h5
 *.pt
