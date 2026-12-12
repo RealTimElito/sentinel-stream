@@ -141,9 +141,28 @@ def test_validation_metrics_are_labeled_and_cover_categories(detection_report):
         assert 0.0 <= metrics["recall"] <= 1.0
         assert 0.0 <= metrics["false_positive_rate"] <= 1.0
         assert metrics["pr_auc_defined"] is True
+        assert metrics["pr_auc_method"] == "corrected_average_precision"
         assert 0.0 <= metrics["pr_auc"] <= 1.0
+        assert metrics["roc_auc_method"] == "sklearn.metrics.roc_auc_score"
+        assert metrics["roc_auc_defined"] is True
+        assert 0.0 <= metrics["roc_auc"] <= 1.0
+        assert metrics["uncertainty"]["method"] == "wilson"
+        for interval_name in ("precision", "recall"):
+            interval = metrics["uncertainty"][interval_name]
+            if interval is not None:
+                assert interval["low"] <= interval["point"] <= interval["high"]
         category_rows = sum(bucket["rows"] for bucket in metrics["per_category"].values())
         assert category_rows == scored == metrics["count"]
+        assert metrics["evaluation_row_ids"]
+    population = detection_report["comparison"]["evaluation_row_ids"]
+    assert detection_report["comparison"]["same_evaluation_population"] is True
+    assert population == detection_report["usage"]["scored_row_ids"]
+    for metrics in validation.values():
+        assert metrics["evaluation_row_ids"] == population
+    for claim in detection_report["comparison"]["ranking"].values():
+        assert claim["ranking_metric"] == "roc_auc"
+        assert "mean_score_labeled_positive" not in claim
+        assert "attacks_rank_above_benign" not in claim
     assert detection_report["frozen_thresholds"]["tgn"]["selected_on"] == (
         "training_period_calibration"
     )

@@ -6,15 +6,22 @@ The decision threshold is frozen on a calibration slice inside the training
 period. Reported precision, recall, and false-positive rate use a disjoint
 validation slice. The label is not a graph feature. A capture-calendar order
 key is not fed to the graph encoder as a timestamp.
+
+New measurements report ``corrected_average_precision`` and ROC-AUC.
+``average_precision`` is the historical helper that produced
+``eval/cicids2017_validation.json``. That file is not rewritten here.
 """
 
 from __future__ import annotations
 
+import hashlib
+import math
 import os
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 import numpy as np
 import torch
+from sklearn.metrics import average_precision_score, roc_auc_score
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
@@ -141,7 +148,14 @@ def positive_class_weight(labels: Sequence[int]) -> float:
 
 
 def average_precision(labels: np.ndarray, scores: np.ndarray) -> Optional[float]:
-    """Non-interpolated average precision. Undefined when there is no positive label."""
+    """Historical average precision used for ``eval/cicids2017_validation.json``.
+
+    Ties keep the input order because the sort is stable. The value can change
+    when rows are shuffled and can disagree with
+    ``sklearn.metrics.average_precision_score``. New measurements use
+    ``corrected_average_precision``. This helper is retained so the stored
+    validation report stays interpretable. Do not recompute that report.
+    """
     labels = np.asarray(labels, dtype=int)
     scores = np.asarray(scores, dtype=float)
     positives = int(np.sum(labels == 1))
@@ -156,6 +170,177 @@ def average_precision(labels: np.ndarray, scores: np.ndarray) -> Optional[float]
             true_positive += 1
             total += true_positive / index
     return float(total / positives)
+
+
+def corrected_average_precision(labels: np.ndarray, scores: np.ndarray) -> Optional[float]:
+    """Corrected average precision for new measurements.
+
+    Matches ``sklearn.metrics.average_precision_score``. Samples that share a
+    score are ranked together, so the result does not depend on row order.
+    Returns None when there is no positive label. This does not revise
+    ``eval/cicids2017_validation.json``.
+    """
+    labels = np.asarray(labels, dtype=int)
+    scores = np.asarray(scores, dtype=float)
+    if labels.size == 0 or int(np.sum(labels == 1)) == 0:
+        return None
+    value = float(average_precision_score(labels, scores))
+    if not np.isfinite(value):
+        return None
+    return value
+
+
+def corrected_roc_auc(labels: np.ndarray, scores: np.ndarray) -> Optional[float]:
+    """ROC-AUC via ``sklearn.metrics.roc_auc_score``. None when only one class is present."""
+    labels = np.asarray(labels, dtype=int)
+    scores = np.asarray(scores, dtype=float)
+    if labels.size == 0 or int(np.unique(labels).size) < 2:
+        return None
+    value = float(roc_auc_score(labels, scores))
+    if not np.isfinite(value):
+        return None
+    return value
+
+
+def ranking_claim(metrics: Mapping[str, Any]) -> Dict[str, Any]:
+    """Ranking claim for one scored population.
+
+    The claim is ROC-AUC. A comparison of mean scores is not a ranking metric
+    and is not reported here. ``positives_rank_above_negatives`` is true only
+    when ROC-AUC is defined and greater than one half.
+    """
+    roc_auc = metrics.get("roc_auc")
+    pr_auc = metrics.get("pr_auc")
+    prevalence = float(metrics["positive_prevalence"])
+    ranks_above = roc_auc is not None and float(roc_auc) > 0.5
+    return {
+        "ranking_metric": "roc_auc",
+        "roc_auc": roc_auc,
+        "roc_auc_defined": roc_auc is not None,
+        "positives_rank_above_negatives": ranks_above,
+        "pr_auc": pr_auc,
+        "pr_auc_method": metrics.get("pr_auc_method"),
+        "positive_prevalence": prevalence,
+        "pr_auc_beats_prevalence": pr_auc is not None and float(pr_auc) > prevalence,
+    }
+
+
+def evaluation_row_ids(rows: Sequence[Mapping]) -> List[str]:
+    return [str(row["row_id"]) for row in rows]
+
+
+def population_sha256(row_ids: Sequence[str]) -> str:
+    payload = "\n".join(str(item) for item in row_ids).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def assert_same_evaluation_population(populations: Mapping[str, Sequence[str]]) -> List[str]:
+    """Require compared models to be scored on the same row ids, in the same order."""
+    if len(populations) < 2:
+        raise ValueError("two models are required to compare evaluation populations")
+    names = list(populations)
+    reference_name = names[0]
+    reference = [str(item) for item in populations[reference_name]]
+    if len(reference) != len(set(reference)):
+        raise ValueError(f"{reference_name} evaluation population repeats a row id")
+    for name in names[1:]:
+        current = [str(item) for item in populations[name]]
+        if current != reference:
+            raise ValueError(f"{name} evaluation row ids differ from {reference_name}")
+    return reference
+
+
+_WILSON_Z = 1.959963984540054
+
+
+def wilson_interval(
+    successes: int, trials: int, *, z: float = _WILSON_Z
+) -> Optional[Dict[str, Any]]:
+    """95% Wilson score interval for a binomial proportion. None when there are no trials."""
+    if trials <= 0:
+        return None
+    if successes < 0 or successes > trials:
+        raise ValueError("successes must lie between 0 and trials")
+    observed = successes / trials
+    z2 = z * z
+    denominator = 1.0 + z2 / trials
+    center = (observed + z2 / (2.0 * trials)) / denominator
+    margin = (
+        z
+        * math.sqrt(observed * (1.0 - observed) / trials + z2 / (4.0 * trials * trials))
+        / denominator
+    )
+    return {
+        "method": "wilson",
+        "confidence": 0.95,
+        "successes": successes,
+        "trials": trials,
+        "point": observed,
+        "low": max(0.0, center - margin),
+        "high": min(1.0, center + margin),
+    }
+
+
+def confusion_uncertainty(counts: Mapping[str, Any]) -> Dict[str, Any]:
+    """Wilson intervals for precision and recall given confusion counts."""
+    true_positive = int(counts["true_positive"])
+    false_positive = int(counts["false_positive"])
+    false_negative = int(counts["false_negative"])
+    return {
+        "method": "wilson",
+        "confidence": 0.95,
+        "precision": wilson_interval(true_positive, true_positive + false_positive),
+        "recall": wilson_interval(true_positive, true_positive + false_negative),
+    }
+
+
+def bootstrap_interval(
+    labels: np.ndarray,
+    scores: np.ndarray,
+    statistic: Callable[[np.ndarray, np.ndarray], Optional[float]],
+    *,
+    resamples: int = 200,
+    seed: int = 0,
+    alpha: float = 0.05,
+) -> Dict[str, Any]:
+    """Percentile bootstrap interval for a scalar score statistic on one sample."""
+    if resamples < 1:
+        raise ValueError("resamples must be positive")
+    if not 0.0 < alpha < 1.0:
+        raise ValueError("alpha must satisfy 0 < alpha < 1")
+    labels = np.asarray(labels)
+    scores = np.asarray(scores, dtype=float)
+    if labels.shape[0] != scores.shape[0] or labels.size == 0:
+        raise ValueError("labels and scores must be non-empty and aligned")
+    point = statistic(labels, scores)
+    generator = np.random.default_rng(seed)
+    draws: List[float] = []
+    count = int(labels.size)
+    for _ in range(resamples):
+        index = generator.integers(0, count, size=count)
+        value = statistic(labels[index], scores[index])
+        if value is None or not np.isfinite(value):
+            continue
+        draws.append(float(value))
+    report: Dict[str, Any] = {
+        "method": "bootstrap_percentile",
+        "statistic": getattr(statistic, "__name__", "statistic"),
+        "resamples_requested": resamples,
+        "resamples_used": len(draws),
+        "alpha": alpha,
+        "point": None if point is None else float(point),
+        "low": None,
+        "high": None,
+    }
+    if not draws:
+        return report
+    ordered = np.sort(np.asarray(draws, dtype=float))
+    last = ordered.size - 1
+    low_at = int(math.floor((alpha / 2.0) * last))
+    high_at = int(math.ceil((1.0 - alpha / 2.0) * last))
+    report["low"] = float(ordered[low_at])
+    report["high"] = float(ordered[high_at])
+    return report
 
 
 def category_counts(
@@ -444,6 +629,23 @@ def measure_assigned_splits(
             frozen["logistic_flow_baseline"]["decision_threshold"],
         ),
     }
+    shared_ids = assert_same_evaluation_population(
+        {name: item["evaluation_row_ids"] for name, item in comparison.items()}
+    )
+    if not include_row_ids:
+        for item in comparison.values():
+            del item["evaluation_row_ids"]
+    comparison_report: Dict[str, Any] = {
+        "same_split": True,
+        "same_evaluation_population": True,
+        "evaluation_population_sha256": population_sha256(shared_ids),
+        "evaluation_row_count": len(shared_ids),
+        "models": ["tgn", "logistic_flow_baseline"],
+        "ranking": {name: item["ranking"] for name, item in comparison.items()},
+        "validation": comparison,
+    }
+    if include_row_ids:
+        comparison_report["evaluation_row_ids"] = shared_ids
     calendar_time = any(
         row.get("timestamp_kind") == "capture_calendar_and_row_order"
         for row in list(fit_rows) + list(calibration_slice) + list(validation_rows)
@@ -513,11 +715,7 @@ def measure_assigned_splits(
         },
         "audit": audit,
         "frozen_thresholds": frozen,
-        "comparison": {
-            "same_split": True,
-            "models": ["tgn", "logistic_flow_baseline"],
-            "validation": comparison,
-        },
+        "comparison": comparison_report,
         "model": model,
         "trainer": trainer,
     }
@@ -592,15 +790,25 @@ def _validation_metrics(
     threshold: float,
 ) -> Dict[str, Any]:
     counts = operating_counts(labels, scores, threshold)
-    pr_auc = average_precision(labels, scores)
+    pr_auc = corrected_average_precision(labels, scores)
+    roc_auc = corrected_roc_auc(labels, scores)
+    row_ids = evaluation_row_ids(rows)
     counts["pr_auc"] = pr_auc
     counts["pr_auc_defined"] = pr_auc is not None
+    counts["pr_auc_method"] = "corrected_average_precision"
+    counts["roc_auc"] = roc_auc
+    counts["roc_auc_defined"] = roc_auc is not None
+    counts["roc_auc_method"] = "sklearn.metrics.roc_auc_score"
     counts["per_category"] = category_counts(rows, scores, threshold)
     counts["metrics_split"] = "validation"
     counts["final_holdout"] = False
     counts["positive_prevalence"] = _ratio(int(np.sum(labels == 1)), int(labels.size))
     counts["mean_score_labeled_positive"] = _mean_where(scores, labels == 1)
     counts["mean_score_labeled_negative"] = _mean_where(scores, labels == 0)
+    counts["uncertainty"] = confusion_uncertainty(counts)
+    counts["evaluation_row_ids"] = row_ids
+    counts["evaluation_population_sha256"] = population_sha256(row_ids)
+    counts["ranking"] = ranking_claim(counts)
     return counts
 
 

@@ -30,6 +30,7 @@ from src.ml.evaluation import state_dict_sha256
 from src.ml.validation_measurement import (
     class_capped_training_sample,
     measure_assigned_splits,
+    ranking_claim,
     split_ordered_training_period,
     systematic_sample,
 )
@@ -197,10 +198,12 @@ def main() -> None:
             metrics["pr_auc"],
             "prevalence",
             metrics["positive_prevalence"],
-            "pr_auc_beats_prevalence",
-            ranking["pr_auc_beats_prevalence"],
-            "attacks_rank_above_benign",
-            ranking["attacks_rank_above_benign"],
+            "roc_auc",
+            metrics["roc_auc"],
+            "ranking_metric",
+            ranking["ranking_metric"],
+            "positives_rank_above_negatives",
+            ranking["positives_rank_above_negatives"],
             flush=True,
         )
 
@@ -321,23 +324,8 @@ def _summary(
 
 
 def _ranking(metrics: Mapping[str, Any]) -> Dict[str, Any]:
-    pr_auc = metrics["pr_auc"]
-    prevalence = float(metrics["positive_prevalence"])
-    mean_positive = metrics["mean_score_labeled_positive"]
-    mean_negative = metrics["mean_score_labeled_negative"]
-    attacks_above = (
-        mean_positive is not None
-        and mean_negative is not None
-        and float(mean_positive) > float(mean_negative)
-    )
-    return {
-        "pr_auc": pr_auc,
-        "positive_prevalence": prevalence,
-        "pr_auc_beats_prevalence": pr_auc is not None and float(pr_auc) > prevalence,
-        "mean_score_labeled_positive": mean_positive,
-        "mean_score_labeled_negative": mean_negative,
-        "attacks_rank_above_benign": attacks_above,
-    }
+    """ROC-AUC ranking claim. Mean scores stay on the model metrics and are not the claim."""
+    return ranking_claim(metrics)
 
 
 def _benign_fraction(flows: Sequence[Any]) -> float:
