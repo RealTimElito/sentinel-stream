@@ -226,7 +226,7 @@
         "step": "calibrate_training_period"
       },
       {
-        "decision_threshold": 0.11899153216213193,
+        "decision_threshold": 0.11900118279799794,
         "model": "tgn",
         "sequence": 10,
         "step": "freeze_threshold"
@@ -299,18 +299,18 @@
         },
         "tgn": {
           "count": 4000,
-          "decision_threshold": 0.11899153216213193,
+          "decision_threshold": 0.11900118279799794,
           "false_negative": 46,
-          "false_positive": 1560,
-          "false_positive_rate": 0.39887496803886474,
+          "false_positive": 1189,
+          "false_positive_rate": 0.3040143185885963,
           "final_holdout": false,
-          "mean_score_labeled_negative": 0.11905557330353504,
-          "mean_score_labeled_positive": 0.11899298330047993,
+          "mean_score_labeled_negative": 0.11900368022350875,
+          "mean_score_labeled_positive": 0.11900079257320184,
           "metrics_split": "validation",
           "per_category": {
             "BENIGN": {
               "labeled_positive": 0,
-              "predicted_positive": 1560,
+              "predicted_positive": 1189,
               "rows": 3911
             },
             "Bot": {
@@ -335,13 +335,13 @@
             }
           },
           "positive_prevalence": 0.02225,
-          "pr_auc": 0.019708516654392726,
+          "pr_auc": 0.018783497704456635,
           "pr_auc_defined": true,
-          "precision": 0.026824703680598878,
+          "precision": 0.0349025974025974,
           "recall": 0.48314606741573035,
           "release_gate": "open",
           "release_measurement": false,
-          "true_negative": 2351,
+          "true_negative": 2722,
           "true_positive": 43
         }
       }
@@ -359,7 +359,7 @@
       },
       "tgn": {
         "config_default_0_5_is_release_approved": false,
-        "decision_threshold": 0.11899153216213193,
+        "decision_threshold": 0.11900118279799794,
         "held_out_rows_consulted": false,
         "model": "tgn",
         "selected_on": "training_period_calibration",
@@ -468,10 +468,10 @@
     },
     "tgn": {
       "attacks_rank_above_benign": false,
-      "mean_score_labeled_negative": 0.11905557330353504,
-      "mean_score_labeled_positive": 0.11899298330047993,
+      "mean_score_labeled_negative": 0.11900368022350875,
+      "mean_score_labeled_positive": 0.11900079257320184,
       "positive_prevalence": 0.02225,
-      "pr_auc": 0.019708516654392726,
+      "pr_auc": 0.018783497704456635,
       "pr_auc_beats_prevalence": false
     }
   },

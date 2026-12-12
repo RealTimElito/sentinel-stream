@@ -26,6 +26,7 @@ from src.ml.tgn_model import TemporalGraphNetwork
 from src.ml.training import TGNTrainer
 from src.ml.validation_measurement import (
     _assert_assigned_time,
+    _score_isolated,
     assert_one_flow_graph,
     average_precision,
     class_capped_training_sample,
@@ -281,6 +282,35 @@ def test_calendar_order_key_is_not_a_graph_time_feature():
     flow = flow_from_row(measured)
     assert "label" not in flow
     assert all(not str(key).lower().startswith("label") for key in flow["features"])
+
+
+def test_scoring_withholds_calendar_order_key_from_the_time_encoder():
+    """Calibration and validation scoring must not hand the split clock to the encoder."""
+    order_key = 4_000_000_078_426.0
+    collapsed = float(np.float32(order_key))
+    model = TemporalGraphNetwork(**BETA_MODEL_CONFIG)
+    seen: list[list[float]] = []
+
+    def _record(_module, inputs):
+        tensor = inputs[0].detach().reshape(-1).cpu()
+        seen.append([float(value) for value in tensor])
+
+    model.time_encoder.register_forward_pre_hook(_record)
+    for role in ("calibration", "validation"):
+        seen.clear()
+        row = _row(f"clock-{role}", order_key, "lab-a", 1, "DoS Hulk", role)
+        row["timestamp_kind"] = "capture_calendar_and_row_order"
+        row["feature_sources"]["max_timestamp_used"] = order_key
+        _score_isolated(model, [row], "cpu", role)
+        assert seen, f"{role} scoring did not call the time encoder"
+        assert seen[0] == [0.0]
+        assert order_key not in seen[0]
+        assert collapsed not in seen[0]
+
+    seen.clear()
+    measured = _row("measured-clock", 12.0, "lab-a", 0, "BENIGN", "validation")
+    _score_isolated(model, [measured], "cpu", "validation")
+    assert seen == [[12.0]]
 
 
 def test_average_precision_and_unweighted_baseline_are_stable():

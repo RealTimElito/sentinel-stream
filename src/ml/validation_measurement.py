@@ -176,6 +176,17 @@ def category_counts(
     return counts
 
 
+def _withhold_calendar_order_key(graph: Any, row: Mapping) -> None:
+    """Keep a capture-calendar order key off the time encoder.
+
+    The key orders the split. It is not a measured timestamp. Training,
+    calibration scoring, and validation scoring all call this before the
+    forward that reads ``graph.t``. A row with a real timestamp is unchanged.
+    """
+    if row.get("timestamp_kind") == "capture_calendar_and_row_order":
+        graph.t = torch.zeros_like(graph.t)
+
+
 def assert_one_flow_graph(graph: Any) -> None:
     """A detection graph is one edge, so later flows cannot update its memory."""
     edges = int(graph.src.shape[0])
@@ -220,10 +231,7 @@ def isolated_graphs(rows: Sequence[Mapping]) -> tuple[list, list]:
             raise FeatureLeakageError(f"graph build received held-out row {row.get('row_id')}")
         graph = build_isolated_temporal_graph([flow_from_row(row)])
         assert_one_flow_graph(graph)
-        # Calendar order is a split key, not a measured timestamp. The encoder
-        # must not see that invented clock.
-        if row.get("timestamp_kind") == "capture_calendar_and_row_order":
-            graph.t = torch.zeros_like(graph.t)
+        _withhold_calendar_order_key(graph, row)
         graphs.append(graph)
         labels.append(int(row["label"]))
     if not graphs:
@@ -571,6 +579,7 @@ def _score_isolated(
                 )
             graph = build_isolated_temporal_graph([flow_from_row(row)]).to(device)
             assert_one_flow_graph(graph)
+            _withhold_calendar_order_key(graph, row)
             logits, _ = model(graph)
             scores.append(float(torch.sigmoid(logits.mean()).item()))
     return np.asarray(scores, dtype=float)
