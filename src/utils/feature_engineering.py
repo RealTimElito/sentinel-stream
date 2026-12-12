@@ -37,6 +37,12 @@ def calculate_packet_size_sequence(packet_sizes: List[int]) -> np.ndarray:
 
 
 def calculate_flow_entropy(packet_sizes: List[int], num_bins: int = 10) -> float:
+    """Histogram Shannon entropy of packet sizes, in bits.
+
+    This is not the Gaussian differential entropy of packet-length variance.
+    The versioned feature contract does not read this value and does not
+    store it under the name ``entropy``.
+    """
     if not packet_sizes or len(packet_sizes) < 2:
         return 0.0
     hist, _ = np.histogram(packet_sizes, bins=num_bins)
