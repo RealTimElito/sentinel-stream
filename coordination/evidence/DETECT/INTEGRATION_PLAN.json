@@ -1,0 +1,40 @@
+{
+  "schema_version": "sentinel.cicids2017.integration_plan.v1",
+  "base": "374912c16d295fc98f76790643d4a17426151ac0",
+  "pull_requests": {
+    "4": {
+      "branch": "detect/cicids2017",
+      "head": "d84da752e8add8f4db772813ae688da8cf712de3",
+      "state": "draft",
+      "contains": "negative TGN result and the sealed validation file"
+    },
+    "6": {
+      "branch": "detect/metrics-audit",
+      "head": "001bcb2450b332837bca95944a677b5b50127ce8",
+      "state": "draft",
+      "contains": "PR 4 commits plus tie-safe average precision and ROC-AUC"
+    },
+    "7": {
+      "branch": "detect/tabular-baselines",
+      "head": "2ba99c9f2c5c4713d4c32f5bb7c301e8cdefe5be",
+      "state": "draft",
+      "contains": "PR 4 commits plus tabular baselines and LogisticRegression C=1.0; does not contain the metrics-audit commit"
+    }
+  },
+  "this_branch": {
+    "name": "detect/development-folds",
+    "built_from": "fast-forward of detect/metrics-audit onto origin/main, then the tabular files from 2ba99c9 without taking that branch's revert of the metrics audit, then the development-fold protocol and new measurements",
+    "historical_validation_sha256": "0d4ce12f8de1bfca4dd403c3b7c0f8386f5dd39ecd1121a546d3de6fba194a0d",
+    "historical_tabular_table_sha256": "9d0ee44b8d8d93d0cd61850dba028ef9accc2d615db4970ab217b35c4b0f4209",
+    "historical_files_rewritten": false,
+    "holdout_scored": false,
+    "tgn_retrained": false
+  },
+  "recommended_merge_order": [
+    "Do not merge draft 7 onto a tree that already has draft 6. Draft 7's diff against draft 6 deletes the metrics-audit tests and restores the older validation measurement module.",
+    "If the older drafts are merged as separate pulls, merge 4, then 6. Leave 7 unmerged.",
+    "Merge this development-fold draft instead of draft 7. It already contains draft 4, the metrics audit from draft 6, the sklearn 1.9.1 pin, LogisticRegression C=1.0, and the new measurements.",
+    "Leave drafts 2, 3, and 5 untouched. They are outside this detection campaign."
+  ],
+  "do_not_merge_in_this_campaign": true
+}

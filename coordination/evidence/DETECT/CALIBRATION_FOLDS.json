@@ -1,0 +1,5342 @@
+{
+  "development_prevalence": 0.14047083641584202,
+  "folds": [
+    {
+      "calibration": {
+        "attack_rows": 5270,
+        "attacks_available": 254964,
+        "benign_available": 1288437,
+        "benign_rows": 50000,
+        "matched": false,
+        "prevalence": 0.09535009951148905,
+        "reason": "achieved_mix_outside_tolerance",
+        "reserved_rows": 62277,
+        "rows": 55270,
+        "target_prevalence": 0.14047083641584202
+      },
+      "group_overlap": false,
+      "name": "wednesday_late",
+      "role": "ranking",
+      "test_attacks": 11025,
+      "test_rows": 101410,
+      "train_attacks": 17425,
+      "train_rows": 80000
+    },
+    {
+      "calibration": {
+        "attack_rows": 6595,
+        "attacks_available": 266215,
+        "benign_available": 1399256,
+        "benign_rows": 50000,
+        "matched": false,
+        "prevalence": 0.11652972877462674,
+        "reason": "achieved_mix_outside_tolerance",
+        "reserved_rows": 69002,
+        "rows": 56595,
+        "target_prevalence": 0.14047083641584202
+      },
+      "group_overlap": false,
+      "name": "thursday_web",
+      "role": "ranking",
+      "test_attacks": 2148,
+      "test_rows": 168352,
+      "train_attacks": 17630,
+      "train_rows": 80000
+    },
+    {
+      "calibration": {
+        "attack_rows": 3741,
+        "attacks_available": 268363,
+        "benign_available": 1565460,
+        "benign_rows": 41661,
+        "matched": false,
+        "prevalence": 0.0823972512224131,
+        "reason": "achieved_mix_outside_tolerance",
+        "reserved_rows": 45402,
+        "rows": 45402,
+        "target_prevalence": 0.14047083641584202
+      },
+      "group_overlap": false,
+      "name": "friday_pre_holdout",
+      "role": "ranking",
+      "test_attacks": 122,
+      "test_rows": 77499,
+      "train_attacks": 16137,
+      "train_rows": 80000
+    },
+    {
+      "calibration": {
+        "attack_rows": 8171,
+        "attacks_available": 13834,
+        "benign_available": 1153429,
+        "benign_rows": 40737,
+        "matched": false,
+        "prevalence": 0.16706878220332053,
+        "reason": "achieved_mix_outside_tolerance",
+        "reserved_rows": 50338,
+        "rows": 48908,
+        "target_prevalence": 0.14047083641584202
+      },
+      "group_overlap": false,
+      "name": "port_mod4",
+      "role": "port_holdout",
+      "test_attacks": 252155,
+      "test_rows": 477548,
+      "train_attacks": 419,
+      "train_rows": 80000
+    }
+  ],
+  "holdout_scored": false,
+  "models": {
+    "extra_trees": {
+      "friday_pre_holdout": {
+        "calibration_rows": 45402,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 77377
+          },
+          "Bot": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 122
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0004911020070563604,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8132628103955006,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0004800652888792876,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0004911020070563604,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8132628103955005,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.004488610451021339,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.004626697855952027,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.7496591485081884,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.009961354744245218,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.005789834188453934,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.7393495151782272,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.0031809178160159563,
+          "roc_auc": 0.7270468074450047
+        },
+        "status": "fit",
+        "test_rows": 77499,
+        "train_attacks": 16137,
+        "train_rows": 80000
+      },
+      "port_mod4": {
+        "calibration_rows": 48908,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 225393
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 9972
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 230876
+          },
+          "DoS Slowhttptest": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5499,
+                "recall": 0.0003637024913620658,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5499,
+                "recall": 0.0005455537370430987,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5499,
+                "recall": 0.0005455537370430987,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5499,
+                "recall": 0.0005455537370430987,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5499
+          },
+          "DoS slowloris": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5796,
+                "recall": 0.0005175983436853002,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5796,
+                "recall": 0.0006901311249137336,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5796,
+                "recall": 0.0006901311249137336,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5796,
+                "recall": 0.0006901311249137336,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5796
+          },
+          "FTP-Patator": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 1
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 9.819083388565677e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 1.0,
+              "deployment_1pct": 1.0,
+              "development_population": 1.0,
+              "sealed_validation_scenario": 1.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 1.9829073387400607e-05,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9388229459810402,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.0009573606303851536,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 1.0,
+              "deployment_1pct": 1.0,
+              "development_population": 1.0,
+              "sealed_validation_scenario": 1.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 2.776070274236085e-05,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8817205341402881,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.001006456047327982,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 1.0,
+              "deployment_1pct": 1.0,
+              "development_population": 1.0,
+              "sealed_validation_scenario": 1.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 2.776070274236085e-05,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8816660553261597,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.00913174755136608,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 4.608758306425986e-06,
+              "deployment_1pct": 4.6504612651027295e-05,
+              "development_population": 0.0007518830825466615,
+              "sealed_validation_scenario": 0.00010476304511391434
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.006029468528303896,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 2.776070274236085e-05,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.6711672815203533,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.48503855513799876,
+          "roc_auc": 0.3668828172203949
+        },
+        "status": "fit",
+        "test_rows": 477548,
+        "train_attacks": 419,
+        "train_rows": 80000
+      },
+      "thursday_web": {
+        "calibration_rows": 56595,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 166204
+          },
+          "Web Attack - Brute Force": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1485,
+                "recall": 0.0013468013468013469,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1485,
+                "recall": 0.06868686868686869,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 1485
+          },
+          "Web Attack - Sql Injection": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 21,
+                "recall": 0.047619047619047616,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 21,
+                "recall": 0.047619047619047616,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 21,
+                "recall": 0.047619047619047616,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 21,
+                "recall": 0.5238095238095238,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 21
+          },
+          "Web Attack - XSS": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 642,
+                "recall": 0.0264797507788162,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 642,
+                "recall": 0.0264797507788162,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 642,
+                "recall": 0.029595015576323987,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 642,
+                "recall": 0.04205607476635514,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 642
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 8e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0012646702594713724,
+              "deployment_1pct": 0.012616619316262491,
+              "development_population": 0.1713189290976602,
+              "sealed_validation_scenario": 0.027981381651348006
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.006624389304709875,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.008379888268156424,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.7645386282984203,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00098,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0010721096358598237,
+              "deployment_1pct": 0.010714136066253281,
+              "development_population": 0.14909911791866645,
+              "sealed_validation_scenario": 0.023817905978261944
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.007815696373131814,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.008379888268156424,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.7449884642072998,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.005,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0007824661206358417,
+              "deployment_1pct": 0.007840025812026934,
+              "development_population": 0.113356301549542,
+              "sealed_validation_scenario": 0.017490805024730483
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.013092344347909797,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.010242085661080074,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.5184732058106413,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00994,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.003285071354499568,
+              "deployment_1pct": 0.03218808232978783,
+              "development_population": 0.34984820496028635,
+              "sealed_validation_scenario": 0.06970474292702943
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.01979495078337465,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.06517690875232775,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.44723926679217313,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.03309887657934252,
+          "roc_auc": 0.8160071478536147
+        },
+        "status": "fit",
+        "test_rows": 168352,
+        "train_attacks": 17630,
+        "train_rows": 80000
+      },
+      "wednesday_late": {
+        "calibration_rows": 55270,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 90385
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 7375,
+                "recall": 0.14155932203389832,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 7375,
+                "recall": 0.5354576271186441,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 7375,
+                "recall": 0.823728813559322,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 7375,
+                "recall": 0.8907118644067796,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 7375
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 3639,
+                "recall": 0.03462489694971146,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 3639,
+                "recall": 0.7175048090134653,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 3639,
+                "recall": 0.9332234130255564,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 3639,
+                "recall": 0.9565814784281396,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 3639
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": {
+          "column": "Destination Port",
+          "fold": "wednesday_late",
+          "recall_at_frozen_1pct": 0.7424943310657597,
+          "recall_drop": 0.16907029478458047
+        },
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 1.0,
+              "deployment_1pct": 1.0,
+              "development_population": 1.0,
+              "sealed_validation_scenario": 1.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.10612244897959183,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8684090711128544,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0003,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.843343509959636,
+              "deployment_1pct": 0.9819244441018227,
+              "development_population": 0.9988635273193552,
+              "sealed_validation_scenario": 0.9918952057015712
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.00011063782707307629,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.5950113378684807,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.7873449927346501,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00498,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.17919913876027807,
+              "deployment_1pct": 0.6877995725595479,
+              "development_population": 0.9727105690135317,
+              "sealed_validation_scenario": 0.8323060939035646
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.003938706643801516,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.8590476190476191,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.5875105257113795,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.01,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.03153318874109686,
+              "deployment_1pct": 0.24730481814159863,
+              "development_population": 0.8416686351002886,
+              "sealed_validation_scenario": 0.4253543903979645
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.02802456159761022,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9115646258503401,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.48310904856511816,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.9596960396262219,
+          "roc_auc": 0.9921789894250559
+        },
+        "status": "fit",
+        "test_rows": 101410,
+        "train_attacks": 17425,
+        "train_rows": 80000
+      }
+    },
+    "hgb7": {
+      "friday_pre_holdout": {
+        "calibration_rows": 45402,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 77377
+          },
+          "Bot": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 122
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 2.400326444396438e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9997834736311619,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0009841338422025396,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0035798751567003113,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8663502654702356,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0018002448332973284,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.004303604430257053,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.5994870599327577,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0018002448332973284,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.004303604430257053,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.5994870599327577,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.0010802547165642985,
+          "roc_auc": 0.2773879941025386
+        },
+        "status": "fit",
+        "test_rows": 77499,
+        "train_attacks": 16137,
+        "train_rows": 80000
+      },
+      "port_mod4": {
+        "calibration_rows": 48908,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 225393
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 9972
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 230876
+          },
+          "DoS Slowhttptest": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5499
+          },
+          "DoS slowloris": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5796
+          },
+          "FTP-Patator": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 1
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 2.4547708471414192e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0007054345077265044,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999140036950185,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.0009573606303851536,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0039264750901758265,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.06482217971605202,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.00486044627734001,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.004232607046359026,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 4.0871114286267355e-05,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.008689888798880625,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.004299157471616244,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 1.1938663101712946e-05,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.5778930222361818,
+          "roc_auc": 0.46356433605244013
+        },
+        "status": "fit",
+        "test_rows": 477548,
+        "train_attacks": 419,
+        "train_rows": 80000
+      },
+      "thursday_web": {
+        "calibration_rows": 56595,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 166204
+          },
+          "Web Attack - Brute Force": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1485,
+                "recall": 0.0006734006734006734,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1485,
+                "recall": 0.12255892255892256,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1485,
+                "recall": 0.12996632996632998,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 1485
+          },
+          "Web Attack - Sql Injection": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 21,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 21,
+                "recall": 0.047619047619047616,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 21,
+                "recall": 0.5714285714285714,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 21,
+                "recall": 0.5714285714285714,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 21
+          },
+          "Web Attack - XSS": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 642,
+                "recall": 0.001557632398753894,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 642,
+                "recall": 0.001557632398753894,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 642,
+                "recall": 0.07009345794392523,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 642,
+                "recall": 0.07009345794392523,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 642
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.002970137292811104,
+              "deployment_1pct": 0.029183397259003967,
+              "development_population": 0.3272162643602834,
+              "sealed_validation_scenario": 0.06342747880951959
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00015643426150995163,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0004655493482309125,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9950934163530304,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00016,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.002365420625709574,
+              "deployment_1pct": 0.0233667695979494,
+              "development_population": 0.279073646334726,
+              "sealed_validation_scenario": 0.05114513765137118
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0005896368318452022,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0013966480446927375,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9547020712994113,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00468,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.023626221948829466,
+              "deployment_1pct": 0.19625718650672688,
+              "development_population": 0.7980065659242931,
+              "sealed_validation_scenario": 0.35488254760386323
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.004602777309812039,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.11126629422718808,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.11485030550926689,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0088,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.020504187564931452,
+              "deployment_1pct": 0.1743978382743466,
+              "development_population": 0.7736366899309272,
+              "sealed_validation_scenario": 0.322443273928219
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.005565449688334817,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.11638733705772812,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.07636993176809327,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.2128121766107506,
+          "roc_auc": 0.9693531015842998
+        },
+        "status": "fit",
+        "test_rows": 168352,
+        "train_attacks": 17630,
+        "train_rows": 80000
+      },
+      "wednesday_late": {
+        "calibration_rows": 55270,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 90385
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 7375,
+                "recall": 0.6423050847457628,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 7375,
+                "recall": 0.6423050847457628,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 7375,
+                "recall": 0.9747796610169491,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 7375,
+                "recall": 0.9837288135593221,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 7375
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 3639,
+                "recall": 0.26023632866172025,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 3639,
+                "recall": 0.26023632866172025,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 3639,
+                "recall": 0.9439406430338005,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 3639,
+                "recall": 0.9730695245946689,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 3639
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": {
+          "column": "dst_port",
+          "fold": "wednesday_late",
+          "recall_at_frozen_1pct": 0.22594104308390023,
+          "recall_drop": 0.7532879818594105
+        },
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 8e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.8234623295982457,
+              "deployment_1pct": 0.9791966497967296,
+              "development_population": 0.9986886074545933,
+              "sealed_validation_scenario": 0.9906577898002227
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00011063782707307629,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.5155555555555555,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9995955382858114,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 8e-05,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.8234623295982457,
+              "deployment_1pct": 0.9791966497967296,
+              "development_population": 0.9986886074545933,
+              "sealed_validation_scenario": 0.9906577898002227
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.00011063782707307629,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.5155555555555555,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9995955382858114,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00468,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.1994230578674024,
+              "deployment_1pct": 0.715394630763672,
+              "development_population": 0.9760013352811368,
+              "sealed_validation_scenario": 0.8499155193050857
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.00387232394755767,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9636281179138322,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.10415480945138123,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00984,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.12866206658509988,
+              "deployment_1pct": 0.5983979605679701,
+              "development_population": 0.9601715071214656,
+              "sealed_validation_scenario": 0.7704762317555809
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.0066382696243845775,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9792290249433107,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0183647659747587,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.9932493932373531,
+          "roc_auc": 0.999183907790772
+        },
+        "status": "fit",
+        "test_rows": 101410,
+        "train_attacks": 17425,
+        "train_rows": 80000
+      }
+    },
+    "hgb7_no_port": {
+      "friday_pre_holdout": {
+        "calibration_rows": 45402,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 77377
+          },
+          "Bot": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 122
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 9.601305777585752e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999915043008388,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0009841338422025396,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999785899829821,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0049926790043445905,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.0008012716957235354,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.984482479882706,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.009241256810926286,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.0026235186166431884,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9748493711174054,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.0021065793030226837,
+          "roc_auc": 0.6184826494593112
+        },
+        "status": "fit",
+        "test_rows": 77499,
+        "train_attacks": 16137,
+        "train_rows": 80000
+      },
+      "thursday_web": {
+        "calibration_rows": 56595,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 166204
+          },
+          "Web Attack - Brute Force": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 1485
+          },
+          "Web Attack - Sql Injection": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 21,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 21,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 21,
+                "recall": 0.047619047619047616,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 21,
+                "recall": 0.047619047619047616,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 21
+          },
+          "Web Attack - XSS": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 642,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 642,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 642,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 642,
+                "recall": 0.003115264797507788,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 642
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.999971338117948,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999302833569841,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0046,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0002110007485547482,
+              "deployment_1pct": 0.0021251130041920236,
+              "development_population": 0.033308463418575865,
+              "sealed_validation_scenario": 0.004774903950036757
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.002208129768236625,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0004655493482309125,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9785083704409129,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00924,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0002453050192071865,
+              "deployment_1pct": 0.0024698427862532395,
+              "development_population": 0.03851641829623809,
+              "sealed_validation_scenario": 0.005547085830491887
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.005697817140381699,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0013966480446927375,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9599596334400242,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.06292559996227846,
+          "roc_auc": 0.8701421892984982
+        },
+        "status": "fit",
+        "test_rows": 168352,
+        "train_attacks": 17630,
+        "train_rows": 80000
+      },
+      "wednesday_late": {
+        "calibration_rows": 55270,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 90385
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 7375,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 7375,
+                "recall": 0.1743728813559322,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 7375,
+                "recall": 0.6776949152542373,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 7375,
+                "recall": 0.6776949152542373,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 7375
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 3639,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 3639,
+                "recall": 0.0013740038472107722,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 3639,
+                "recall": 0.36575982412750757,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 3639,
+                "recall": 0.36575982412750757,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 3639
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 2.2127565414615257e-05,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999872431741328,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.10855588848279742,
+              "deployment_1pct": 0.5513328286526102,
+              "development_population": 0.9521108415876514,
+              "sealed_validation_scenario": 0.7346345379423935
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0009625490955357637,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.11709750566893425,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999081300569798,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00268,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.14001860440894512,
+              "deployment_1pct": 0.6216363428687649,
+              "development_population": 0.9637444770487009,
+              "sealed_validation_scenario": 0.7872967633529352
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.0035293466836311335,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.5740589569160998,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9909733685062424,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00268,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.14001860440894512,
+              "deployment_1pct": 0.6216363428687649,
+              "development_population": 0.9637444770487009,
+              "sealed_validation_scenario": 0.7872967633529352
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.0035293466836311335,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.5740589569160998,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9909733685062424,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.8219497990685254,
+          "roc_auc": 0.9616971315826215
+        },
+        "status": "fit",
+        "test_rows": 101410,
+        "train_attacks": 17425,
+        "train_rows": 80000
+      }
+    },
+    "hgb_full": {
+      "friday_pre_holdout": {
+        "calibration_rows": 45402,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 77377
+          },
+          "Bot": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 122
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 9.601305777585752e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00032309342569497395,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9200438825690648,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0009841338422025396,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0007495767476123396,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.23606306100636087,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.004752646359904947,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.005027333703813795,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0023707308275010735,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.009985358008689181,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.009007844708375875,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.000875062020036722,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.003393049044015893,
+          "roc_auc": 0.7041411784795626
+        },
+        "status": "fit",
+        "test_rows": 77499,
+        "train_attacks": 16137,
+        "train_rows": 80000
+      },
+      "port_mod4": {
+        "calibration_rows": 48908,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 225393
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 9972
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 230876
+          },
+          "DoS Slowhttptest": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5499
+          },
+          "DoS slowloris": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5796
+          },
+          "FTP-Patator": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 1
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 9.819083388565677e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00016859441065161738,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.009033445752647348,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.0009573606303851536,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.00019521458075450436,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 3.0318981379277888e-05,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.0017919827184132361,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.0037179504243698785,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 5.1884498195033635e-06,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.00942632005302305,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.0037179504243698785,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 2.236502754027071e-06,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.5280611336702191,
+          "roc_auc": 0.49804785419245495
+        },
+        "status": "fit",
+        "test_rows": 477548,
+        "train_attacks": 419,
+        "train_rows": 80000
+      },
+      "thursday_web": {
+        "calibration_rows": 56595,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 166204
+          },
+          "Web Attack - Brute Force": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1485,
+                "recall": 0.2,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1485,
+                "recall": 0.9286195286195286,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1485,
+                "recall": 0.9851851851851852,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1485,
+                "recall": 0.9939393939393939,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 1485
+          },
+          "Web Attack - Sql Injection": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 21,
+                "recall": 0.38095238095238093,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 21,
+                "recall": 0.8571428571428571,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 21,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 21,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 21
+          },
+          "Web Attack - XSS": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 642,
+                "recall": 0.29439252336448596,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 642,
+                "recall": 0.9953271028037384,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 642,
+                "recall": 0.9984423676012462,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 642,
+                "recall": 0.9984423676012462,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 642
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.3501863096053443,
+              "deployment_1pct": 0.8446726804960518,
+              "development_population": 0.9887619643567143,
+              "sealed_validation_scenario": 0.9245350329451291
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0004271858679694833,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.22998137802607077,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.889447211913503,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.24845858999955556,
+              "deployment_1pct": 0.7693748806517612,
+              "development_population": 0.9818098926191221,
+              "sealed_validation_scenario": 0.8825696849577337
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0028699670284710356,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9478584729981379,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0067100333402326795,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0049,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.14242861961921074,
+              "deployment_1pct": 0.626298903887411,
+              "development_population": 0.9644324628199619,
+              "sealed_validation_scenario": 0.7906055397100713
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.0059625520444754635,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9892923649906891,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0016735958596465056,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00862,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.11013320895775701,
+              "deployment_1pct": 0.5553358465172301,
+              "development_population": 0.9528439471442961,
+              "sealed_validation_scenario": 0.7377799589168028
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.008050347765396742,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9953445065176909,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0009900757255364788,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.8788839580898168,
+          "roc_auc": 0.9991881429328262
+        },
+        "status": "fit",
+        "test_rows": 168352,
+        "train_attacks": 17630,
+        "train_rows": 80000
+      },
+      "wednesday_late": {
+        "calibration_rows": 55270,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 90385
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 7375,
+                "recall": 0.9609491525423729,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 7375,
+                "recall": 0.9960677966101695,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 7375,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 7375,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 7375
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 3639,
+                "recall": 0.948337455344875,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 3639,
+                "recall": 0.9887331684528716,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 3639,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 3639,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 3639
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.2727272727272727,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": {
+          "column": "Destination Port",
+          "fold": "wednesday_late",
+          "recall_at_frozen_1pct": 0.6908843537414966,
+          "recall_drop": 0.308390022675737
+        },
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.935120379341451,
+              "deployment_1pct": 0.9931713528761755,
+              "development_population": 0.999575218864989,
+              "sealed_validation_scenario": 0.9969573661834853
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 6.638269624384577e-05,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.955827664399093,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9434139005297977,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.42602549641125365,
+              "deployment_1pct": 0.8822123279256823,
+              "development_population": 0.9918154119975076,
+              "sealed_validation_scenario": 0.9440519171223911
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.001338717707584223,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9926530612244898,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.04719757510962633,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00388,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.1275932988174391,
+              "deployment_1pct": 0.5960966171700884,
+              "development_population": 0.9598040173152229,
+              "sealed_validation_scenario": 0.7687799477274198
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.006837417713116114,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9990022675736961,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.00045453500178277277,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00882,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.08525932357647831,
+              "deployment_1pct": 0.4846777477072617,
+              "development_population": 0.9383370985192441,
+              "sealed_validation_scenario": 0.6793746946017025
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.0107318692260884,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9992743764172336,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.000175759812475675,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.999650213750978,
+          "roc_auc": 0.9999564874722731
+        },
+        "status": "fit",
+        "test_rows": 101410,
+        "train_attacks": 17425,
+        "train_rows": 80000
+      }
+    },
+    "hgb_full_no_port": {
+      "friday_pre_holdout": {
+        "calibration_rows": 45402,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 77377
+          },
+          "Bot": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 122
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 4.800652888792876e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9999711888257364,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0009601305777585752,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0006074156403065511,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9086557050349104,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0049926790043445905,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.002171187820670225,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.1250806373623196,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.009985358008689181,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.005247037233286377,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.03285830780889494,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.002800484102337304,
+          "roc_auc": 0.7112807486953912
+        },
+        "status": "fit",
+        "test_rows": 77499,
+        "train_attacks": 16137,
+        "train_rows": 80000
+      },
+      "thursday_web": {
+        "calibration_rows": 56595,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 166204
+          },
+          "Web Attack - Brute Force": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1485,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1485,
+                "recall": 0.8538720538720539,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1485,
+                "recall": 0.901010101010101,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1485,
+                "recall": 0.9016835016835016,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 1485
+          },
+          "Web Attack - Sql Injection": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 21,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 21,
+                "recall": 0.6190476190476191,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 21,
+                "recall": 0.9523809523809523,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 21,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 21
+          },
+          "Web Attack - XSS": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 642,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 642,
+                "recall": 0.9361370716510904,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 642,
+                "recall": 0.9376947040498442,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 642,
+                "recall": 0.9376947040498442,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 642
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 4e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00010228394021804529,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.9998039693815362,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.23220007374200233,
+              "deployment_1pct": 0.7531911931963643,
+              "development_population": 0.9801488035590394,
+              "sealed_validation_scenario": 0.8730182376664231
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0029000505402998725,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.8761638733705773,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.12155221804770945,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00498,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.11131256666626883,
+              "deployment_1pct": 0.5582916092870485,
+              "development_population": 0.9533792252542993,
+              "sealed_validation_scenario": 0.7400905713503365
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.007292243267310053,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9124767225325885,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.01271063677185982,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.01,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.06180000913820424,
+              "deployment_1pct": 0.39928990974746187,
+              "development_population": 0.9149251107331204,
+              "sealed_validation_scenario": 0.5995962621946817
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.013880532357825322,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9134078212290503,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.004047128868569199,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.7641645229129213,
+          "roc_auc": 0.9909536905175023
+        },
+        "status": "fit",
+        "test_rows": 168352,
+        "train_attacks": 17630,
+        "train_rows": 80000
+      },
+      "wednesday_late": {
+        "calibration_rows": 55270,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 90385
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 7375,
+                "recall": 0.7850847457627118,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 7375,
+                "recall": 0.9806101694915255,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 7375,
+                "recall": 0.9962033898305085,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 7375,
+                "recall": 0.9978305084745762,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 7375
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 3639,
+                "recall": 0.5839516350645781,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 3639,
+                "recall": 0.9862599615278923,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 3639,
+                "recall": 0.9887331684528716,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 3639,
+                "recall": 0.9903819730695246,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 3639
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.6363636363636364,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.9090909090909091,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.9090909090909091,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.5854122629565867,
+              "deployment_1pct": 0.9344206976148443,
+              "development_population": 0.9956809939358824,
+              "sealed_validation_scenario": 0.9697890600118517
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0005089340045361509,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.7179138321995465,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.997113993698274,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.22792562973220454,
+              "deployment_1pct": 0.7486778946102418,
+              "development_population": 0.9796737893736678,
+              "sealed_validation_scenario": 0.870318894092303
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.003330198594899596,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9821315192743764,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.15240182880827352,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00482,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.03785464192054727,
+              "deployment_1pct": 0.2841889303305543,
+              "development_population": 0.865292051821185,
+              "sealed_validation_scenario": 0.4721366085707854
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.02528074348619793,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9936507936507937,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.006453832644640697,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00992,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.024840698555069943,
+              "deployment_1pct": 0.2044870405715567,
+              "development_population": 0.8061605154282823,
+              "sealed_validation_scenario": 0.3667291401911711
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.03911047187033247,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9952834467120182,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.002316499475955205,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.9933506710449539,
+          "roc_auc": 0.9991538890638773
+        },
+        "status": "fit",
+        "test_rows": 101410,
+        "train_attacks": 17425,
+        "train_rows": 80000
+      }
+    },
+    "xgboost": {
+      "friday_pre_holdout": {
+        "calibration_rows": 45402,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 77377
+          },
+          "Bot": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 122,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 122
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 7.200979333189313e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 5.169494811119583e-05,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.994244396686554,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0009601305777585752,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0004652545330007625,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.3860915005207062,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.0049926790043445905,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.004665469067035424,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.016169659793376923,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 41661,
+            "calibration_false_positive_rate": 0.009961354744245218,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.400326444396438e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.008141954327513344,
+            "test_negatives": 77377,
+            "test_positives": 122,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0052520884200930595,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.002826003616915484,
+          "roc_auc": 0.4710665070337968
+        },
+        "status": "fit",
+        "test_rows": 77499,
+        "train_attacks": 16137,
+        "train_rows": 80000
+      },
+      "port_mod4": {
+        "calibration_rows": 48908,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 225393
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 9972,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 9972
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 230876,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 230876,
+                "recall": 0.0002382231154385904,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 230876,
+                "recall": 0.0002382231154385904,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 230876,
+                "recall": 0.0013123927995980526,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 230876
+          },
+          "DoS Slowhttptest": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5499,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5499
+          },
+          "DoS slowloris": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 5796,
+                "recall": 0.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 5796,
+                "recall": 0.014147688060731538,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 5796
+          },
+          "FTP-Patator": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 1
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 9.819083388565677e-05,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.0,
+              "deployment_1pct": 0.0,
+              "development_population": 0.0,
+              "sealed_validation_scenario": 0.0
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.0,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.1406923085451126,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.0007855266710852541,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 6.316916679539789e-05,
+              "deployment_1pct": 0.0006370684732567675,
+              "development_population": 0.010208625871890465,
+              "sealed_validation_scenario": 0.0014340919472016214
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.003456185418358157,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.00021811980726140666,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.001408433192409575,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.0007855266710852541,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 6.316916679539789e-05,
+              "deployment_1pct": 0.0006370684732567675,
+              "development_population": 0.010208625871890465,
+              "sealed_validation_scenario": 0.0014340919472016214
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.003456185418358157,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.00021811980726140666,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.001408433192409575,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 40737,
+            "calibration_false_positive_rate": 0.009990917347865577,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2.4547708471414192e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.00017545735361096696,
+              "deployment_1pct": 0.0017677045976137275,
+              "development_population": 0.027852924093206218,
+              "sealed_validation_scenario": 0.003973619713366344
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.008709232318661183,
+            "test_negatives": 225393,
+            "test_positives": 252155,
+            "test_recall": 0.0015268386508298468,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0003801413986366242,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.4036294373905611,
+          "roc_auc": 0.26715683992152317
+        },
+        "status": "fit",
+        "test_rows": 477548,
+        "train_attacks": 419,
+        "train_rows": 80000
+      },
+      "thursday_web": {
+        "calibration_rows": 56595,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 166204
+          },
+          "Web Attack - Brute Force": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 1485,
+                "recall": 0.2505050505050505,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 1485,
+                "recall": 0.9414141414141414,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 1485,
+                "recall": 0.9535353535353536,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 1485,
+                "recall": 0.9535353535353536,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 1485
+          },
+          "Web Attack - Sql Injection": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 21,
+                "recall": 0.47619047619047616,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 21,
+                "recall": 0.6666666666666666,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 21,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 21,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 21
+          },
+          "Web Attack - XSS": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 642,
+                "recall": 0.37850467289719625,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 642,
+                "recall": 0.9906542056074766,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 642,
+                "recall": 0.9968847352024922,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 642,
+                "recall": 0.9984423676012462,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 642
+          }
+        },
+        "destination_port_permutation": null,
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.4821156143294892,
+              "deployment_1pct": 0.9037902716207444,
+              "development_population": 0.9934635414148824,
+              "sealed_validation_scenario": 0.9548806302338549
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00031286852301990327,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.2909683426443203,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.5925302505493164,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.28808173645884166,
+              "deployment_1pct": 0.803279071061769,
+              "development_population": 0.9850892682793753,
+              "sealed_validation_scenario": 0.9019537479248195
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.002358547327380809,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9534450651769087,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.03530266880989075,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00496,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.10907472293623731,
+              "deployment_1pct": 0.5526559195716169,
+              "development_population": 0.9523541999505694,
+              "sealed_validation_scenario": 0.735676235615206
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.007905946908618325,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9669459962756052,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.003798785852268338,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00982,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": true,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.09904843479216795,
+              "deployment_1pct": 0.5259248304279841,
+              "development_population": 0.9472264161180335,
+              "sealed_validation_scenario": 0.7142264275577783
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.00880845226348343,
+            "test_negatives": 166204,
+            "test_positives": 2148,
+            "test_recall": 0.9674115456238361,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.003353948937729001,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.905253509943375,
+          "roc_auc": 0.9990552684867718
+        },
+        "status": "fit",
+        "test_rows": 168352,
+        "train_attacks": 17630,
+        "train_rows": 80000
+      },
+      "wednesday_late": {
+        "calibration_rows": 55270,
+        "categories": {
+          "BENIGN": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 0,
+                "recall": null,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 90385
+          },
+          "DoS GoldenEye": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 7375,
+                "recall": 0.9774915254237289,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 7375,
+                "recall": 0.9989152542372881,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 7375,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 7375,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 7375
+          },
+          "DoS Hulk": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 3639,
+                "recall": 0.9585050838142347,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 3639,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 3639,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 3639,
+                "recall": 1.0,
+                "too_few_attack_rows": false
+              }
+            ],
+            "rows": 3639
+          },
+          "Heartbleed": {
+            "operating_points": [
+              {
+                "estimable": true,
+                "fpr_name": "0.01pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.1pct",
+                "positives": 11,
+                "recall": 0.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "0.5pct",
+                "positives": 11,
+                "recall": 1.0,
+                "too_few_attack_rows": true
+              },
+              {
+                "estimable": true,
+                "fpr_name": "1pct",
+                "positives": 11,
+                "recall": 1.0,
+                "too_few_attack_rows": true
+              }
+            ],
+            "rows": 11
+          }
+        },
+        "destination_port_permutation": {
+          "column": "Destination Port",
+          "fold": "wednesday_late",
+          "recall_at_frozen_1pct": 0.9494784580498866,
+          "recall_drop": 0.05052154195011338
+        },
+        "fitted": true,
+        "operating_points": [
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.0001,
+            "estimable": true,
+            "fpr_name": "0.01pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.8540625750817337,
+              "deployment_1pct": 0.9833484701554271,
+              "development_population": 0.9989544816801421,
+              "sealed_validation_scenario": 0.9925396846012674
+            },
+            "target_fpr": 0.0001,
+            "test_false_positive_rate": 0.00016595674060961442,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.970249433106576,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.8632342219352722,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.001,
+            "estimable": true,
+            "fpr_name": "0.1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.44863776129593713,
+              "deployment_1pct": 0.8914326054208179,
+              "development_population": 0.992528750320915,
+              "sealed_validation_scenario": 0.9487128800061428
+            },
+            "target_fpr": 0.001,
+            "test_false_positive_rate": 0.0012280798805111468,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 0.9982766439909297,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.17724381387233734,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.00496,
+            "estimable": true,
+            "fpr_name": "0.5pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.08822782956708478,
+              "deployment_1pct": 0.4940420880021864,
+              "development_population": 0.9404701597336947,
+              "sealed_validation_scenario": 0.6874823199627383
+            },
+            "target_fpr": 0.005,
+            "test_false_positive_rate": 0.010344636831332632,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 1.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.005289922934025526,
+            "threshold_selected_on": "development_calibration"
+          },
+          {
+            "calibration_benign_rows": 50000,
+            "calibration_false_positive_rate": 0.01,
+            "estimable": true,
+            "fpr_name": "1pct",
+            "meets_target_fpr": false,
+            "minimum_achievable_fpr": 2e-05,
+            "precision_at_prevalence": {
+              "deployment_0_1pct": 0.054851058303485925,
+              "deployment_1pct": 0.36933141554227994,
+              "development_population": 0.9045339262260346,
+              "sealed_validation_scenario": 0.5688404367453159
+            },
+            "target_fpr": 0.01,
+            "test_false_positive_rate": 0.017248437240692593,
+            "test_negatives": 90385,
+            "test_positives": 11025,
+            "test_recall": 1.0,
+            "test_rows_consulted_for_threshold": false,
+            "threshold": 0.0027199438773095608,
+            "threshold_selected_on": "development_calibration"
+          }
+        ],
+        "ranking": {
+          "pr_auc": 0.9997445493952455,
+          "roc_auc": 0.9999694589421394
+        },
+        "status": "fit",
+        "test_rows": 101410,
+        "train_attacks": 17425,
+        "train_rows": 80000
+      }
+    }
+  },
+  "precision_formula": "precision(pi) = recall * pi / (recall * pi + fpr * (1 - pi)), using class-conditional recall and empirical test FPR at the frozen threshold. pi is a scenario weight. Rows are not resampled.",
+  "schema_version": "sentinel.cicids2017.calibration_folds.v1",
+  "scorecard_gates_met": false,
+  "sealed_validation_sample_scored": false
+}

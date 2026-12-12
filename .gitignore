@@ -43,7 +43,7 @@ coordination/evidence/DETECT/*
 !coordination/evidence/DETECT/FOLD_MANIFEST.json
 !coordination/evidence/DETECT/CALIBRATION_FOLDS.json
 !coordination/evidence/DETECT/HGB7_COMPARISON.json
-!coordination/evidence/DETECT/REPRO_SKLEARN_1_10.json
+!coordination/evidence/DETECT/REPRO_SKLEARN_1_10_0.json
 !coordination/evidence/DETECT/REPRO_SKLEARN_1_9_1.json
 !coordination/evidence/DETECT/REPRO_SKLEARN_VERDICT.json
 !coordination/evidence/DETECT/INTEGRATION_PLAN.json
