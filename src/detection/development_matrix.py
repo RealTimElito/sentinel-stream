@@ -3,7 +3,8 @@
 The Friday time holdout and the sealed samples are excluded by the same
 published geometry as the development-fold protocol. Forbidden captures are
 rejected before they are opened. Invalid contract fields are rejected, not
-filled. Sealed rows are skipped before their feature cells are parsed.
+filled. The exclusive stop row is never requested. Sealed rows are skipped
+before their feature cells are parsed.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ from src.ml.development_folds import (
     assign_blocks,
     natural_block,
     near_duplicate_token,
+    iter_bounded_csv_rows,
     open_development_capture,
     pre_holdout_files,
     published_quantile_bounds,
@@ -182,9 +184,7 @@ def _scan_open_capture(
         sealed_rows_skipped=0,
         data_rows_seen=0,
     )
-    for row_index, record in enumerate(reader):
-        if stop is not None and row_index >= stop:
-            break
+    for row_index, record in iter_bounded_csv_rows(reader, stop):
         scan.data_rows_seen += 1
         row_id = f"{filename}:{row_index}"
         if row_id in sealed:

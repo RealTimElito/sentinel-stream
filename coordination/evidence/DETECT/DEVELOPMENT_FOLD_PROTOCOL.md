@@ -4,7 +4,7 @@ This protocol is frozen before any new model fit. It does not score the Friday t
 
 ## Forbidden rows
 
-The time holdout is 338,352 rows. It starts at `Friday-WorkingHours-Morning.pcap_ISCX.csv` row 78,426 (zero-based index 78426) and continues through the end of that file (rows 78426 through 191032, which is 112,607 rows) and the whole of `Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv` (225,745 rows). Loaders stop before row 78426 and do not open the DDoS file.
+The time holdout is 338,352 rows. It starts at `Friday-WorkingHours-Morning.pcap_ISCX.csv` row 78,426 (zero-based index 78426) and continues through the end of that file (rows 78426 through 191032, which is 112,607 rows) and the whole of `Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv` (225,745 rows). Development loaders request only rows whose index is strictly below 78426. The record at that index is not fetched and then discarded: `iter_bounded_csv_rows` stops with `itertools.islice` before the exclusive index. Friday DDoS, Infiltration, and PortScan are refused before the file is opened. The bound is the raising iterator in `tests/test_row_boundary.py`. The 112,607 figure is the count of Friday-morning rows at or after the stop. It is geometry, not a read log.
 
 The sealed validation sample is the published 4,000-row systematic sample of the validation split. Its row-id SHA-256 is `c74c0e8330ba532ed8843e5c9ab0434370bd20593b60d8d2dc7d3349a9e8d78a`. Those ids are discarded before feature cells are parsed.
 
@@ -59,6 +59,27 @@ Precision at a scenario prevalence `pi` is
 `precision(pi) = recall * pi / (recall * pi + fpr * (1 - pi))`
 
 `recall` and `fpr` are the class-conditional rates on the independent test fold at the frozen threshold. `pi` is a weight. Rows are not resampled, and the sealed validation sample is not reread. The scenarios are the measured development-population prevalence, 1%, 0.1%, and 2.225% (the sealed-validation prevalence used only as a weight).
+
+## Precision aggregates
+
+These four numbers are not interchangeable. A model is not ranked or selected by mean recall. The scorecard gates (recall at least 95%, precision at least 90%, false-positive rate at most 1%) are not claimed, and `production_ready` stays false.
+
+- Per-fold precision is TP/(TP+FP) on that fold's own class mix.
+- Equal-fold mean precision is the unweighted mean of the three ranking folds. Wednesday, Thursday, and Friday each count once.
+- Pooled precision sums true positives and false positives first, so the larger folds weigh more, and then applies the same definition.
+- Prevalence-adjusted precision is `precision(pi)` from each fold's own recall and empirical false-positive rate. The equal-fold mean and the pooled figure are taken separately after that.
+
+Recomputed from the frozen scores already in `DEPLOYABLE_COMPARISON.json` for XGBoost at the frozen 1% false-positive threshold. Nothing was refit, and the sealed rows were not reread. The historical comparison file, `eval/cicids2017_tabular_baselines.json`, and `eval/cicids2017_validation.json` are not overwritten.
+
+At an assumed prevalence of 0.1%, XGBoost with destination port:
+
+| Aggregate | Wednesday | Thursday | Friday | Equal-fold mean | Pooled |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prevalence-adjusted precision | 19.02% | 1.52% | 0% | 6.85% | 11.74% |
+
+The per-fold figures and the 6.85% equal-fold mean match the frozen scores. The pooled figure does not equal that mean.
+
+The paired schema without destination port, same threshold and 0.1% prevalence, is prevalence-adjusted Wednesday 4.41%, Thursday 0.0185%, Friday 0%, equal-fold mean 1.48%, pooled 8.23%. Destination port stays in the live schema. The no-port numbers stay beside it. Neither schema is selected by mean recall.
 
 ## Reproducibility tolerance
 

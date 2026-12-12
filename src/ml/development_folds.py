@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import itertools
 import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Optional, Sequence, TextIO, Tuple
+from typing import Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, TextIO, Tuple
 
 import numpy as np
 
@@ -89,6 +90,11 @@ RANKING_FOLDS: Tuple[str, ...] = (
     "thursday_web",
     "friday_pre_holdout",
 )
+FOLD_LABELS: Dict[str, str] = {
+    "wednesday_late": "Wednesday",
+    "thursday_web": "Thursday",
+    "friday_pre_holdout": "Friday",
+}
 REPRO_ABSOLUTE_TOLERANCE = {
     "pr_auc": 0.005,
     "roc_auc": 0.005,
@@ -507,6 +513,196 @@ def bayes_precision(
     return float(recall * prevalence / denominator)
 
 
+def iter_bounded_csv_rows(
+    reader: Iterable[Sequence[str]],
+    stop: Optional[int],
+) -> Iterator[Tuple[int, Sequence[str]]]:
+    """Yield ``(row_index, record)`` for indexes strictly below ``stop``.
+
+    ``stop`` is exclusive. ``itertools.islice`` does not request that record
+    from ``reader``. ``None`` yields every remaining row.
+    """
+    if stop is not None and stop < 0:
+        raise ValueError("exclusive row stop must be non-negative")
+    bounded: Iterable[Sequence[str]] = reader if stop is None else itertools.islice(reader, stop)
+    yield from enumerate(bounded)
+
+
+def _optional_float(value: object) -> Optional[float]:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    number = float(value)
+    if not math.isfinite(number):
+        return None
+    return number
+
+
+def _whole_count(value: object) -> Optional[int]:
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return value
+
+
+def _empirical_precision(true_positive: int, false_positive: int) -> float:
+    total = true_positive + false_positive
+    if total == 0:
+        return 0.0
+    return true_positive / total
+
+
+def _mean_numbers(values: Sequence[float]) -> Optional[float]:
+    if not values:
+        return None
+    return float(sum(values) / len(values))
+
+
+def _classification_counts(
+    fold: Mapping[str, object],
+    point: Mapping[str, object],
+    recall: float,
+    false_positive_rate: float,
+) -> Tuple[int, int, int, int]:
+    """Prefer stored counts. Otherwise recover them from rates and fold size."""
+    true_positive = _whole_count(point.get("true_positive"))
+    false_positive = _whole_count(point.get("false_positive"))
+    positives = _whole_count(point.get("positives"))
+    negatives = _whole_count(point.get("negatives"))
+    if None not in (true_positive, false_positive, positives, negatives):
+        return (
+            int(true_positive or 0),
+            int(false_positive or 0),
+            int(positives or 0),
+            int(negatives or 0),
+        )
+    attacks = _whole_count(fold.get("test_attacks"))
+    rows = _whole_count(fold.get("test_rows"))
+    if attacks is None or rows is None:
+        raise ValueError("fold is missing the test row counts needed for precision")
+    recovered_positives = attacks
+    recovered_negatives = rows - attacks
+    return (
+        int(round(recall * recovered_positives)),
+        int(round(false_positive_rate * recovered_negatives)),
+        recovered_positives,
+        recovered_negatives,
+    )
+
+
+def precision_kinds(
+    folds: Mapping[str, Mapping[str, object]],
+    *,
+    operating_point: str,
+    population_prevalence: float,
+    fold_order: Sequence[str] = RANKING_FOLDS,
+) -> Dict[str, object]:
+    """Separate the four precision aggregates at one frozen operating point.
+
+    Per-fold precision is TP/(TP+FP) on that fold's own class mix.
+    Prevalence-adjusted precision applies ``bayes_precision`` with each fold's
+    own recall and empirical false-positive rate. The equal-fold mean is the
+    unweighted mean of those fold values. Pooled precision sums the counts
+    first, so larger folds weigh more. None of these is a model ranking.
+    """
+    scenarios: List[Tuple[str, float]] = [("development_prevalence", population_prevalence)]
+    scenarios.extend(DEPLOYMENT_PREVALENCES)
+    per_fold: Dict[str, Dict[str, object]] = {}
+    per_fold_adjusted: Dict[str, Dict[str, Optional[float]]] = {}
+    empirical_values: List[float] = []
+    adjusted_values: Dict[str, List[float]] = {name: [] for name, _prevalence in scenarios}
+    sum_tp = 0
+    sum_fp = 0
+    sum_pos = 0
+    sum_neg = 0
+    used: List[str] = []
+    for fold_name in fold_order:
+        fold = folds.get(fold_name)
+        if not isinstance(fold, Mapping):
+            continue
+        points = fold.get("operating_points")
+        if not isinstance(points, Mapping):
+            continue
+        point = points.get(operating_point)
+        if not isinstance(point, Mapping) or point.get("estimable") is False:
+            continue
+        recall = _optional_float(point.get("recall"))
+        false_positive_rate = _optional_float(point.get("false_positive_rate"))
+        if recall is None or false_positive_rate is None:
+            continue
+        true_positive, false_positive, positives, negatives = _classification_counts(
+            fold, point, recall, false_positive_rate
+        )
+        empirical = _empirical_precision(true_positive, false_positive)
+        adjusted: Dict[str, Optional[float]] = {}
+        for scenario, prevalence in scenarios:
+            value = bayes_precision(recall, false_positive_rate, prevalence)
+            adjusted[scenario] = value
+            if value is not None:
+                adjusted_values[scenario].append(value)
+        per_fold[fold_name] = {
+            "label": FOLD_LABELS.get(fold_name, fold_name),
+            "recall": recall,
+            "false_positive_rate": false_positive_rate,
+            "true_positive": true_positive,
+            "false_positive": false_positive,
+            "positives": positives,
+            "negatives": negatives,
+            "empirical_precision": empirical,
+            "prevalence_adjusted_precision": adjusted,
+        }
+        per_fold_adjusted[fold_name] = adjusted
+        empirical_values.append(empirical)
+        sum_tp += true_positive
+        sum_fp += false_positive
+        sum_pos += positives
+        sum_neg += negatives
+        used.append(fold_name)
+    pooled_recall = (sum_tp / sum_pos) if sum_pos else None
+    pooled_fpr = (sum_fp / sum_neg) if sum_neg else None
+    pooled_adjusted: Dict[str, Optional[float]] = {}
+    equal_adjusted: Dict[str, Optional[float]] = {}
+    for scenario, prevalence in scenarios:
+        if pooled_recall is None or pooled_fpr is None:
+            pooled_adjusted[scenario] = None
+        else:
+            pooled_adjusted[scenario] = bayes_precision(pooled_recall, pooled_fpr, prevalence)
+        equal_adjusted[scenario] = _mean_numbers(adjusted_values[scenario])
+    return {
+        "operating_point": operating_point,
+        "folds_included": used,
+        "not_a_model_ranking": True,
+        "distinctions": {
+            "per_fold_precision": "TP/(TP+FP) at each fold's own class mix",
+            "equal_fold_mean_precision": "unweighted mean across ranking folds",
+            "pooled_precision": "precision from summed true positives and false positives",
+            "prevalence_adjusted_precision": (
+                "precision(pi) = recall * pi / (recall * pi + fpr * (1 - pi)); "
+                "each fold uses its own recall and empirical false-positive rate"
+            ),
+        },
+        "per_fold_precision": per_fold,
+        "equal_fold_mean_precision": {
+            "empirical": _mean_numbers(empirical_values),
+            "prevalence_adjusted": equal_adjusted,
+        },
+        "pooled_precision": {
+            "true_positive": sum_tp,
+            "false_positive": sum_fp,
+            "positives": sum_pos,
+            "negatives": sum_neg,
+            "recall": pooled_recall,
+            "false_positive_rate": pooled_fpr,
+            "empirical": _empirical_precision(sum_tp, sum_fp),
+            "prevalence_adjusted": pooled_adjusted,
+        },
+        "prevalence_adjusted_precision": {
+            "formula": "precision(pi) = recall * pi / (recall * pi + fpr * (1 - pi))",
+            "per_fold": per_fold_adjusted,
+            "equal_fold_mean": equal_adjusted,
+            "pooled": pooled_adjusted,
+        },
+    }
+
+
 def minimum_achievable_fpr(benign_count: int) -> Optional[float]:
     if benign_count < 1:
         return None
@@ -737,9 +933,9 @@ def open_development_capture(path: Path) -> Tuple[TextIO, Optional[int]]:
 def load_development_matrix(raw_dir: Path) -> DevelopmentData:
     """Load pre-holdout rows except the two sealed samples.
 
-    Friday morning stops at row 78426. Friday DDoS, Infiltration, and PortScan
-    are never opened. Sealed validation and sealed calibration lines are counted
-    and discarded before their feature cells are parsed.
+    Friday morning never requests row 78426. Friday DDoS, Infiltration, and
+    PortScan are never opened. Sealed validation and sealed calibration lines
+    are counted and discarded before their feature cells are parsed.
     """
     digests = assert_published_geometry()
     if digests["sealed_validation"] != PUBLISHED_SEALED_VALIDATION_ID_SHA256:
@@ -798,9 +994,7 @@ def load_development_matrix(raw_dir: Path) -> DevelopmentData:
             found_names = [item.strip().lstrip("\ufeff") for item in found]
             if found_names != header:
                 raise ValueError(f"{name} header does not match the published Monday header")
-            for row_index, record in enumerate(reader):
-                if stop is not None and row_index >= stop:
-                    break
+            for row_index, record in iter_bounded_csv_rows(reader, stop):
                 seen += 1
                 row_id = f"{name}:{row_index}"
                 if row_id in sealed:
@@ -914,9 +1108,7 @@ def load_selected_rows(
             found_header = [item.strip().lstrip("\ufeff") for item in next(reader)]
             if found_header != header:
                 raise ValueError(f"{name} header does not match the published Monday header")
-            for row_index, record in enumerate(reader):
-                if row_index >= scan_stop:
-                    break
+            for row_index, record in iter_bounded_csv_rows(reader, scan_stop):
                 slot = selected.get(row_index)
                 if slot is None:
                     continue
@@ -1248,7 +1440,13 @@ def static_protocol() -> Dict[str, object]:
             "time_holdout": {
                 "start_capture": HOLDOUT_START_FILENAME,
                 "start_row_index_inclusive": HOLDOUT_START_ROW_INDEX,
-                "friday_morning_rows_not_read": FRIDAY_MORNING_ROWS - HOLDOUT_START_ROW_INDEX,
+                "exclusive_stop_iteration": (
+                    "iter_bounded_csv_rows uses itertools.islice(reader, stop) so the "
+                    "record at the exclusive index is never requested"
+                ),
+                "friday_morning_rows_at_or_after_stop": (
+                    FRIDAY_MORNING_ROWS - HOLDOUT_START_ROW_INDEX
+                ),
                 "entire_files_not_opened": list(FORBIDDEN_ENTIRE_FILES),
                 "row_count": HOLDOUT_ROW_COUNT,
             },
@@ -1285,7 +1483,10 @@ def static_protocol() -> Dict[str, object]:
         "precision_formula": (
             "precision(pi) = recall * pi / (recall * pi + fpr * (1 - pi)), "
             "using class-conditional recall and empirical test FPR at the frozen "
-            "threshold. pi is a scenario weight. Rows are not resampled."
+            "threshold. pi is a scenario weight. Rows are not resampled. "
+            "Per-fold precision, the equal-fold mean, pooled precision, and "
+            "prevalence-adjusted precision are different aggregates. Mean recall "
+            "is not a selection rule."
         ),
         "prevalence_scenarios": [name for name, _value in DEPLOYMENT_PREVALENCES],
         "threshold_rule": (

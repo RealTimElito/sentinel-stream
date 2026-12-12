@@ -3,7 +3,10 @@
 
 Only features the shared contract can emit are used. The Friday holdout and
 the sealed samples are not read. Thresholds are frozen on calibration scores
-before any test score is computed. Nothing this script writes is production-ready.
+before any test score is computed. Per-fold precision, the equal-fold mean,
+pooled precision, and prevalence-adjusted precision are reported separately.
+Models are not ranked or selected by mean recall. Nothing this script writes
+is production-ready.
 """
 
 from __future__ import annotations
@@ -21,7 +24,6 @@ os.environ.setdefault("OMP_NUM_THREADS", "8")
 os.environ.setdefault("MKL_NUM_THREADS", "8")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "8")
 
-import joblib  # noqa: E402
 import numpy as np  # noqa: E402
 import sklearn  # noqa: E402
 import xgboost  # noqa: E402
@@ -51,12 +53,14 @@ from src.ml.development_folds import (  # noqa: E402
     DEPLOYMENT_PREVALENCES,
     FPR_TARGET_NAMES,
     FPR_TARGETS,
+    HOLDOUT_START_ROW_INDEX,
     MIN_CATEGORY_ROWS,
     PREVALENCE_MATCH_TOLERANCE,
     RANKING_FOLDS,
     bayes_precision,
     build_fold,
     fold_specifications,
+    precision_kinds,
     rates_at_threshold,
     threshold_at_target_fpr,
 )
@@ -254,6 +258,10 @@ def _fold_metrics(
             rates = rates_at_threshold(test_scores, test_labels, float(threshold))
             point["recall"] = rates["recall"]
             point["false_positive_rate"] = rates["false_positive_rate"]
+            point["true_positive"] = rates["true_positive"]
+            point["false_positive"] = rates["false_positive"]
+            point["positives"] = rates["positives"]
+            point["negatives"] = rates["negatives"]
             point["precision"] = _precision_block(
                 rates["recall"],  # type: ignore[arg-type]
                 rates["false_positive_rate"],  # type: ignore[arg-type]
@@ -360,7 +368,14 @@ def _scorecard(
         ),
         "false_positive_rate_at_most_0.01": fpr is not None and fpr <= SCORECARD_FPR,
     }
-    return {"met": all(checks.values()), "checks": checks, "production_ready": False}
+    return {
+        "met": all(checks.values()),
+        "checks": checks,
+        "precision_aggregated_as": "equal_fold_mean_at_development_prevalence",
+        "recall_aggregated_as": "equal_fold_mean",
+        "not_a_selection_rule": True,
+        "production_ready": False,
+    }
 
 
 def compare(raw_dir: Path) -> Dict[str, Any]:
@@ -441,6 +456,7 @@ def compare(raw_dir: Path) -> Dict[str, Any]:
             mean_recall = _mean(recalls_1)
             mean_fpr = _mean(fprs_1)
             mean_precision = _mean(precisions_1)
+            fold_report = {str(row["name"]): row for row in fold_rows}
             latency = None
             retained = saved.get((name, include_port))
             if retained is not None:
@@ -456,30 +472,27 @@ def compare(raw_dir: Path) -> Dict[str, Any]:
                     "mean_recall_at_0_1pct": _mean(recalls_0_1),
                     "mean_false_positive_rate_at_1pct_target": mean_fpr,
                     "mean_precision_at_development_prevalence_at_1pct_target": mean_precision,
+                    "mean_precision_kind": "equal_fold_mean_at_development_prevalence",
+                    "precision_reporting": precision_kinds(
+                        fold_report,
+                        operating_point="1pct",
+                        population_prevalence=prevalence,
+                    ),
                     "scorecard": _scorecard(mean_recall, mean_precision, mean_fpr),
                     "production_ready": False,
                     "latency": latency,
-                    "folds": {str(row["name"]): row for row in fold_rows},
+                    "folds": fold_report,
                 }
             )
-    ranked = sorted(
-        [item for item in models if item["eligible"]],
-        key=lambda item: (
-            -(item["mean_recall_at_1pct"] or -1.0),
-            -(item["mean_recall_at_0_1pct"] or -1.0),
-            item["model"],
-            not item["includes_destination_port"],
-        ),
-    )
-    winner = ranked[0] if ranked else None
-    artifact = None
-    if winner is not None:
-        artifact = _save_winner(saved, winner)
+    by_key = {(item["model"], item["includes_destination_port"]): item for item in models}
     return {
         "schema_version": "sentinel.contract.deployable_comparison.v1",
         "production_ready": False,
         "holdout_scored": False,
-        "sealed_rows_read": False,
+        "exclusive_row_stop": {
+            "friday_morning_index": HOLDOUT_START_ROW_INDEX,
+            "iteration": "itertools.islice(reader, stop) does not request the exclusive index",
+        },
         "raw_dir_label": "local-cicids2017-ml-csv",
         "golden_fixture": golden,
         "population": {
@@ -511,30 +524,33 @@ def compare(raw_dir: Path) -> Dict[str, Any]:
             ],
         },
         "models": models,
-        "ranked_eligible": [
-            {
-                "model": item["model"],
-                "includes_destination_port": item["includes_destination_port"],
-                "schema_id": item["schema_id"],
-                "mean_recall_at_1pct": item["mean_recall_at_1pct"],
-                "mean_recall_at_0_1pct": item["mean_recall_at_0_1pct"],
-                "scorecard_met": item["scorecard"]["met"],
-                "production_ready": False,
-            }
-            for item in ranked
-        ],
-        "winner": (
-            None
-            if winner is None
-            else {
-                "model": winner["model"],
-                "includes_destination_port": winner["includes_destination_port"],
-                "schema_id": winner["schema_id"],
-                "production_ready": False,
-                "scorecard_met": winner["scorecard"]["met"],
-                "artifact": artifact,
-            }
-        ),
+        "ranked_by_mean_recall": False,
+        "ranked_eligible": None,
+        "winner": None,
+        "selection": {
+            "selected_model": None,
+            "ranked_by_mean_recall": False,
+            "production_ready": False,
+            "scorecard_gates_claimed": False,
+            "reason": (
+                "Mean recall is reported and is not a selection criterion. "
+                "Per-fold, equal-fold mean, pooled, and prevalence-adjusted "
+                "precision stay separate. Scorecard gates are not claimed."
+            ),
+        },
+        "precision_reporting": {
+            "not_a_model_ranking": True,
+            "operating_point": "1pct",
+            "production_ready": False,
+            "models": [
+                {
+                    "model": name,
+                    "with_destination_port": by_key[(name, True)]["precision_reporting"],
+                    "without_destination_port": by_key[(name, False)]["precision_reporting"],
+                }
+                for name in MODEL_NAMES
+            ],
+        },
         "libraries": {
             "numpy": np.__version__,
             "scikit-learn": sklearn.__version__,
@@ -543,30 +559,6 @@ def compare(raw_dir: Path) -> Dict[str, Any]:
             "omp_num_threads": os.environ.get("OMP_NUM_THREADS"),
         },
     }
-
-
-def _save_winner(saved: Mapping[tuple[str, bool], Any], winner: Mapping[str, Any]) -> str:
-    key = (str(winner["model"]), bool(winner["includes_destination_port"]))
-    model, scaler, contract, threshold = saved[key]
-    if threshold is None:
-        raise RuntimeError("winner has no calibration threshold")
-    destination = Path("models") / "contract-runtime.joblib"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "model": model,
-        "scaler_mean": None if scaler is None else scaler[0],
-        "scaler_std": None if scaler is None else scaler[1],
-        "schema_id": contract.schema_id,
-        "includes_destination_port": contract.includes_destination_port,
-        "family": winner["model"],
-        "feature_names": list(contract.feature_names),
-        "threshold": float(threshold),
-        "threshold_target": "1pct",
-        "split_id": "friday_pre_holdout",
-        "production_ready": False,
-    }
-    joblib.dump(payload, destination)
-    return "models/contract-runtime.joblib"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -592,7 +584,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         },
     )
     write_json(evidence / "DEPLOYABLE_COMPARISON.json", report)
-    print(json.dumps({"winner": report["winner"], "eligible": len(report["ranked_eligible"])}))
+    print(
+        json.dumps(
+            {
+                "selected_model": None,
+                "ranked_by_mean_recall": False,
+                "production_ready": False,
+                "models": len(report["models"]),
+            }
+        )
+    )
     return 0
 
 
