@@ -184,7 +184,8 @@ def capture_with_scapy_fallback(interface: str, callback):
         callback: Function to call with PacketMetadata
     """
     try:
-        from scapy.all import sniff, IP, TCP, UDP
+        from scapy.all import sniff
+        from scapy.layers.inet import IP, TCP, UDP
 
         def process_packet(packet):
             if IP in packet:
