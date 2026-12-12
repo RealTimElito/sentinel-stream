@@ -28,11 +28,14 @@ from src.ml.validation_measurement import (
     _assert_assigned_time,
     assert_one_flow_graph,
     average_precision,
+    class_capped_training_sample,
     flow_from_row,
+    isolated_graphs,
     measure_assigned_splits,
     positive_class_weight,
     quantile_bounds,
     run_detection_validation,
+    split_ordered_training_period,
     systematic_sample,
 )
 from src.utils.feature_engineering import FeatureLeakageError
@@ -89,18 +92,34 @@ def test_holdout_is_withheld_from_fit_and_validation_metrics(detection_report):
     assert "score_held_out" not in steps
     withheld = next(item for item in report["audit"] if item["step"] == "holdout_withheld")
     fitted = next(item for item in report["audit"] if item["step"] == "fit_normalizer")
+    calibrated = next(item for item in report["audit"] if item["step"] == "score_calibration")
     scored = next(item for item in report["audit"] if item["step"] == "score_validation")
     frozen = [item for item in report["audit"] if item["step"] == "freeze_threshold"]
     assert withheld["scored"] is False
     assert withheld["sequence"] < fitted["sequence"]
-    assert scored["sequence"] < min(item["sequence"] for item in frozen)
+    assert calibrated["sequence"] < min(item["sequence"] for item in frozen) < scored["sequence"]
     rows = {row["row_id"]: row for row in _fixture_rows()}
     train_ids = report["split"]["train"]["row_ids"]
     validation_ids = report["split"]["validation"]["row_ids"]
     time_ids = report["split"]["held_out_time"]["row_ids"]
+    fit_ids = report["usage"]["fit_row_ids"]
+    calibration_ids = report["usage"]["calibration_row_ids"]
+    assert fit_ids and calibration_ids
+    assert set(fit_ids).isdisjoint(calibration_ids)
+    assert set(calibration_ids).isdisjoint(report["usage"]["scored_row_ids"])
+    assert set(fit_ids).isdisjoint(report["usage"]["scored_row_ids"])
+    assert max(rows[row_id]["timestamp"] for row_id in fit_ids) < min(
+        rows[row_id]["timestamp"] for row_id in calibration_ids
+    )
+    assert max(rows[row_id]["timestamp"] for row_id in calibration_ids) < min(
+        rows[row_id]["timestamp"] for row_id in validation_ids
+    )
     assert max(rows[row_id]["timestamp"] for row_id in train_ids) < min(
         rows[row_id]["timestamp"] for row_id in validation_ids
     )
+    for _stage, row_ids in report["fit_calls"]:
+        assert set(calibration_ids).isdisjoint(row_ids)
+        assert set(validation_ids).isdisjoint(row_ids)
     assert max(rows[row_id]["timestamp"] for row_id in validation_ids) < min(
         rows[row_id]["timestamp"] for row_id in time_ids
     )
@@ -124,9 +143,17 @@ def test_validation_metrics_are_labeled_and_cover_categories(detection_report):
         assert 0.0 <= metrics["pr_auc"] <= 1.0
         category_rows = sum(bucket["rows"] for bucket in metrics["per_category"].values())
         assert category_rows == scored == metrics["count"]
-    assert detection_report["frozen_thresholds"]["tgn"]["selected_on"] == "validation"
+    assert detection_report["frozen_thresholds"]["tgn"]["selected_on"] == (
+        "training_period_calibration"
+    )
     assert detection_report["frozen_thresholds"]["tgn"]["held_out_rows_consulted"] is False
-    assert detection_report["threshold_and_metrics_share_validation_rows"] is True
+    assert detection_report["frozen_thresholds"]["tgn"]["validation_rows_consulted"] is False
+    assert detection_report["threshold_and_metrics_share_validation_rows"] is False
+    assert detection_report["validation_labels_used_for_threshold"] is False
+    assert detection_report["graphs_use_label_as_feature"] is False
+    assert set(detection_report["usage"]["calibration_row_ids"]).isdisjoint(
+        detection_report["usage"]["scored_row_ids"]
+    )
 
 
 def test_future_and_cross_capture_rows_fail_before_fit():
@@ -219,6 +246,41 @@ def test_quantile_bounds_match_split_rows_and_sampling_keeps_endpoints():
     assert chosen[0] == 0
     assert chosen[-1] == 99
     assert chosen == sorted(chosen)
+
+
+def test_class_cap_and_calibration_cut_are_deterministic():
+    benign = [{"category": "BENIGN", "row_id": f"b{index}"} for index in range(10)]
+    attacks = [{"category": "DoS Hulk", "row_id": f"d{index}"} for index in range(3)]
+    chosen = class_capped_training_sample(benign + attacks, 4, lambda row: str(row["category"]))
+    assert [row["row_id"] for row in chosen if row["category"] == "BENIGN"] == [
+        row["row_id"] for row in systematic_sample(benign, 3)
+    ]
+    assert [row["row_id"] for row in chosen if row["category"] == "DoS Hulk"] == [
+        "d0",
+        "d1",
+        "d2",
+    ]
+    assert chosen[0]["category"] == "BENIGN"
+    fit, calibration = split_ordered_training_period(list(range(10)), 0.2)
+    assert fit == list(range(8))
+    assert calibration == [8, 9]
+    short_fit, short_calibration = split_ordered_training_period(list(range(6)), 0.2)
+    assert short_fit == list(range(5))
+    assert short_calibration == [5]
+
+
+def test_calendar_order_key_is_not_a_graph_time_feature():
+    calendar = _row("cal", 4_000_000_000_010.0, "lab-a", 0, "BENIGN", "train")
+    calendar["timestamp_kind"] = "capture_calendar_and_row_order"
+    calendar["feature_sources"]["max_timestamp_used"] = calendar["timestamp"]
+    graphs, _labels = isolated_graphs([calendar])
+    assert float(graphs[0].t.reshape(-1)[0]) == 0.0
+    measured = _row("real", 12.0, "lab-a", 1, "DoS Hulk", "train")
+    timed, _ignored = isolated_graphs([measured])
+    assert float(timed[0].t.reshape(-1)[0]) == 12.0
+    flow = flow_from_row(measured)
+    assert "label" not in flow
+    assert all(not str(key).lower().startswith("label") for key in flow["features"])
 
 
 def test_average_precision_and_unweighted_baseline_are_stable():

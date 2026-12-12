@@ -407,8 +407,11 @@ def load_selected_rows(
     selected: Sequence[IndexedFlow],
     role: str,
 ) -> List[Dict[str, object]]:
-    if role not in {"train", "validation"}:
-        raise ValueError("only train and validation rows are loaded for measurement")
+    if role not in {"train", "calibration", "validation"}:
+        raise ValueError(
+            "only train and validation rows are loaded for measurement; "
+            "calibration is accepted as a training-period threshold slice"
+        )
     packed = materialize_flows(raw_dir, selected)
     rows = []
     for payload in packed:
