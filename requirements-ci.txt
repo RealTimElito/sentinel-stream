@@ -13,6 +13,10 @@ pytest-asyncio>=0.21.0
 pytest-cov>=4.1.0
 black==26.12.0
 flake8==7.5.0
+# Installed so mypy can resolve scapy.layers.inet.IP/TCP/UDP in capture.py.
+# Pinned to the version verified with the clean install. requirements.txt
+# stays scapy>=2.5.0.
+scapy==2.8.0
 # Durable clients. Collection imports these before any test body runs.
 # redis matches requirements.txt. psycopg matches requirements-durable.txt.
 redis>=5.0.0
