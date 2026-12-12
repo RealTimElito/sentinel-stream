@@ -15,6 +15,11 @@ A ``checkpoint_demo_only`` checkpoint, a manifest with ``demo_only`` set,
 or any checkpoint that is not production-ready is rejected before
 ``predict``. ``production_ready`` is not changed. The fixture profile is
 ``run_scored_replay`` and is the only path that scores the demo checkpoint.
+
+``FEATURE_VERSION`` in ``src.inference.readiness`` stays unset. A default
+``InferenceService`` therefore stays unready, and this worker does not
+score it and does not assign a version. A missing migration is detected
+before any durable write. This module does not apply migrations.
 """
 
 from __future__ import annotations
@@ -24,10 +29,12 @@ import json
 import logging
 import os
 import sys
+from pathlib import Path
 from typing import Any, Mapping, cast
 
 from src.processing.bounds import DURABLE_CONSUMER_GROUP, LIVE_SCOPE
 from src.processing.consumer import DurableConsumer
+from src.processing.migrate import missing_migrations
 from src.processing.persist import ResultStore
 
 logger = logging.getLogger(__name__)
@@ -45,11 +52,41 @@ class ProductionCheckpointRejected(RuntimeError):
         super().__init__(f"production profile rejected checkpoint {reason}; not scoring")
 
 
+class ProductionScoringRefused(RuntimeError):
+    """Production profile refused to write because a migration is missing."""
+
+    def __init__(self, missing: list[str]) -> None:
+        self.reason = "migrations_missing"
+        self.missing = list(missing)
+        super().__init__(
+            "production scoring refused (migrations_missing); not writing an unmigrated store"
+        )
+
+
+def migrations_directory() -> Path:
+    """Return the repository ``migrations`` directory. Does not apply SQL."""
+    return Path(__file__).resolve().parents[2] / "migrations"
+
+
+def feature_version_unset(service: Any) -> bool:
+    """True when this service was constructed without a feature version.
+
+    Stand-ins that omit ``_expected_feature_version`` are not the default
+    process. ``FEATURE_VERSION`` stays None, so a default service is unset.
+    """
+    if not hasattr(service, "_expected_feature_version"):
+        return False
+    version = getattr(service, "_expected_feature_version")
+    return not isinstance(version, str) or not version.strip()
+
+
 def checkpoint_rejected(service: Any) -> str | None:
     """Return a refusal reason, or None when production scoring may proceed.
 
-    ``demo_only`` is refused even if ``production_ready`` were set. This
-    function does not change ``production_ready``.
+    ``demo_only`` is refused even if ``production_ready`` were set. An unset
+    feature version is refused the same way when the ready flag was left
+    set. This function does not change ``production_ready`` and does not
+    assign ``FEATURE_VERSION``.
     """
     manifest = getattr(service, "manifest", None)
     if isinstance(manifest, dict):
@@ -59,6 +96,8 @@ def checkpoint_rejected(service: Any) -> str | None:
     reason = getattr(service, "readiness_reason", None)
     if reason == "checkpoint_demo_only":
         return "checkpoint_demo_only"
+    if feature_version_unset(service) and bool(getattr(service, "production_ready", False)):
+        return "feature_version_unknown"
     if not getattr(service, "production_ready", False):
         if isinstance(reason, str) and reason:
             return reason
@@ -100,11 +139,15 @@ def run_production_scored_batch(
 ) -> dict[str, Any]:
     """Predict, then commit, then ACK one durable poll.
 
-    Refuses a demo or unready checkpoint before the consumer reads.
+    Refuses a demo or unready checkpoint, and a store with a missing
+    migration, before the consumer reads or writes.
     """
     reason = checkpoint_rejected(service)
     if reason is not None:
         raise ProductionCheckpointRejected(reason)
+    missing = _missing_store_migrations(store)
+    if missing:
+        raise ProductionScoringRefused(missing)
     gate = _PredictBeforeCommit(store, service)
     consumer = DurableConsumer(
         buffer,
@@ -138,6 +181,9 @@ class _PredictBeforeCommit:
         reason = checkpoint_rejected(self._service)
         if reason is not None:
             raise ProductionCheckpointRejected(reason)
+        missing = _missing_store_migrations(self.inner)
+        if missing:
+            raise ProductionScoringRefused(missing)
         flow = _event_to_flow(parsed.body)
         self._service.predict([flow])
         self.predict_calls += 1
@@ -184,6 +230,31 @@ def open_production_store() -> ResultStore:
     return ResultStore(dsn, run_id=run_id, accounting_scope=LIVE_SCOPE)
 
 
+def _missing_store_migrations(store: Any) -> list[str]:
+    """Return missing migration filenames for a store that has a DSN.
+
+    A stand-in without ``dsn`` is not a PostgreSQL store. This does not
+    apply migrations.
+    """
+    dsn = getattr(store, "dsn", None)
+    if not isinstance(dsn, str) or not dsn.strip():
+        return []
+    return missing_migrations(dsn, migrations_directory())
+
+
+def _migration_refusal(service: Any, missing: list[str]) -> dict[str, Any]:
+    return {
+        "profile": PRODUCTION_PROFILE,
+        "uses_scored_path": True,
+        "allowed": False,
+        "scored": False,
+        "predict_calls": 0,
+        "production_ready": bool(getattr(service, "production_ready", False)),
+        "readiness_reason": "migrations_missing",
+        "missing_migrations": list(missing),
+    }
+
+
 async def _score_when_ready(service: Any) -> None:
     buffer = getattr(service, "redis_buffer", None)
     if buffer is None:
@@ -191,6 +262,16 @@ async def _score_when_ready(service: Any) -> None:
         while True:
             await asyncio.sleep(60)
     store = open_production_store()
+    missing = _missing_store_migrations(store)
+    if missing:
+        store.close()
+        service.production_worker_decision = _migration_refusal(service, missing)
+        logger.error(
+            "production profile refused scoring (migrations_missing); not writing; missing=%s",
+            ",".join(missing),
+        )
+        while True:
+            await asyncio.sleep(60)
     try:
         while True:
             run_production_scored_batch(buffer, store, service)
