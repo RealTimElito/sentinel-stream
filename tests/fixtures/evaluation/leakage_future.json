@@ -1,0 +1,46 @@
+{
+  "dataset_id": "synthetic-leakage-future-v1",
+  "input_class": "synthetic_fixture",
+  "description": "One row whose features use a later timestamp. Must be rejected before fit.",
+  "rows": [
+    {
+      "row_id": "leak-future-1",
+      "timestamp": 0,
+      "capture_id": "lab-a",
+      "label": 0,
+      "src_ip": "10.1.0.1",
+      "dst_ip": "10.1.1.1",
+      "src_port": 40001,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration": 0.2,
+      "features": {
+        "packet_count": 2,
+        "total_bytes": 128,
+        "duration": 0.2,
+        "dst_port": 80,
+        "entropy": 0.1,
+        "size_mean": 64,
+        "inter_arrival_mean": 0.2,
+        "future_total_bytes": 99999
+      },
+      "feature_sources": {
+        "max_timestamp_used": 10000,
+        "capture_ids_used": [
+          "lab-a"
+        ],
+        "uses_label": false
+      },
+      "packets": [
+        {
+          "timestamp": 0,
+          "size": 64,
+          "protocol": 6,
+          "capture_id": "lab-a"
+        }
+      ]
+    }
+  ]
+}

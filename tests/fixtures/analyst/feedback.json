@@ -1,0 +1,8 @@
+{
+  "input_class": "synthetic_fixture",
+  "evidence_ref": "fixture:analyst/events.json",
+  "note": {
+    "value": "fixture-sensitive-marker",
+    "sensitive": true
+  }
+}

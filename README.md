@@ -21,7 +21,7 @@ Packet Capture --> Redis Streams --> TGN Inference (FastAPI) --> React Dashboard
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.11+
 - Redis (for live streaming; optional for `/predict`)
 - Node.js 18+ (dashboard)
 - Optional: Docker, CUDA, libpcap-dev

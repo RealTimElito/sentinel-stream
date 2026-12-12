@@ -1,0 +1,36 @@
+{
+  "format": "sentinel.checkpoint.v1",
+  "manifest": {
+    "digest": "60f51006fa535e5f5751f39504ff6ded2c18dfdabd95d5a38581d206d7201123",
+    "evaluation_ref": "eval/fixture_report.json",
+    "feature_version": "sentinel.features.v1",
+    "model_version": "sentinel.tgn.v1-beta-dims",
+    "provenance": {
+      "created_at": "2026-12-06T17:46:30+0100",
+      "demo_only": true,
+      "input_class": "synthetic_fixture",
+      "producer": "w02-evaluation",
+      "trusted": false
+    },
+    "threshold_approval": "test",
+    "threshold_version": "fixture-validation-f1-tgn-test",
+    "thresholds": {
+      "decision_threshold": 0.9192575214807344
+    }
+  },
+  "missing_fields": [
+    "model_state_dict"
+  ],
+  "missing_reason": "model_state_dict is present on the runtime sentinel.checkpoint.v1 object and hashed as model_state_dict_sha256. It is omitted from the committed JSON record because weight files matching *.pt are gitignored.",
+  "model_config": {
+    "dropout": 0.1,
+    "edge_dim": 32,
+    "memory_dim": 64,
+    "message_dim": 64,
+    "node_dim": 64,
+    "num_heads": 4,
+    "num_layers": 2,
+    "time_dim": 16
+  },
+  "model_state_dict_sha256": "a079efd5a01d9f035cad973102473d40a13c9c20e2e70703a99f085713854d3a"
+}

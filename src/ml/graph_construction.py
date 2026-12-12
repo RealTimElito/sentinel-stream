@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from collections import defaultdict
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional, TypedDict
 
 import numpy as np
 import torch
@@ -12,11 +12,55 @@ from torch_geometric.data import TemporalData
 
 logger = logging.getLogger(__name__)
 
+
+class _NodeStats(TypedDict):
+    out_degree: int
+    in_degree: int
+    total_bytes_out: float
+    total_bytes_in: float
+    unique_destinations: set[str]
+    unique_sources: set[str]
+
+
+class _FlowBucket(TypedDict):
+    packets: list[Any]
+    src_ip: Any
+    dst_ip: Any
+    src_port: Any
+    dst_port: Any
+    protocol: Any
+
+
+def _empty_node_stats() -> _NodeStats:
+    return {
+        "out_degree": 0,
+        "in_degree": 0,
+        "total_bytes_out": 0.0,
+        "total_bytes_in": 0.0,
+        "unique_destinations": set(),
+        "unique_sources": set(),
+    }
+
+
+def _empty_flow_bucket() -> _FlowBucket:
+    return {
+        "packets": [],
+        "src_ip": None,
+        "dst_ip": None,
+        "src_port": None,
+        "dst_port": None,
+        "protocol": None,
+    }
+
+
 # Re-export for callers that historically imported TemporalData from here.
 __all__ = [
     "NetworkGraphBuilder",
     "TemporalData",
+    "TemporalLeakageError",
     "aggregate_flows_by_time_window",
+    "assert_graph_flows_isolated",
+    "build_isolated_temporal_graph",
 ]
 
 
@@ -115,16 +159,7 @@ class NetworkGraphBuilder:
 
     def _create_node_features(self, node_map: Dict[str, int], flows: List[Dict]) -> torch.Tensor:
         node_feat_dim = 64
-        node_stats = defaultdict(
-            lambda: {
-                "out_degree": 0,
-                "in_degree": 0,
-                "total_bytes_out": 0.0,
-                "total_bytes_in": 0.0,
-                "unique_destinations": set(),
-                "unique_sources": set(),
-            }
-        )
+        node_stats: defaultdict[str, _NodeStats] = defaultdict(_empty_node_stats)
 
         for flow in flows:
             src_ip = str(flow["src_ip"])
@@ -165,15 +200,8 @@ def aggregate_flows_by_time_window(packets: List[Dict], time_window: float = 60.
         return []
 
     sorted_packets = sorted(packets, key=lambda x: x["timestamp"])
-    flows = defaultdict(
-        lambda: {
-            "packets": [],
-            "src_ip": None,
-            "dst_ip": None,
-            "src_port": None,
-            "dst_port": None,
-            "protocol": None,
-        }
+    flows: defaultdict[tuple[Any, Any, Any, Any, Any], _FlowBucket] = defaultdict(
+        _empty_flow_bucket
     )
 
     for packet in sorted_packets:
@@ -212,3 +240,52 @@ def aggregate_flows_by_time_window(packets: List[Dict], time_window: float = 60.
             }
         )
     return result
+
+
+class TemporalLeakageError(ValueError):
+    """A temporal graph would mix splits, captures, or future feature state."""
+
+
+def assert_graph_flows_isolated(flows: List[Dict]) -> None:
+    """Reject flows that would update one memory with another split or capture.
+
+    Flows that do not declare capture_id or split_role stay valid. Existing
+    demo and inference callers omit those fields.
+    """
+    if not flows:
+        raise TemporalLeakageError("temporal graph requires at least one flow")
+
+    if any("capture_id" in flow for flow in flows):
+        captures = [str(flow["capture_id"]) for flow in flows if "capture_id" in flow]
+        if len(captures) != len(flows) or len(set(captures)) > 1:
+            raise TemporalLeakageError("temporal graph mixes capture environments")
+
+    roles = {str(flow["split_role"]) for flow in flows if flow.get("split_role")}
+    if len(roles) > 1:
+        raise TemporalLeakageError("temporal graph mixes split roles")
+
+    for flow in flows:
+        sources = flow.get("feature_sources")
+        if not sources:
+            continue
+        max_timestamp_used = float(sources["max_timestamp_used"])
+        if max_timestamp_used > float(flow["timestamp"]) + 1e-9:
+            raise TemporalLeakageError(
+                "temporal graph includes a flow whose features use a future timestamp"
+            )
+        capture_id = flow.get("capture_id")
+        used = sources.get("capture_ids_used") or []
+        if capture_id is not None and set(str(item) for item in used) != {str(capture_id)}:
+            raise TemporalLeakageError(
+                "temporal graph includes a feature from another capture environment"
+            )
+
+
+def build_isolated_temporal_graph(
+    flows: List[Dict],
+    builder: Optional[NetworkGraphBuilder] = None,
+) -> TemporalData:
+    """Build one graph after rejecting cross-split and cross-capture state."""
+    assert_graph_flows_isolated(flows)
+    graph_builder = builder if builder is not None else NetworkGraphBuilder()
+    return graph_builder.build_temporal_graph(flows)

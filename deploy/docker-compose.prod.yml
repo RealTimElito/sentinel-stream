@@ -1,0 +1,174 @@
+# Production profile. Secret values do not belong in this file.
+# Inject REDIS_PASSWORD, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB,
+# and SENTINEL_API_TOKEN from the environment. See deploy/prod.env.example.
+#
+# Host ports 6379, 8000, and 3000 are not published. The only published port
+# is the TLS ingress (default 127.0.0.1:8443). That port is reachable because
+# ingress also joins sentinel-edge, which is not an internal network.
+# Redis, Postgres, the API, and the dashboard stay on sentinel-private.
+#
+# The inference-api command is the production-profile worker. With
+# SENTINEL_PROFILE=production it rejects checkpoint_demo_only before
+# predict, the PostgreSQL commit, and the Redis acknowledgement.
+# production_ready stays false for that checkpoint. The API token is still
+# unread. The capture profile is not host networking and is not started by
+# `docker compose up` without `--profile capture`.
+
+name: sentinel-stream-prod
+
+services:
+  redis:
+    image: redis:7-alpine
+    # uid 999 is the redis user in redis:7-alpine. A new volume must be writable
+    # by that uid. REDIS_PASSWORD is injected into the environment and is not
+    # passed to redis-server: current clients have no AUTH argument.
+    user: "999:999"
+    command: ["redis-server", "--appendonly", "yes"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    volumes:
+      - redis-data:/data
+    networks:
+      - sentinel-private
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  postgres:
+    image: postgres:16-alpine
+    # The upstream entrypoint starts as root so it can chown the data
+    # directory, then the server process runs as postgres. Do not set user.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - sentinel-private
+    restart: unless-stopped
+
+  inference-api:
+    build:
+      context: ..
+      dockerfile: Dockerfile.api
+    command:
+      - python
+      - -m
+      - uvicorn
+      - src.inference.api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    user: "10001:10001"
+    environment:
+      SENTINEL_PROFILE: production
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-}
+      MODEL_PATH: /app/models/tgn_model.pt
+      SENTINEL_API_TOKEN: ${SENTINEL_API_TOKEN:-}
+      PYTHONDONTWRITEBYTECODE: "1"
+      HOME: /tmp
+    volumes:
+      - model-store:/app/models
+    depends_on:
+      - redis
+    networks:
+      - sentinel-private
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  dashboard:
+    # The demo image still starts as root. Ingress is the non-root public edge.
+    build:
+      context: ../dashboard
+      dockerfile: Dockerfile
+    depends_on:
+      - inference-api
+    networks:
+      - sentinel-private
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    restart: unless-stopped
+
+  ingress:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    user: "101:101"
+    environment:
+      SENTINEL_TLS_CERT_FILE: ${SENTINEL_TLS_CERT_FILE:-/etc/nginx/certs/tls.crt}
+      SENTINEL_TLS_KEY_FILE: ${SENTINEL_TLS_KEY_FILE:-/etc/nginx/certs/tls.key}
+    ports:
+      - "${SENTINEL_TLS_PUBLISH:-127.0.0.1:8443}:8443"
+    volumes:
+      - ./nginx-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tls:/etc/nginx/certs:ro
+    depends_on:
+      - inference-api
+      - dashboard
+    networks:
+      - sentinel-private
+      - sentinel-edge
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  capture:
+    profiles: ["capture"]
+    build:
+      context: ..
+      dockerfile: Dockerfile.api
+    user: "10001:10001"
+    command:
+      - python
+      - scripts/capture_live.py
+      - --interface
+      - ${SENTINEL_CAPTURE_INTERFACE:-eth0}
+      - --redis-host
+      - redis
+      - --redis-port
+      - "6379"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      PYTHONDONTWRITEBYTECODE: "1"
+      HOME: /tmp
+    depends_on:
+      - redis
+    networks:
+      - sentinel-private
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+volumes:
+  redis-data:
+  postgres-data:
+  model-store:
+
+networks:
+  sentinel-private:
+    internal: true
+  sentinel-edge:
+    driver: bridge

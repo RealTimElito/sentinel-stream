@@ -1,0 +1,204 @@
+{
+  "input_class": "synthetic_fixture",
+  "basic": [
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700000001.0",
+      "ingest_timestamp": "1700000002.0",
+      "src_ip": "203.0.113.10",
+      "dst_ip": "198.51.100.20",
+      "src_port": 40000,
+      "dst_port": 443,
+      "protocol": 6,
+      "packet_size": 120,
+      "tcp_flags": 16,
+      "adapter_record_id": "fixture-basic-1",
+      "features": {
+        "feature_version": "fixture",
+        "packet_count": 1
+      },
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    },
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700000003.0",
+      "ingest_timestamp": "1700000004.0",
+      "src_ip": "203.0.113.11",
+      "dst_ip": "198.51.100.21",
+      "src_port": 40001,
+      "dst_port": 53,
+      "protocol": 17,
+      "adapter_record_id": "fixture-basic-2",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    }
+  ],
+  "out_of_order": [
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700000300.0",
+      "ingest_timestamp": "1700000400.0",
+      "src_ip": "203.0.113.30",
+      "dst_ip": "198.51.100.30",
+      "src_port": 41000,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_size": 64,
+      "adapter_record_id": "fixture-order-late",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    },
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700000100.0",
+      "ingest_timestamp": "1700000401.0",
+      "src_ip": "203.0.113.31",
+      "dst_ip": "198.51.100.31",
+      "src_port": 41001,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_size": 80,
+      "adapter_record_id": "fixture-order-early",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    },
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700000200.0",
+      "ingest_timestamp": "1700000402.0",
+      "src_ip": "203.0.113.32",
+      "dst_ip": "198.51.100.32",
+      "src_port": 41002,
+      "dst_port": 80,
+      "protocol": 6,
+      "packet_size": 90,
+      "adapter_record_id": "fixture-order-middle",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    }
+  ],
+  "partial_batch": [
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700001001.0",
+      "ingest_timestamp": "1700001009.0",
+      "src_ip": "203.0.113.41",
+      "dst_ip": "198.51.100.41",
+      "src_port": 42001,
+      "dst_port": 443,
+      "protocol": 6,
+      "packet_size": 100,
+      "adapter_record_id": "fixture-partial-1",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    },
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700001002.0",
+      "ingest_timestamp": "1700001009.0",
+      "src_ip": "203.0.113.42",
+      "dst_ip": "198.51.100.42",
+      "src_port": 42002,
+      "dst_port": 443,
+      "protocol": 6,
+      "packet_size": 110,
+      "adapter_record_id": "fixture-partial-2",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    },
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-a",
+      "event_timestamp": "1700001003.0",
+      "ingest_timestamp": "1700001009.0",
+      "src_ip": "203.0.113.43",
+      "dst_ip": "198.51.100.43",
+      "src_port": 42003,
+      "dst_port": 443,
+      "protocol": 6,
+      "packet_size": 130,
+      "adapter_record_id": "fixture-partial-3",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    }
+  ],
+  "sensor_b": [
+    {
+      "schema_version": "sentinel.event.v1",
+      "source_id": "flow_metadata",
+      "sensor_id": "sensor-b",
+      "event_timestamp": "1700002001.0",
+      "ingest_timestamp": "1700002002.0",
+      "src_ip": "203.0.113.50",
+      "dst_ip": "198.51.100.50",
+      "src_port": 43000,
+      "dst_port": 22,
+      "protocol": 6,
+      "packet_size": 40,
+      "adapter_record_id": "fixture-sensor-b-1",
+      "provenance": {
+        "adapter": "durable-fixture",
+        "adapter_version": "0",
+        "input_class": "synthetic_fixture",
+        "timestamp_basis": "unix_seconds"
+      },
+      "evidence_ref": "fixture:durable/events.json"
+    }
+  ]
+}

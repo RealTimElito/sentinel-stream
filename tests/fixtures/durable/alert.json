@@ -1,0 +1,37 @@
+{
+  "input_class": "synthetic_fixture",
+  "alert": {
+    "schema_version": "sentinel.alert.v1",
+    "engine": "tgn",
+    "engine_version": "fixture-0",
+    "model_version": "fixture-model",
+    "threshold_version": "fixture-threshold",
+    "severity": "unspecified",
+    "status": "created",
+    "anomaly_score": 0.25,
+    "first_observed": "1700000001.0",
+    "last_observed": "1700000001.0",
+    "source": {
+      "src_ip": "203.0.113.10",
+      "src_port": 40000
+    },
+    "destination": {
+      "dst_ip": "198.51.100.20",
+      "dst_port": 443
+    },
+    "evidence": [
+      {
+        "event_id": "filled-by-test",
+        "evidence_ref": "fixture:durable/events.json"
+      }
+    ],
+    "audit_history": [
+      {
+        "at": "1700000002.0",
+        "actor": "fixture",
+        "action": "created",
+        "evidence_ref": "fixture:durable/events.json"
+      }
+    ]
+  }
+}

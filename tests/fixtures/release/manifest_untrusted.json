@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "producer": "w08-fixture",
+    "input_class": "synthetic_fixture",
+    "demo_only": false,
+    "trusted": false,
+    "created_at": "2026-12-06T20:14:55+01:00"
+  },
+  "model_version": "tgn.sentinel.beta.v1",
+  "feature_version": "sentinel.features.v1",
+  "threshold_version": "fixture.threshold.w08",
+  "thresholds": {
+    "decision_threshold": 0.8
+  },
+  "threshold_approval": "test",
+  "evaluation_ref": "tests/fixtures/release/NOT_A_QUALITY_RESULT.txt"
+}

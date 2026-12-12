@@ -1,4 +1,6 @@
-# Lean CI/test dependencies (CPU torch to avoid runner disk pressure)
+# Lean CI/test dependencies (CPU torch to avoid runner disk pressure).
+# .github/workflows/ci.yml installs the CPU torch wheel, then torch-geometric,
+# then this file. Do not add a CUDA index here.
 numpy>=1.24.0
 pandas>=2.0.0
 pyyaml>=6.0.1
@@ -9,5 +11,9 @@ httpx>=0.25.0
 pytest>=7.4.0
 pytest-asyncio>=0.21.0
 pytest-cov>=4.1.0
-black>=23.10.0
-flake8>=6.1.0
+black==26.12.0
+flake8==7.5.0
+# Durable clients. Collection imports these before any test body runs.
+# redis matches requirements.txt. psycopg matches requirements-durable.txt.
+redis>=5.0.0
+psycopg[binary]==3.2.9

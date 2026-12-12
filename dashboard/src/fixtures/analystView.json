@@ -1,0 +1,85 @@
+{
+  "input_class": "synthetic_fixture",
+  "severity_scale_id": "fixture-w06",
+  "severity_scale_status": "not_a_release_scale",
+  "topology": {
+    "nodes": [
+      {"id": "sensor-a", "label": "fixture-sensor-a", "group": 0},
+      {"id": "sensor-b", "label": "fixture-sensor-b", "group": 0},
+      {"id": "host-a", "label": "203.0.113.10", "group": 1},
+      {"id": "host-b", "label": "198.51.100.20", "group": 2},
+      {"id": "host-c", "label": "203.0.113.11", "group": 1}
+    ],
+    "links": [
+      {"source": "sensor-a", "target": "host-a", "value": 1},
+      {"source": "host-a", "target": "host-b", "value": 2},
+      {"source": "sensor-b", "target": "host-c", "value": 1}
+    ]
+  },
+  "alerts": [
+    {
+      "alert_id": "fixture-alert-alpha",
+      "first_observed": "1700003000.0",
+      "last_observed": "1700003010.0",
+      "severity": "fixture-low",
+      "status": "created",
+      "source": "203.0.113.10",
+      "destination": "198.51.100.20",
+      "sensor_id": "fixture-sensor-a",
+      "summary": "fixture flow on the documentation network"
+    },
+    {
+      "alert_id": "fixture-alert-beta",
+      "first_observed": "1700003100.0",
+      "last_observed": "1700003110.0",
+      "severity": "fixture-high",
+      "status": "resolved",
+      "source": "203.0.113.11",
+      "destination": "198.51.100.21",
+      "sensor_id": "fixture-sensor-b",
+      "summary": "fixture repeated connection"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "fixture-incident-east",
+      "opened_at": "1700003200.0",
+      "title": "fixture-incident-east",
+      "status": "open",
+      "alert_ids": ["fixture-alert-alpha"]
+    },
+    {
+      "incident_id": "fixture-incident-west",
+      "opened_at": "1700003300.0",
+      "title": "fixture-incident-west",
+      "status": "open",
+      "alert_ids": ["fixture-alert-beta"]
+    }
+  ],
+  "sensors": [
+    {
+      "sensor_id": "fixture-sensor-a",
+      "status": "fixture-reporting",
+      "last_seen": "1700003400.0",
+      "note": "synthetic sensor row"
+    },
+    {
+      "sensor_id": "fixture-sensor-b",
+      "status": "fixture-silent",
+      "last_seen": "1700002000.0",
+      "note": "synthetic sensor row"
+    }
+  ],
+  "feedback": [
+    {
+      "feedback_id": "fixture-feedback-1",
+      "alert_id": "fixture-alert-beta",
+      "at": "1700003500.0",
+      "action": "false_positive_feedback",
+      "note": {
+        "value": "redacted",
+        "sensitive": true
+      }
+    }
+  ]
+}

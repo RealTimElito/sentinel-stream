@@ -1,0 +1,69 @@
+{
+  "dataset": {
+    "approved_passive_replay": false,
+    "approved_real_data": false,
+    "content_sha256": "80c039a7919af0ca72b5027062e6989dd7685d7a82b604e329d66b5ac58e146f",
+    "dataset_id": "synthetic-evaluation-fixture-v1",
+    "input_class": "synthetic_fixture",
+    "path": "tests/fixtures/evaluation/flows.json",
+    "row_count": 20
+  },
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.12",
+    "pyyaml": "6.0.4",
+    "scikit-learn": "not_installed",
+    "torch": "2.15.0+cpu",
+    "torch_geometric": "2.8.1"
+  },
+  "feature_processing": {
+    "extractor": "extract_flow_features",
+    "feature_version": "sentinel.features.v1",
+    "forbidden_feature_prefixes": [
+      "future_",
+      "cross_env_",
+      "cross_capture_",
+      "label_"
+    ],
+    "leakage_policy": [
+      "reject_future_timestamp",
+      "reject_other_capture_environment",
+      "reject_label_features",
+      "reject_packet_payloads"
+    ],
+    "normalization_fit": "training_split_only",
+    "normalizer": "normalize_features",
+    "time_window_seconds_default": 60.0
+  },
+  "feature_version": "sentinel.features.v1",
+  "schema_version": "sentinel.lineage.v1",
+  "seed": 7,
+  "seed_not_used_for": [
+    "row_assignment"
+  ],
+  "seed_used_for": [
+    "model_initialization",
+    "baseline_solver",
+    "calibrator_solver"
+  ],
+  "split_definition": {
+    "applied_before_fit": true,
+    "held_out_captures": [
+      "lab-c"
+    ],
+    "method": "time_and_capture_environment",
+    "role_counts": {
+      "held_out": 8,
+      "held_out_environment": 4,
+      "held_out_time": 4,
+      "train": 8,
+      "validation": 4
+    },
+    "time_holdout_start_timestamp": 60.0,
+    "train_end_timestamp": 35.0,
+    "train_quantile": 0.5,
+    "validation_end_timestamp": 55.0,
+    "validation_quantile": 0.75
+  }
+}

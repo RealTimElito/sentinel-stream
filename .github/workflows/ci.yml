@@ -1,5 +1,23 @@
 name: CI
 
+# Runner/Python pair: ubuntu-26.04 + Python 3.11.
+#
+# Hosted run 47666542379 on 5b97c8fb06cd4a78e66408d7c036a0fd72935783 failed
+# in actions/setup-python@v5. ubuntu-latest had moved to Ubuntu 26.04, the
+# manifest has no Python 3.9 build for that image, and the lint and test
+# steps were skipped. ubuntu-26.04 is pinned instead of ubuntu-latest.
+# Python 3.11 is the minimum supported interpreter, and
+# actions/python-versions ships it for Ubuntu 26.04 (stable linux/x64 builds
+# 3.11.15 through 3.11.18 in the manifest read locally on 2026-12-06).
+# Python 3.9 stops at platform 24.04.
+#
+# Hosted run 48890566412 on b25850ac623b02145dca4d7738222becc467477d selected
+# ubuntu-26.04 and CPython 3.11.18. black and flake8 passed. Tests passed
+# with one historical skip. That run does not cover a later commit. mypy
+# stayed non-blocking on that run. The Codecov tokenless upload logged
+# "Token required - not valid tokenless upload". coverage.xml is uploaded
+# as a workflow artifact until a Codecov token exists.
+
 on:
   push:
     branches: [ main, develop ]
@@ -8,15 +26,30 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
+    # Collection reads W04/W08 ports before tests run. Those tests refuse
+    # 6379, 8000, 3000, and 8443, and they connect to a live Redis and Postgres.
     services:
       redis:
         image: redis:7-alpine
         ports:
-          - 6379:6379
+          - 16379:6379
         options: >-
           --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: sentinel
+          POSTGRES_DB: sentinel_durable
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 15432:5432
+        options: >-
+          --health-cmd "pg_isready -U sentinel -d sentinel_durable"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -27,7 +60,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.9'
+        python-version: '3.11'
         cache: 'pip'
 
     - name: Install dependencies
@@ -37,22 +70,55 @@ jobs:
         pip install torch-geometric
         pip install -r requirements-ci.txt
 
+    - name: Materialize fixture checkpoint
+      env:
+        PYTHONPATH: .
+        TORCH_DEVICE: cpu
+      run: |
+        python - <<'PY'
+        from pathlib import Path
+
+        import torch
+
+        from src.ml.tgn_model import TemporalGraphNetwork
+
+        path = Path("models/tgn_model.pt")
+        if path.is_file():
+            raise SystemExit(0)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"model_state_dict": TemporalGraphNetwork().state_dict()}, path)
+        PY
+
+    - name: Record Postgres service container
+      run: |
+        name=$(docker ps --format '{{.Names}} {{.Ports}}' | awk '/15432->/ {print $1; exit}')
+        if [ -z "$name" ]; then
+          echo "postgres service container was not found" >&2
+          docker ps
+          exit 1
+        fi
+        echo "W08_POSTGRES_CONTAINER=${name}" >> "$GITHUB_ENV"
+
     - name: Run tests
       run: |
         PYTHONPATH=. pytest tests/ -v --cov=src --cov-report=xml
       env:
         TORCH_DEVICE: cpu
+        W04_REDIS_PORT: "16379"
+        W04_DATABASE_URL: postgresql://sentinel@127.0.0.1:15432/sentinel_durable
+        W08_REDIS_PORT: "16379"
+        W08_DATABASE_URL: postgresql://sentinel@127.0.0.1:15432/sentinel_durable
 
     - name: Upload coverage
-      uses: codecov/codecov-action@v4
+      uses: actions/upload-artifact@v4
       continue-on-error: true
       with:
-        file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
+        name: coverage-xml
+        path: coverage.xml
+        if-no-files-found: warn
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
     - uses: actions/checkout@v4
@@ -60,13 +126,13 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.9'
+        python-version: '3.11'
         cache: 'pip'
 
     - name: Install linting tools
       run: |
         python -m pip install --upgrade pip
-        pip install black flake8 mypy
+        pip install black==26.12.0 flake8==7.5.0 mypy
 
     - name: Run black
       run: black --check src/ scripts/ tests/
@@ -74,5 +140,6 @@ jobs:
     - name: Run flake8
       run: flake8 src/ scripts/ tests/ --max-line-length=100 --ignore=E203,W503
 
+    # pyproject.toml python_version is 3.11, so this command type-checks as 3.11.
     - name: Run mypy
-      run: mypy src/ --ignore-missing-imports || true
+      run: mypy src/ --ignore-missing-imports

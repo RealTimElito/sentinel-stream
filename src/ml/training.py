@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from typing import Dict, List, Optional, Tuple
+import random
+from typing import Any, Dict, List, Optional, Tuple, cast
 
 import numpy as np
 import torch
@@ -78,11 +79,12 @@ class TGNTrainer:
 
         for epoch in range(num_epochs):
             epoch_losses = []
-            iterator = (
-                tqdm(train_loader, desc=f"Pretrain Epoch {epoch+1}/{num_epochs}")
+            progress = (
+                tqdm(train_loader, desc=f"Pretrain Epoch {epoch + 1}/{num_epochs}")
                 if verbose
-                else train_loader
+                else None
             )
+            iterator = train_loader if progress is None else progress
 
             for graphs, _ in iterator:
                 batch_loss = 0.0
@@ -96,8 +98,8 @@ class TGNTrainer:
                     batch_loss += float(loss.item())
                 self.optimizer.step()
                 epoch_losses.append(batch_loss / max(len(graphs), 1))
-                if verbose:
-                    iterator.set_postfix({"loss": epoch_losses[-1]})
+                if progress is not None:
+                    progress.set_postfix({"loss": epoch_losses[-1]})
 
             avg_loss = float(np.mean(epoch_losses)) if epoch_losses else 0.0
             losses.append(avg_loss)
@@ -126,11 +128,12 @@ class TGNTrainer:
 
         for epoch in range(num_epochs):
             epoch_train_losses = []
-            iterator = (
-                tqdm(train_loader, desc=f"Train Epoch {epoch+1}/{num_epochs}")
+            progress = (
+                tqdm(train_loader, desc=f"Train Epoch {epoch + 1}/{num_epochs}")
                 if verbose
-                else train_loader
+                else None
             )
+            iterator = train_loader if progress is None else progress
 
             for graphs, labels in iterator:
                 labels = labels.to(self.device)
@@ -145,8 +148,8 @@ class TGNTrainer:
                     batch_loss += float(loss.item())
                 self.optimizer.step()
                 epoch_train_losses.append(batch_loss / max(len(graphs), 1))
-                if verbose:
-                    iterator.set_postfix({"loss": epoch_train_losses[-1]})
+                if progress is not None:
+                    progress.set_postfix({"loss": epoch_train_losses[-1]})
 
             avg_train_loss = float(np.mean(epoch_train_losses)) if epoch_train_losses else 0.0
             train_losses.append(avg_train_loss)
@@ -223,6 +226,26 @@ class TGNTrainer:
         logger.info("Model loaded from %s", path)
 
 
-def load_config(config_path: str) -> Dict:
+def load_config(config_path: str) -> Dict[str, Any]:
     with open(config_path, "r", encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
+        return cast(Dict[str, Any], yaml.safe_load(handle))
+
+
+def set_training_seed(seed: int) -> None:
+    """Seed model initialization and solvers. Row assignment stays with the splitter."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def time_ordered_split_sizes(num_items: int, validation_fraction: float) -> Tuple[int, int]:
+    """Keep the later items for validation. The earlier items are the only fit slice."""
+    if num_items < 0:
+        raise ValueError("num_items must be non-negative")
+    if not 0.0 <= validation_fraction < 1.0:
+        raise ValueError("validation_fraction must be in [0, 1)")
+    if num_items <= 1 or validation_fraction == 0.0:
+        return num_items, 0
+    val_size = int(round(num_items * validation_fraction))
+    val_size = min(max(val_size, 1), num_items - 1)
+    return num_items - val_size, val_size

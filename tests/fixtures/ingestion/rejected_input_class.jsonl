@@ -1,0 +1,2 @@
+{"fixture_id":"rejected-class","input_class":"live_capture","source_id":"flow_metadata","sensor_id":"sensor-live"}
+{"record_id":"x","event_timestamp":"1700000500","src_ip":"10.7.0.1","dst_ip":"10.7.0.2","src_port":1,"dst_port":2,"protocol":6,"packet_size":40}

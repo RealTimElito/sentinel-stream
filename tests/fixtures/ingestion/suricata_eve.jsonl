@@ -1,0 +1,2 @@
+{"fixture_id":"suricata-eve-ok","input_class":"synthetic_fixture","source_id":"suricata_eve","sensor_id":"sensor-suricata-1"}
+{"timestamp":"2023-11-14T22:13:20.000000+0000","event_type":"flow","flow_id":123456789,"src_ip":"10.2.0.1","src_port":51515,"dest_ip":"10.2.0.2","dest_port":80,"proto":"TCP","flow":{"bytes_toserver":100,"bytes_toclient":200,"pkts_toserver":2,"pkts_toclient":2,"age":1}}

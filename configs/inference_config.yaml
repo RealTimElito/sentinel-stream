@@ -18,6 +18,7 @@ redis:
 model:
   path: "./models/tgn_model.pt"
   device: "cpu"  # "cuda" for GPU
+  # Demo scoring fallback only. This number is not a release-approved threshold.
   threshold: 0.5
 
 explainability:

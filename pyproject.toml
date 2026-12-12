@@ -7,7 +7,8 @@ name = "sentinel-stream"
 version = "0.1.0"
 description = "Real-Time Network Anomaly Detection System using Temporal Graph Networks"
 readme = "README.md"
-requires-python = ">=3.9"
+# Hosted CI pair is ubuntu-26.04 + Python 3.11. See deploy/CI.md.
+requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
     {name = "RealTimElito"}
@@ -19,8 +20,6 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Topic :: Security",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -54,8 +53,8 @@ dev = [
     "pytest>=7.4.0",
     "pytest-asyncio>=0.21.0",
     "pytest-cov>=4.1.0",
-    "black>=23.10.0",
-    "flake8>=6.1.0",
+    "black==26.12.0",
+    "flake8==7.5.0",
     "mypy>=1.6.0",
 ]
 pcap = [
@@ -74,7 +73,7 @@ include = ["src*"]
 
 [tool.black]
 line-length = 100
-target-version = ['py39', 'py310', 'py311']
+target-version = ['py311']
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -84,7 +83,7 @@ python_functions = ["test_*"]
 pythonpath = ["."]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true

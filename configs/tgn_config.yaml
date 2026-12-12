@@ -35,7 +35,23 @@ features:
   normalize: true
 
 inference:
+  # Config default only. Not a release-approved threshold.
   threshold: 0.5
   batch_size: 32
   max_queue_size: 1000
+
+evaluation:
+  seed: 7
+  feature_version: sentinel.features.v1
+  split:
+    method: time_and_capture_environment
+    train_quantile: 0.5
+    validation_quantile: 0.75
+    held_out_captures:
+      - lab-c
+  calibration: platt_on_validation_only
+  threshold_selection: validation_f1
+  threshold_approval: test
+  demo_only: true
+  epochs: 1
 

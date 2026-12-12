@@ -1,0 +1,50 @@
+{
+  "input_class": "synthetic_fixture",
+  "records": [
+    {
+      "kind": "alert",
+      "source_id": "fixture-siem-alert-a",
+      "observed_at": "1700004000.0",
+      "body": {
+        "severity": "fixture-low",
+        "severity_scale_status": "not_a_release_scale",
+        "note": {
+          "value": "fixture-siem-secret-marker",
+          "sensitive": true
+        }
+      }
+    },
+    {
+      "kind": "alert",
+      "source_id": "fixture-siem-alert-b",
+      "observed_at": "1700004001.0",
+      "body": {
+        "severity": "fixture-high",
+        "severity_scale_status": "not_a_release_scale",
+        "secret": "fixture-siem-secret-marker"
+      }
+    },
+    {
+      "kind": "incident",
+      "source_id": "fixture-siem-incident-a",
+      "observed_at": "1700004002.0",
+      "body": {
+        "title": "fixture-siem-incident",
+        "alert_ids": ["fixture-siem-alert-a"]
+      }
+    },
+    {
+      "kind": "feedback",
+      "source_id": "fixture-siem-feedback-a",
+      "observed_at": "1700004003.0",
+      "body": {
+        "action": "false_positive_feedback",
+        "alert_id": "fixture-siem-alert-b",
+        "note": {
+          "value": "fixture-siem-secret-marker",
+          "sensitive": true
+        }
+      }
+    }
+  ]
+}

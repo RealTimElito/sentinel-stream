@@ -383,6 +383,12 @@ def map_cic_ids2017_features(df: pd.DataFrame, preserve_all_features: bool = Fal
         # Default to all benign if no label column
         result["label"] = pd.Series([0] * num_rows, index=df.index, dtype=int)
 
+    # Capture identity is kept when the source file has it so later splits can
+    # hold out an environment. It is not invented for files that omit it.
+    for optional_col in ("capture_id", "environment"):
+        if optional_col in df_mapped.columns:
+            result[optional_col] = df_mapped[optional_col].astype(str)
+
     return result
 
 
@@ -445,7 +451,7 @@ def load_cic_ids2017(
     dataframes = []
     for i, csv_file in enumerate(csv_files):
         try:
-            logger.info(f"Loading {os.path.basename(csv_file)} ({i+1}/{len(csv_files)})...")
+            logger.info(f"Loading {os.path.basename(csv_file)} ({i + 1}/{len(csv_files)})...")
 
             # Try to read with different encodings
             df = None
@@ -478,7 +484,7 @@ def load_cic_ids2017(
     combined_df = pd.concat(dataframes, ignore_index=True)
 
     logger.info(f"Total rows loaded: {len(combined_df)}")
-    logger.info(f"Anomaly rate: {combined_df['label'].mean()*100:.2f}%")
+    logger.info(f"Anomaly rate: {combined_df['label'].mean() * 100:.2f}%")
 
     return combined_df
 
