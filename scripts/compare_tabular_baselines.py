@@ -784,7 +784,8 @@ def fit_supervised_scores(
             fit_matrix, np.vstack([calibration_matrix, test_matrix])
         )
         model = LogisticRegression(
-            alpha=1.0,
+            # C = 1/alpha; alpha=1.0 was L2 strength, so C=1.0.
+            C=1.0,
             solver="lbfgs",
             max_iter=50 if tiny else 400,
             class_weight="balanced",
