@@ -1,0 +1,975 @@
+{
+  "ablation": {
+    "baseline_allowlist": {
+      "feature_names": [
+        "packet_count",
+        "total_bytes",
+        "duration",
+        "dst_port",
+        "entropy",
+        "size_mean",
+        "inter_arrival_mean"
+      ],
+      "metrics": {
+        "counts": {
+          "false_negative": 4,
+          "false_positive": 18641,
+          "rows": 40000,
+          "true_negative": 16639,
+          "true_positive": 4716
+        },
+        "decision_threshold": 3.464157306502355e-07,
+        "false_positive_rate": 0.5283730158730159,
+        "family": "ablation",
+        "final_holdout": false,
+        "metrics_split": "development_test",
+        "model": {
+          "device": "cpu",
+          "fit_positives": 1196,
+          "fit_rows": 80000,
+          "fit_status": "fit",
+          "hyperparameters": {
+            "class_weight": "balanced",
+            "early_stopping": false,
+            "learning_rate": 0.08,
+            "max_depth": 8,
+            "max_iter": 200
+          },
+          "name": "hist_gradient_boosting",
+          "seed": 7,
+          "trained_on_labels": true
+        },
+        "name": "hist_gradient_boosting_baseline_features",
+        "per_category": {
+          "BENIGN": {
+            "labeled_positive": 0,
+            "predicted_positive": 18641,
+            "rows": 35280
+          },
+          "DoS GoldenEye": {
+            "labeled_positive": 670,
+            "predicted_positive": 670,
+            "rows": 670
+          },
+          "DoS Hulk": {
+            "labeled_positive": 4050,
+            "predicted_positive": 4046,
+            "rows": 4050
+          }
+        },
+        "positive_prevalence": 0.118,
+        "pr_auc": 0.5936544659822466,
+        "pr_auc_beats_prevalence": true,
+        "precision": 0.2019094918011731,
+        "precision_wilson_95": [
+          0.19681054219647498,
+          0.20710648106693347
+        ],
+        "recall": 0.9991525423728813,
+        "recall_wilson_95": [
+          0.9978228288945844,
+          0.9996703978046343
+        ],
+        "roc_auc": 0.9260378923815289,
+        "threshold_selection": {
+          "calibration_false_positive_rate": 0.5374291679093349,
+          "calibration_precision": 0.9023200346921075,
+          "calibration_predicted_positive": 18448,
+          "calibration_recall": 0.9999399291163573,
+          "development_test_rows_consulted": false,
+          "precision_floor": 0.9,
+          "rule": "max_recall_subject_to_precision_floor",
+          "selected_on": "development_calibration",
+          "threshold": 3.464157306502355e-07
+        },
+        "uncertainty": {
+          "pr_auc_95": [
+            0.5798887638414666,
+            0.6092173254598796
+          ],
+          "resamples_requested": 200,
+          "resamples_with_both_classes": 200,
+          "roc_auc_95": [
+            0.9225211995258317,
+            0.9290772431966511
+          ],
+          "seed": 7
+        }
+      },
+      "source_columns": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Flow IAT Mean",
+        "Packet Length Mean",
+        "Packet Length Variance"
+      ]
+    },
+    "development_test_pr_auc_full_minus_baseline": -0.05846373905633073,
+    "development_test_rows_consulted_for_threshold": false,
+    "full_inference_features": {
+      "false_positive_rate": 0.41122448979591836,
+      "feature_count": 78,
+      "pr_auc": 0.5351907269259158,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.23573723858188905,
+      "recall": 0.948093220338983,
+      "roc_auc": 0.8942988206935317
+    },
+    "model": "hist_gradient_boosting",
+    "threshold_selected_on": "development_calibration"
+  },
+  "any_reported_model_beats_prevalence": true,
+  "any_supervised_model_beats_prevalence": true,
+  "base_commit": "d84da752e8add8f4db772813ae688da8cf712de3",
+  "branch": "detect/tabular-baselines",
+  "development_test_table": [
+    {
+      "false_positive_rate": 0.10110544217687074,
+      "family": "supervised",
+      "model": "logistic_regression",
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.24735312151464,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.38637536555995183,
+      "recall": 0.47584745762711866,
+      "roc_auc": 0.5781972038462277,
+      "rows": 40000
+    },
+    {
+      "false_positive_rate": 0.3235827664399093,
+      "family": "supervised",
+      "model": "xgboost",
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.5586185119026417,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.2717065390749601,
+      "recall": 0.9023305084745763,
+      "roc_auc": 0.9102139872545063,
+      "rows": 40000
+    },
+    {
+      "false_positive_rate": 0.10246598639455783,
+      "family": "supervised",
+      "model": "extra_trees",
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.2630055457288024,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.39588903743315507,
+      "recall": 0.5019067796610169,
+      "roc_auc": 0.7465707241583074,
+      "rows": 40000
+    },
+    {
+      "false_positive_rate": 0.41122448979591836,
+      "family": "supervised",
+      "model": "hist_gradient_boosting",
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.5351907269259158,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.23573723858188905,
+      "recall": 0.948093220338983,
+      "roc_auc": 0.8942988206935317,
+      "rows": 40000
+    },
+    {
+      "false_positive_rate": 0.28599773242630383,
+      "family": "unsupervised",
+      "model": "isolation_forest",
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.3975564881789717,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.18563357546408393,
+      "recall": 0.4872881355932203,
+      "roc_auc": 0.703847350734079,
+      "rows": 40000
+    }
+  ],
+  "eligible_files": [
+    {
+      "bytes": 176927918,
+      "name": "Monday-WorkingHours.pcap_ISCX.csv"
+    },
+    {
+      "bytes": 135078995,
+      "name": "Tuesday-WorkingHours.pcap_ISCX.csv"
+    },
+    {
+      "bytes": 225166395,
+      "name": "Wednesday-workingHours.pcap_ISCX.csv"
+    },
+    {
+      "bytes": 52023263,
+      "name": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv"
+    },
+    {
+      "bytes": 58316725,
+      "name": "Friday-WorkingHours-Morning.pcap_ISCX.csv"
+    },
+    {
+      "bytes": 77123859,
+      "name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
+    }
+  ],
+  "features": {
+    "available_at_inference": "Every inference feature is a numeric column in the flow CSV other than Label. Destination Port is present in the export and is used. Host identity and packet timestamps are absent. Protocol and source port are absent and are not invented.",
+    "csv_columns": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Fwd Header Length",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min",
+      "Label"
+    ],
+    "destination_port_present": true,
+    "destination_port_used": true,
+    "duplicate_feature_names": [
+      "Fwd Header Length"
+    ],
+    "fields_not_invented": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Protocol",
+      "Source Port"
+    ],
+    "host_identity_present": false,
+    "inference_feature_count": 78,
+    "inference_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Fwd Header Length [2]",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "label_excluded": true,
+    "packet_timestamps_present": false,
+    "protocol_present": false,
+    "source_port_present": false
+  },
+  "final_holdout_evaluated": false,
+  "holdout_scored": false,
+  "leakage_check": {
+    "development_test_used_for_fit": false,
+    "development_test_used_for_threshold": false,
+    "environment_holdout_files_not_read": [
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+    ],
+    "environment_holdout_files_opened": [],
+    "feature_files_opened": [
+      "Monday-WorkingHours.pcap_ISCX.csv",
+      "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "Wednesday-workingHours.pcap_ISCX.csv"
+    ],
+    "feature_names_containing_label": [],
+    "label_is_a_feature": false,
+    "nonfinite_cells_replaced_with_zero": 330,
+    "protected_ids_overlap_development_slices": false,
+    "time_holdout_scored": false,
+    "validation_split_overlap_development_slices": false
+  },
+  "libraries": {
+    "device": "cpu",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "metrics_split": "development_test",
+  "production_ready": false,
+  "release_metrics_claimed": false,
+  "row_rule": "Time order is the published capture calendar, then file row order. The environment-holdout captures Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv and Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv are not opened. Eligible rows are split with time_split_index at train_quantile 0.70 and validation_quantile 0.85. The time holdout is that split's held_out_time. On this export it must start at Friday-WorkingHours-Morning.pcap_ISCX.csv row 78426 and contain 338352 rows. The sealed validation sample is systematic_sample of the validation split with limit 4000. The sealed calibration slice is systematic_sample of the later calibration_fraction 0.20 of the training period with limit 2000. The development fold is only the training period minus that sealed calibration slice. The entire validation split stays outside the fold, so the sealed 4000-row sample cannot overlap it. The time holdout stays outside the fold. Inside the fold, development-test rows are the sealed calibration pool minus the sealed 2000-row slice. The earlier fit pool is split with split_ordered_training_period at fraction 0.20 into an earlier fit pool and a later development-calibration pool. systematic_sample then caps fit at 80000, development calibration at 20000, and development-test at 40000. Those caps are constants and are not chosen from development-test scores. The decision threshold is selected on the development-calibration sample only. Development-test labels are not used for fitting, threshold selection, or model selection. The time holdout is not scored.",
+  "schema_version": "sentinel.cicids2017.tabular_baselines.v1",
+  "sealed_calibration_sample_used": false,
+  "sealed_validation_sample_used": false,
+  "split": {
+    "development_calibration": {
+      "composition": {
+        "BENIGN": 3353,
+        "DoS Hulk": 15838,
+        "DoS Slowhttptest": 435,
+        "DoS slowloris": 374
+      },
+      "id_sha256": "75bdb01c82f063223fba92f4c22a1fc722820911635f79f7ee4b2f3b2ee1e0cf",
+      "pool_composition": {
+        "BENIGN": 43024,
+        "DoS Hulk": 199373,
+        "DoS Slowhttptest": 5499,
+        "DoS slowloris": 4739
+      },
+      "pool_rows": 252635,
+      "sample_rows": 20000
+    },
+    "development_test": {
+      "composition": {
+        "BENIGN": 35280,
+        "DoS GoldenEye": 670,
+        "DoS Hulk": 4050
+      },
+      "id_sha256": "1559819e3f19c555a6636b0b1d5efa18fba6286091fbb29a604f86b652d1d147",
+      "pool_composition": {
+        "BENIGN": 276644,
+        "DoS GoldenEye": 5636,
+        "DoS Hulk": 31503,
+        "Heartbleed": 11
+      },
+      "pool_rows": 313794,
+      "sample_rows": 40000
+    },
+    "excluded_unscored": {
+      "holdout_start": {
+        "capture": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "order_key": 4000000078426.0,
+        "row_count": 338352,
+        "row_index": 78426
+      },
+      "protected_composition": {
+        "sealed_calibration_sample": {
+          "BENIGN": 1762,
+          "DoS GoldenEye": 41,
+          "DoS Hulk": 197
+        },
+        "sealed_validation_sample": {
+          "BENIGN": 3911,
+          "Bot": 3,
+          "DoS GoldenEye": 54,
+          "Web Attack - Brute Force": 22,
+          "Web Attack - XSS": 10
+        },
+        "time_holdout": {
+          "BENIGN": 208484,
+          "Bot": 1841,
+          "DDoS": 128027
+        },
+        "validation_split": {
+          "BENIGN": 331430,
+          "Bot": 125,
+          "DoS GoldenEye": 4616,
+          "Web Attack - Brute Force": 1507,
+          "Web Attack - Sql Injection": 21,
+          "Web Attack - XSS": 652
+        }
+      },
+      "protected_id_sha256": {
+        "sealed_calibration_sample": "61be6a0a5d2965b72693ca8021740c87bc2eaa85ef6da01c8e6d538eda8fb888",
+        "sealed_validation_sample": "c74c0e8330ba532ed8843e5c9ab0434370bd20593b60d8d2dc7d3349a9e8d78a",
+        "time_holdout": "029d5cbc08c3c0632ec619303b28c7065ee3f09fa8da9ff84c99d087857d5e7e",
+        "validation_split": "f7b5fcf36556e0c0f76822190915ad8d91912ddbe876163c4bc8d423d16ffa82"
+      },
+      "sealed_calibration_sample": 2000,
+      "sealed_validation_sample": 4000,
+      "time_holdout": 338352,
+      "train_rows_in_split": 1578971,
+      "validation_rows_in_split": 338351,
+      "validation_split": 338351
+    },
+    "fit": {
+      "composition": {
+        "BENIGN": 78804,
+        "DoS slowloris": 82,
+        "FTP-Patator": 644,
+        "SSH-Patator": 470
+      },
+      "id_sha256": "8592ba7a6f49cd2c2fe0a52f1e09784b03aed43b17da43835d3d357390cb31ec",
+      "pool_composition": {
+        "BENIGN": 995650,
+        "DoS slowloris": 1057,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "pool_rows": 1010542,
+      "sample_rows": 80000
+    }
+  },
+  "supervised": {
+    "extra_trees": {
+      "counts": {
+        "false_negative": 2351,
+        "false_positive": 3615,
+        "rows": 40000,
+        "true_negative": 31665,
+        "true_positive": 2369
+      },
+      "decision_threshold": 0.069402,
+      "false_positive_rate": 0.10246598639455783,
+      "family": "supervised",
+      "final_holdout": false,
+      "metrics_split": "development_test",
+      "model": {
+        "device": "cpu",
+        "fit_positives": 1196,
+        "fit_rows": 80000,
+        "fit_status": "fit",
+        "hyperparameters": {
+          "class_weight": "balanced_subsample",
+          "max_depth": 16,
+          "min_samples_leaf": 2,
+          "n_estimators": 100
+        },
+        "name": "extra_trees",
+        "seed": 7,
+        "trained_on_labels": true
+      },
+      "name": "extra_trees",
+      "per_category": {
+        "BENIGN": {
+          "labeled_positive": 0,
+          "predicted_positive": 3615,
+          "rows": 35280
+        },
+        "DoS GoldenEye": {
+          "labeled_positive": 670,
+          "predicted_positive": 120,
+          "rows": 670
+        },
+        "DoS Hulk": {
+          "labeled_positive": 4050,
+          "predicted_positive": 2249,
+          "rows": 4050
+        }
+      },
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.2630055457288024,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.39588903743315507,
+      "precision_wilson_95": [
+        0.38356865494427594,
+        0.4083430081832189
+      ],
+      "recall": 0.5019067796610169,
+      "recall_wilson_95": [
+        0.48764668247464316,
+        0.5161637755220855
+      ],
+      "roc_auc": 0.7465707241583074,
+      "threshold_selection": {
+        "calibration_false_positive_rate": 0.13838353713092752,
+        "calibration_precision": 0.9154210718191761,
+        "calibration_predicted_positive": 5486,
+        "calibration_recall": 0.3016759776536313,
+        "development_test_rows_consulted": false,
+        "precision_floor": 0.9,
+        "rule": "max_recall_subject_to_precision_floor",
+        "selected_on": "development_calibration",
+        "threshold": 0.069402
+      },
+      "uncertainty": {
+        "pr_auc_95": [
+          0.2545512831673618,
+          0.2726552122106936
+        ],
+        "resamples_requested": 200,
+        "resamples_with_both_classes": 200,
+        "roc_auc_95": [
+          0.7371897923932482,
+          0.7558558440566354
+        ],
+        "seed": 7
+      }
+    },
+    "hist_gradient_boosting": {
+      "counts": {
+        "false_negative": 245,
+        "false_positive": 14508,
+        "rows": 40000,
+        "true_negative": 20772,
+        "true_positive": 4475
+      },
+      "decision_threshold": 5.7469115526610564e-08,
+      "false_positive_rate": 0.41122448979591836,
+      "family": "supervised",
+      "final_holdout": false,
+      "metrics_split": "development_test",
+      "model": {
+        "device": "cpu",
+        "fit_positives": 1196,
+        "fit_rows": 80000,
+        "fit_status": "fit",
+        "hyperparameters": {
+          "class_weight": "balanced",
+          "early_stopping": false,
+          "learning_rate": 0.08,
+          "max_depth": 8,
+          "max_iter": 200
+        },
+        "name": "hist_gradient_boosting",
+        "seed": 7,
+        "trained_on_labels": true
+      },
+      "name": "hist_gradient_boosting",
+      "per_category": {
+        "BENIGN": {
+          "labeled_positive": 0,
+          "predicted_positive": 14508,
+          "rows": 35280
+        },
+        "DoS GoldenEye": {
+          "labeled_positive": 670,
+          "predicted_positive": 670,
+          "rows": 670
+        },
+        "DoS Hulk": {
+          "labeled_positive": 4050,
+          "predicted_positive": 3805,
+          "rows": 4050
+        }
+      },
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.5351907269259158,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.23573723858188905,
+      "precision_wilson_95": [
+        0.22975285866323644,
+        0.2418285548563244
+      ],
+      "recall": 0.948093220338983,
+      "recall_wilson_95": [
+        0.9413920835356119,
+        0.9540655456956476
+      ],
+      "roc_auc": 0.8942988206935317,
+      "threshold_selection": {
+        "calibration_false_positive_rate": 0.5359379660005965,
+        "calibration_precision": 0.9025646586780892,
+        "calibration_predicted_positive": 18443,
+        "calibration_recall": 0.9999399291163573,
+        "development_test_rows_consulted": false,
+        "precision_floor": 0.9,
+        "rule": "max_recall_subject_to_precision_floor",
+        "selected_on": "development_calibration",
+        "threshold": 5.7469115526610564e-08
+      },
+      "uncertainty": {
+        "pr_auc_95": [
+          0.5206960450315268,
+          0.5496152973364798
+        ],
+        "resamples_requested": 200,
+        "resamples_with_both_classes": 200,
+        "roc_auc_95": [
+          0.8895893555897937,
+          0.8991631631946474
+        ],
+        "seed": 7
+      }
+    },
+    "logistic_regression": {
+      "counts": {
+        "false_negative": 2474,
+        "false_positive": 3567,
+        "rows": 40000,
+        "true_negative": 31713,
+        "true_positive": 2246
+      },
+      "decision_threshold": 0.004731729457786693,
+      "false_positive_rate": 0.10110544217687074,
+      "family": "supervised",
+      "final_holdout": false,
+      "metrics_split": "development_test",
+      "model": {
+        "device": "cpu",
+        "fit_positives": 1196,
+        "fit_rows": 80000,
+        "fit_status": "fit",
+        "hyperparameters": {
+          "alpha": 1.0,
+          "class_weight": "balanced",
+          "max_iter": 400,
+          "solver": "lbfgs",
+          "standardize": "fit_slice_moments_only"
+        },
+        "n_iter": 136,
+        "name": "logistic_regression",
+        "seed": 7,
+        "trained_on_labels": true
+      },
+      "name": "logistic_regression",
+      "per_category": {
+        "BENIGN": {
+          "labeled_positive": 0,
+          "predicted_positive": 3567,
+          "rows": 35280
+        },
+        "DoS GoldenEye": {
+          "labeled_positive": 670,
+          "predicted_positive": 13,
+          "rows": 670
+        },
+        "DoS Hulk": {
+          "labeled_positive": 4050,
+          "predicted_positive": 2233,
+          "rows": 4050
+        }
+      },
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.24735312151464,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.38637536555995183,
+      "precision_wilson_95": [
+        0.3739369763255261,
+        0.3989638363766799
+      ],
+      "recall": 0.47584745762711866,
+      "recall_wilson_95": [
+        0.4616250808351756,
+        0.49010911787292677
+      ],
+      "roc_auc": 0.5781972038462277,
+      "threshold_selection": {
+        "calibration_false_positive_rate": 0.1422606620936475,
+        "calibration_precision": 0.9026729238930831,
+        "calibration_predicted_positive": 4901,
+        "calibration_recall": 0.2657535892352976,
+        "development_test_rows_consulted": false,
+        "precision_floor": 0.9,
+        "rule": "max_recall_subject_to_precision_floor",
+        "selected_on": "development_calibration",
+        "threshold": 0.004731729457786693
+      },
+      "uncertainty": {
+        "pr_auc_95": [
+          0.23781426449067636,
+          0.2588543724175302
+        ],
+        "resamples_requested": 200,
+        "resamples_with_both_classes": 200,
+        "roc_auc_95": [
+          0.5669344472803137,
+          0.5927070539927284
+        ],
+        "seed": 7
+      }
+    },
+    "xgboost": {
+      "counts": {
+        "false_negative": 461,
+        "false_positive": 11416,
+        "rows": 40000,
+        "true_negative": 23864,
+        "true_positive": 4259
+      },
+      "decision_threshold": 7.277588338183705e-06,
+      "false_positive_rate": 0.3235827664399093,
+      "family": "supervised",
+      "final_holdout": false,
+      "metrics_split": "development_test",
+      "model": {
+        "device": "cpu",
+        "fit_positives": 1196,
+        "fit_rows": 80000,
+        "fit_status": "fit",
+        "hyperparameters": {
+          "device": "cpu",
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 200,
+          "scale_pos_weight": 65.88963210702342,
+          "tree_method": "hist"
+        },
+        "name": "xgboost",
+        "seed": 7,
+        "trained_on_labels": true
+      },
+      "name": "xgboost",
+      "per_category": {
+        "BENIGN": {
+          "labeled_positive": 0,
+          "predicted_positive": 11416,
+          "rows": 35280
+        },
+        "DoS GoldenEye": {
+          "labeled_positive": 670,
+          "predicted_positive": 670,
+          "rows": 670
+        },
+        "DoS Hulk": {
+          "labeled_positive": 4050,
+          "predicted_positive": 3589,
+          "rows": 4050
+        }
+      },
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.5586185119026417,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.2717065390749601,
+      "precision_wilson_95": [
+        0.26479915519190966,
+        0.27872579501869765
+      ],
+      "recall": 0.9023305084745763,
+      "recall_wilson_95": [
+        0.8935311459707125,
+        0.9104754913390569
+      ],
+      "roc_auc": 0.9102139872545063,
+      "threshold_selection": {
+        "calibration_false_positive_rate": 0.4956755144646585,
+        "calibration_precision": 0.9024075161479742,
+        "calibration_predicted_positive": 17030,
+        "calibration_recall": 0.9231693398209888,
+        "development_test_rows_consulted": false,
+        "precision_floor": 0.9,
+        "rule": "max_recall_subject_to_precision_floor",
+        "selected_on": "development_calibration",
+        "threshold": 7.277588338183705e-06
+      },
+      "uncertainty": {
+        "pr_auc_95": [
+          0.5436358843300287,
+          0.5762671336565206
+        ],
+        "resamples_requested": 200,
+        "resamples_with_both_classes": 200,
+        "roc_auc_95": [
+          0.9064791090913665,
+          0.9140610894946821
+        ],
+        "seed": 7
+      }
+    }
+  },
+  "tgn": {
+    "reason": "Host identity and packet timestamps are absent from this export, and they are not invented. The temporal graph network builds nodes from source and destination addresses and orders interactions by time, so it cannot use relational structure here. It remains experimental until it beats these tabular models on a sealed comparison. This run does not retrain it.",
+    "retrained": false,
+    "status": "experimental"
+  },
+  "this_is_not_the_final_holdout": true,
+  "threshold_rule": "On the development-calibration scores only, choose the threshold that maximizes recall among thresholds with precision >= 0.90, then minimizes false-positive rate, then prefers the higher threshold. If no threshold reaches that precision floor, maximize F1 and then prefer the higher threshold. Development-test labels are not an input.",
+  "tiny_hyperparameters": false,
+  "uncertainty_note": "Counts are the development-test confusion matrix. Precision and recall intervals are Wilson 95 percent intervals. PR-AUC and ROC-AUC intervals are percentile 2.5/97.5 over 200 bootstrap resamples of the development-test rows. Models are not refit inside the bootstrap.",
+  "unsupervised": {
+    "isolation_forest": {
+      "counts": {
+        "false_negative": 2420,
+        "false_positive": 10090,
+        "rows": 40000,
+        "true_negative": 25190,
+        "true_positive": 2300
+      },
+      "decision_threshold": -0.1570090456515173,
+      "false_positive_rate": 0.28599773242630383,
+      "family": "unsupervised",
+      "final_holdout": false,
+      "metrics_split": "development_test",
+      "model": {
+        "device": "cpu",
+        "fit_rows": 80000,
+        "fit_status": "fit_without_labels",
+        "hyperparameters": {
+          "contamination": "auto",
+          "max_samples": 8192,
+          "n_estimators": 200
+        },
+        "name": "isolation_forest",
+        "score": "negative_decision_function",
+        "seed": 7,
+        "trained_on_labels": false
+      },
+      "name": "isolation_forest",
+      "per_category": {
+        "BENIGN": {
+          "labeled_positive": 0,
+          "predicted_positive": 10090,
+          "rows": 35280
+        },
+        "DoS GoldenEye": {
+          "labeled_positive": 670,
+          "predicted_positive": 656,
+          "rows": 670
+        },
+        "DoS Hulk": {
+          "labeled_positive": 4050,
+          "predicted_positive": 1644,
+          "rows": 4050
+        }
+      },
+      "positive_prevalence": 0.118,
+      "pr_auc": 0.3975564881789717,
+      "pr_auc_beats_prevalence": true,
+      "precision": 0.18563357546408393,
+      "precision_wilson_95": [
+        0.17888504187995385,
+        0.19257699132853895
+      ],
+      "recall": 0.4872881355932203,
+      "recall_wilson_95": [
+        0.4730444283703899,
+        0.501552518318085
+      ],
+      "roc_auc": 0.703847350734079,
+      "threshold_selection": {
+        "calibration_false_positive_rate": 0.4345362362063823,
+        "calibration_precision": 0.9002259809628158,
+        "calibration_predicted_positive": 14603,
+        "calibration_recall": 0.789691836366913,
+        "development_test_rows_consulted": false,
+        "precision_floor": 0.9,
+        "rule": "max_recall_subject_to_precision_floor",
+        "selected_on": "development_calibration",
+        "threshold": -0.1570090456515173
+      },
+      "uncertainty": {
+        "pr_auc_95": [
+          0.38095902326445763,
+          0.4126624391632432
+        ],
+        "resamples_requested": 200,
+        "resamples_with_both_classes": 200,
+        "roc_auc_95": [
+          0.6954083129530938,
+          0.7108597476809118
+        ],
+        "seed": 7
+      }
+    }
+  }
+}
