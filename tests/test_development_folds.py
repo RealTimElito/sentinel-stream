@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 
 from src.ingestion.provenance import FEATURE_NAMES
-from src.ml.cicids2017 import ENVIRONMENT_HOLDOUT_FILENAMES, features_from_values
+from src.ml.cicids2017 import ENVIRONMENT_HOLDOUT_FILENAMES, HoldoutCaptureError, features_from_values
 from src.ml.development_folds import (
     FORBIDDEN_ENTIRE_FILES,
     FRIDAY_DDOS_FILENAME,
@@ -74,14 +74,14 @@ def test_forbidden_capture_is_rejected_before_open(tmp_path: Path, monkeypatch: 
         raise AssertionError("sealed capture was opened")
 
     monkeypatch.setattr(Path, "open", fail_open)
-    with pytest.raises(Exception):
+    with pytest.raises(HoldoutCaptureError):
         open_development_capture(path)
 
 
 def test_friday_morning_stop_is_the_published_boundary():
     assert row_stop_exclusive(HOLDOUT_START_FILENAME) == HOLDOUT_START_ROW_INDEX
     for name in FORBIDDEN_ENTIRE_FILES:
-        with pytest.raises(Exception):
+        with pytest.raises(HoldoutCaptureError):
             row_stop_exclusive(name)
 
 
