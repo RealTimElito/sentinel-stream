@@ -1,0 +1,81 @@
+{
+  "commands_not_rerun": [
+    {
+      "argv_without_machine_paths": [
+        "python",
+        "scripts/runtime_feature_research.py",
+        "--output",
+        "coordination/evidence/DETECT/RUNTIME_FEATURE_RESEARCH.json"
+      ],
+      "name": "runtime_feature_research",
+      "note": "Preserved sanitized table. The local capture directory was an argument and is omitted here. This pull request does not re-run the command. The duplicate bounded scanner that command imported is not on this branch."
+    }
+  ],
+  "device": "cpu",
+  "duplicate_boundary_modules_absent": [
+    "src/detection/bounded_reader.py",
+    "src/detection/bounded_scan.py"
+  ],
+  "exclusive_stop_implementation": "src/ml/development_folds.py:iter_bounded_csv_rows",
+  "friday_morning_exclusive_stop_row_index": 78426,
+  "friday_morning_index_78426_requested": false,
+  "historical_files_not_rewritten": {
+    "coordination/evidence/DETECT/DEPLOYABLE_COMPARISON.json": "fc63b9a63355fbb6ae7cd80f6fda5a9547381cef2e345694868847743a966b3b",
+    "eval/cicids2017_tabular_baselines.json": "9d0ee44b8d8d93d0cd61850dba028ef9accc2d615db4970ab217b35c4b0f4209",
+    "eval/cicids2017_validation.json": "0d4ce12f8de1bfca4dd403c3b7c0f8386f5dd39ecd1121a546d3de6fba194a0d"
+  },
+  "holdout_requested": false,
+  "libraries": {
+    "device": "cpu",
+    "numpy": "2.5.5",
+    "omp_num_threads": "8",
+    "processor_model": "not recorded",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "logistic_regression_C": 1.0,
+  "model_selected_by_mean_recall": false,
+  "preserved_from_pull_requests": {
+    "bot_gap_findings_kept_in_manuscript": true,
+    "bot_gap_script_copied": false,
+    "runtime_research_duplicate_scanner_copied": false,
+    "runtime_research_parity_test_copied": true,
+    "runtime_research_table_copied": true
+  },
+  "production_ready": false,
+  "published_xgboost_prevalence_adjusted_at_0_1pct": {
+    "aggregate_kinds": [
+      "per-fold",
+      "equal-fold mean",
+      "pooled",
+      "prevalence-adjusted"
+    ],
+    "assumed_prevalence": 0.001,
+    "unit": "fraction",
+    "no_port": {
+      "equal_fold_mean": 0.0148,
+      "friday": 0.0,
+      "pooled": 0.0823,
+      "thursday": 0.000185,
+      "wednesday": 0.0441
+    },
+    "transfer_wednesday_model_to_thursday_with_port": {
+      "aggregate": "wednesday-only model transferred to thursday",
+      "does_not_replace_thursday_per_fold": 0.0152,
+      "rounded": 0.0172,
+      "unrounded_at_1pct_target": 0.017160428367940447
+    },
+    "with_port": {
+      "equal_fold_mean": 0.0685,
+      "friday": 0.0,
+      "pooled": 0.1174,
+      "thursday": 0.0152,
+      "wednesday": 0.1902
+    }
+  },
+  "schema_version": "sentinel.experiment_manifest.v1",
+  "schema_with_port": "sentinel.contract.c0fa614f6027ec613980",
+  "schema_without_port": "sentinel.contract.8d5a869048c0231fae69",
+  "scorecard_gates_claimed": false,
+  "thresholds_retuned_on_test_folds": false
+}

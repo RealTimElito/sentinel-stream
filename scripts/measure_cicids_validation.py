@@ -2,8 +2,10 @@
 """Fit CIC-IDS2017 on the train slice and score the validation slice only.
 
 Environment-holdout captures are inventoried for provenance and are not opened
-by the trainer. The time holdout is not scored. Numbers from this script are
-validation measurements, not a final holdout result.
+by the trainer. Feature reloads use ``load_selected_rows``, which fails before
+the record is read when asked for Friday morning index 78426 or later, or for
+Friday DDoS, Infiltration, or PortScan. The time holdout is not scored.
+Numbers from this script are validation measurements, not a final holdout result.
 """
 
 from __future__ import annotations

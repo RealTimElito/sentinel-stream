@@ -12,13 +12,15 @@ PortScan are refused before open. Sealed validation ids (digest prefix
 before feature cells are parsed. The production seal is not relaxed here.
 
 The same bound is applied in ``development_matrix._scan_open_capture``,
-``load_development_matrix``, and ``development_folds.load_selected_rows``.
-``cicids2017.load_selected_rows``, ``measure_cicids_validation.py``, and
-``compare_tabular_baselines.py`` have no exclusive stop check after a row is
-materialized, so their full-file reads are unchanged. ``compare_deployable_contract``
-uses the contract matrix loader. There is no separate bot-analysis loader;
-the Friday pre-holdout fold uses this bound. The 112,607 count is geometry,
-not a read log.
+``load_development_matrix``, ``development_folds.load_selected_rows``,
+``cicids2017.load_selected_rows``, and
+``compare_tabular_baselines.load_feature_matrix``.
+``measure_cicids_validation.py`` reloads features through
+``cicids2017.load_selected_rows``. A request for Friday morning index 78426,
+or for Friday DDoS, Infiltration, or PortScan, fails before that capture is
+opened. ``compare_deployable_contract`` uses the contract matrix loader.
+There is no second boundary helper. The 112,607 count is geometry, not a
+read log.
 """
 
 from __future__ import annotations
@@ -29,9 +31,14 @@ from pathlib import Path
 
 import pytest
 
+from scripts.compare_tabular_baselines import load_feature_matrix
 from src.detection.contract import contract_with_destination_port
 from src.detection.development_matrix import scan_contract_file
-from src.ml.cicids2017 import HoldoutCaptureError
+from src.ml.cicids2017 import (
+    HoldoutCaptureError,
+    IndexedFlow,
+    load_selected_rows as load_legacy_selected_rows,
+)
 from src.ml.development_folds import (
     FORBIDDEN_ENTIRE_FILES,
     HOLDOUT_START_FILENAME,
@@ -238,3 +245,105 @@ def test_sealed_ids_are_dropped_before_feature_parsing(tmp_path: Path) -> None:
     assert calibration
     with pytest.raises(HoldoutCaptureError):
         load_selected_rows(tmp_path, [validation[0]])
+
+
+def _indexed(filename: str, row_index: int) -> IndexedFlow:
+    return IndexedFlow(
+        filename, row_index, float(row_index), 0, "BENIGN", f"{filename}:{row_index}"
+    )
+
+
+def _refuse_open(*_args: object, **_kwargs: object) -> object:
+    raise AssertionError("forbidden capture was opened")
+
+
+def test_legacy_loader_does_not_request_the_exclusive_stop_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lines = _capture_lines([_benign_row(), ["FORBIDDEN"]])
+    guard = _RaisingLines(lines, allow=2)
+
+    def _open(self: Path, *_args: object, **_kwargs: object) -> _RaisingLines:
+        if self.name != HOLDOUT_START_FILENAME:
+            raise AssertionError(f"unexpected open {self.name}")
+        return guard
+
+    monkeypatch.setattr(Path, "open", _open)
+    loaded = load_legacy_selected_rows(tmp_path, [_indexed(HOLDOUT_START_FILENAME, 0)], "train")
+    assert len(loaded) == 1
+    assert loaded[0]["capture_id"] == HOLDOUT_START_FILENAME
+    features = loaded[0]["features"]
+    assert isinstance(features, dict)
+    assert "Label" not in features
+    assert guard.requested == 2
+
+
+def test_legacy_loader_refuses_friday_morning_index_78426_before_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "open", _refuse_open)
+    row = _indexed(HOLDOUT_START_FILENAME, HOLDOUT_START_ROW_INDEX)
+    with pytest.raises(HoldoutCaptureError):
+        load_legacy_selected_rows(tmp_path, [row], "validation")
+
+
+def test_feature_matrix_does_not_request_the_exclusive_stop_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lines = _capture_lines([_benign_row(), ["FORBIDDEN"]])
+    guard = _RaisingLines(lines, allow=2)
+
+    def _open(self: Path, *_args: object, **_kwargs: object) -> _RaisingLines:
+        if self.name != HOLDOUT_START_FILENAME:
+            raise AssertionError(f"unexpected open {self.name}")
+        return guard
+
+    monkeypatch.setattr(Path, "open", _open)
+    header = list(RAW_HEADER)
+    matrix, labels, categories, opened, _replaced = load_feature_matrix(
+        tmp_path,
+        [_indexed(HOLDOUT_START_FILENAME, 0)],
+        ["Destination Port"],
+        [header.index("Destination Port")],
+        header,
+    )
+    assert matrix.shape == (1, 1)
+    assert int(labels[0]) == 0
+    assert categories == ["BENIGN"]
+    assert opened == [HOLDOUT_START_FILENAME]
+    assert guard.requested == 2
+
+
+def test_feature_matrix_refuses_friday_morning_index_78426_before_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "open", _refuse_open)
+    header = list(RAW_HEADER)
+    with pytest.raises(HoldoutCaptureError):
+        load_feature_matrix(
+            tmp_path,
+            [_indexed(HOLDOUT_START_FILENAME, HOLDOUT_START_ROW_INDEX)],
+            ["Destination Port"],
+            [0],
+            header,
+        )
+
+
+@pytest.mark.parametrize("loader_name", ["legacy_rows", "feature_matrix"])
+def test_legacy_loaders_refuse_sealed_captures_before_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, loader_name: str
+) -> None:
+    monkeypatch.setattr(Path, "open", _refuse_open)
+    assert "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv" in FORBIDDEN_ENTIRE_FILES
+    assert "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv" in FORBIDDEN_ENTIRE_FILES
+    assert "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv" in FORBIDDEN_ENTIRE_FILES
+    header = list(RAW_HEADER)
+    for name in FORBIDDEN_ENTIRE_FILES:
+        row = _indexed(name, 0)
+        with pytest.raises(HoldoutCaptureError):
+            if loader_name == "legacy_rows":
+                load_legacy_selected_rows(tmp_path, [row], "train")
+            elif loader_name == "feature_matrix":
+                load_feature_matrix(tmp_path, [row], ["Destination Port"], [0], header)
+            else:
+                raise AssertionError(loader_name)

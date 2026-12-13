@@ -13,7 +13,7 @@ import math
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from .baseline import BASELINE_FEATURE_NAMES
 from .validation_measurement import quantile_bounds
@@ -267,6 +267,30 @@ def composition(flows: Sequence[IndexedFlow]) -> Dict[str, int]:
     return dict(sorted(counts.items()))
 
 
+def exclusive_scan_stop(filename: str, indexes: Iterable[int]) -> int:
+    """Exclusive CSV stop for one capture. Forbidden rows are not fetched.
+
+    ``development_folds`` imports this module, so ``row_stop_exclusive`` is
+    imported here. That function-level import is the cycle break. It is not a
+    second boundary: the only stop is the merged helper, and callers pass the
+    returned integer to ``iter_bounded_csv_rows``. Call this before opening
+    the file. An index at or after the stop raises ``HoldoutCaptureError``
+    without a read.
+    """
+    from .development_folds import row_stop_exclusive
+
+    stop: Optional[int] = row_stop_exclusive(filename)
+    wanted = [int(index) for index in indexes]
+    if not wanted:
+        raise ValueError(f"{filename} has no selected rows")
+    if stop is not None:
+        forbidden = [index for index in wanted if index >= stop]
+        if forbidden:
+            raise HoldoutCaptureError(f"{filename}:{min(forbidden)}")
+        return min(stop, max(wanted) + 1)
+    return max(wanted) + 1
+
+
 def materialize_flows(raw_dir: Path, selected: Sequence[IndexedFlow]) -> List[Dict[str, object]]:
     """Load features for selected rows. Holdout captures and other rows are skipped."""
     wanted: Dict[str, Dict[int, IndexedFlow]] = {}
@@ -274,6 +298,8 @@ def materialize_flows(raw_dir: Path, selected: Sequence[IndexedFlow]) -> List[Di
         if item.capture_id in ENVIRONMENT_HOLDOUT_FILENAMES:
             raise HoldoutCaptureError(item.capture_id)
         wanted.setdefault(item.capture_id, {})[item.row_index] = item
+    for capture_id, rows in wanted.items():
+        exclusive_scan_stop(capture_id, rows.keys())
     loaded: Dict[str, Dict[str, object]] = {}
     for capture_id, rows in wanted.items():
         path = Path(raw_dir) / capture_id
@@ -378,8 +404,9 @@ def _inventory_file(path: Path) -> Dict[str, object]:
 
 
 def _read_selected(path: Path, wanted: Mapping[int, IndexedFlow]) -> Dict[str, Dict[str, object]]:
-    if path.name in ENVIRONMENT_HOLDOUT_FILENAMES:
-        raise HoldoutCaptureError(path.name)
+    from .development_folds import iter_bounded_csv_rows
+
+    scan_stop = exclusive_scan_stop(path.name, wanted.keys())
     found: Dict[str, Dict[str, object]] = {}
     with path.open("r", encoding="utf-8", newline="") as handle:
         reader = csv.reader(handle)
@@ -389,7 +416,7 @@ def _read_selected(path: Path, wanted: Mapping[int, IndexedFlow]) -> Dict[str, D
         _reject_timestamp_column(columns, path.name)
         indexes = [columns[name] for name in SOURCE_COLUMNS]
         label_index = columns["Label"]
-        for row_index, record in enumerate(reader):
+        for row_index, record in iter_bounded_csv_rows(reader, scan_stop):
             item = wanted.get(row_index)
             if item is None:
                 continue
