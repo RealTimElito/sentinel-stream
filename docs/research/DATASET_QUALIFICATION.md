@@ -30,16 +30,52 @@ This note does not select a supplier and does not authorize a purchase. `scripts
 
 ## Candidate datasets
 
-Each name below is a candidate. None of the three records above has been completed for any of them. None is fetched. A candidate whose file lacks the contract fields in the next section cannot be scored as the same model, and that ineligibility is not a reason to fetch the file "to check."
+Each name below is a candidate. CTU-13, CSE-CIC-IDS2018, and UNSW-NB15 now have publisher records in the section after this table and in `docs/research/CROSS_DATASET_QUALIFICATION.json`. A permitting license does not by itself authorize a fetch. The feature map has to emit both `sentinel.flow` schemas, and the sensor timezone has to be published, before a split. None of the three is fetched. A candidate whose published schema cannot emit the contract fields cannot be scored as the same model, and that ineligibility is not a reason to fetch the file to check.
 
 | Candidate | Why it is on the list | What is already known without a fetch | Block |
 | --- | --- | --- | --- |
 | CIC-IDS2017 packet captures, Canadian Institute for Cybersecurity, University of New Brunswick | The measured CSV cannot supply addresses, protocol, source port, or packet timestamps. A packet capture would be a different file from that CSV. | The measured export's header is recorded in `coordination/evidence/DETECT/DATA_SPEC.md`. | License, redistribution, and label timing of any file other than the export already measured. Not fetched. |
-| CSE-CIC-IDS2018, Canadian Institute for Cybersecurity | A later public collection from the same publisher, often proposed as an external corpus. | Compatibility of any public table with `sentinel.flow` v1 is unverified. | The same three records. Not fetched. |
-| CTU-13 botnet scenarios, Czech Technical University | Labeled botnet captures. Relevant only to a future question about a second botnet episode. | Whether any scenario is a different episode from the CIC-IDS2017 Friday Bot rows is not established. | The same three records, plus episode intervals on the sensor clock. Not fetched. |
-| UNSW-NB15, UNSW Canberra | A public corpus generated outside the CIC collection. | The published Argus and Bro feature table is a different schema from `sentinel.flow` v1. | The same three records. That published table cannot be scored as this model. A packet re-aggregation would be another file and is also not fetched. |
+| CSE-CIC-IDS2018, Canadian Institute for Cybersecurity | A later public collection from the same publisher. | The license grant permits use and redistribution with citation. The published CICFlowMeter-V3 table does not emit the live contract. | License gate open. Score and fetch still blocked. Not fetched. |
+| CTU-13 botnet scenarios, Czech Technical University | Labeled botnet captures. Relevant only to a future question about a second botnet episode. | SPDX `CC-BY-2.0`. The published Argus bidirectional NetFlows do not name the contract fields. | License gate open. Score and fetch still blocked. Not fetched. |
+| UNSW-NB15, UNSW Canberra | A public corpus generated outside the CIC collection. | Academic-use only. The 49-feature names were not opened. The contract fields are not named in the retrieved prose. | Block remains. Not fetched. |
 | ISCX Botnet 2014, University of New Brunswick | An earlier public botnet collection. | Field compatibility with the live contract is unverified. | The same three records. Not fetched. |
 | Published NetFlow conversions of CSE-CIC-IDS2018 and UNSW-NB15, including tables cited as NF-CSE-CIC-IDS2018, NF-UNSW-NB15, and a merged NF-UQ-NIDS collection | Named so a NetFlow-only table is not treated as the live contract. The merged name itself is checked against the publisher's citation before any use of the name in a result. | A NetFlow record that lacks packet-length mean, packet-length sample variance, direction counts, and inter-arrival time in seconds is ineligible. | The same three records. Ineligibility does not authorize a fetch. Not fetched. |
+
+## Publisher records for CTU-13, CSE-CIC-IDS2018, and UNSW-NB15
+
+Recorded 2026-12-13 from publisher pages, the CC-BY 2.0 deed, the CICFlowMeter source the UNB applications page links, the Apache Commons Math 3.6.1 variance javadoc, and the coauthor NetFlow paper. No dataset file, pcap, or CSV was downloaded. CIC-IDS2017 stays the sealed local corpus. Friday morning index 78426 onward, Friday DDoS, Infiltration, and PortScan were not opened.
+
+The machine record is `docs/research/CROSS_DATASET_QUALIFICATION.json`. `scripts/evaluate_cross_dataset.py` refuses a real dataset id until that record is complete, and it still refuses a complete record because this entry point does not fetch or open a real corpus. The synthetic fixture is the only path that fits, and only on contract fields.
+
+### CTU-13
+
+License status: verified, and the license gate does not block. The dataset homepage JSON-LD, on the CTU-13 object, sets `license` to `https://creativecommons.org/licenses/by/2.0/` (`https://www.stratosphereips.org/datasets-ctu13`, `sameAs` the MCFP collection, citation `https://doi.org/10.1016/j.cose.2014.05.011`). The MCFP index states that the licence of the CTU-13 is CC-BY and links to that deed (`https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/`). SPDX identifier: `CC-BY-2.0`. The deed permits research use, including commercial use.
+
+Redistribution: CC-BY 2.0 permits copying and redistribution with attribution, a link to the license, and an indication of changes (`https://creativecommons.org/licenses/by/2.0/`). This repository does not vendor the bytes. The homepage says the complete pcap of background, normal, and botnet traffic is not available for privacy. The published files are botnet-only pcaps, Argus bidirectional NetFlows (`.biargus`, folder `detailed-bidirectional-flow-labels`), and the original executable. Unidirectional NetFlows from the first analysis are not the published labeling.
+
+Feature gaps: the homepage and the MCFP index do not name packet counts, byte counts, duration in seconds, mean inter-arrival, packet-length mean, or packet-length sample variance. The contract cannot emit `packet_length_gaussian_differential_entropy_nats` (`0.5*ln(2*π*e*σ²)` nats, 0 when variance is 0). Histogram Shannon entropy is a different quantity and is not documented on those pages. Destination port is not named as a column in the retrieved text, so the with-port schema cannot be emitted either. A pcap re-aggregation would be another file and is not fetched.
+
+Label-quality limit: the authors manually labeled each scenario inside the NetFlow files. The named classes are Background, Botnet, C&C Channels, and Normal. Background is not verified benign. The label sits on a closed NetFlow record after that manual analysis, so it is not available at decision time. Scenario times are in homepage images, not in text, and no sensor timezone offset is stated. The fetch stays blocked on that missing clock and on the feature map, not on the license.
+
+### CSE-CIC-IDS2018
+
+License status: verified, and the license gate does not block. The UNB page says: you may redistribute, republish, and mirror the CSE-CIC-IDS2018 dataset in any form, and any use or redistribution must cite the dataset and link to `https://registry.opendata.aws/cse-cic-ids2018` (`https://www.unb.ca/cic/datasets/ids-2018.html`, section 5). There is no SPDX identifier. The grant is not non-commercial only and not academic-request only. The AWS registry lists that UNB page as the license.
+
+Redistribution: permitted in any form with that citation and link. This repository does not vendor the bytes.
+
+Feature gaps: CICFlowMeter-V3, which the dataset page names, has a header that includes destination port, flow duration, forward and backward packet totals, forward and backward length totals, flow IAT mean, packet length mean, and packet length variance (`https://www.unb.ca/cic/research/applications.html` links the tool; the header and the dump were read from `https://github.com/CanadianInstituteForCybersecurity/CICFlowMeter`). Duration comments in `BasicFlow` say the duration is in microseconds. `flowLengthStats.getVariance()` is Apache Commons Math `SummaryStatistics.getVariance()`, the sample variance (`https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/stat/descriptive/SummaryStatistics.html`). The same class accumulates `packet.getPayloadBytes()`, not the live contract's on-wire `size_bytes`, into the length statistics and the byte totals. The homepage feature table also describes `pkt_len_va` as "Minimum inter-arrival time of packet" and `fl_iat_avg` as "Average time between two flows"; those descriptions are not the contract quantities and must not be aliased. The page gives 600 seconds as an example of an arbitrary flow timeout and does not record the live contract's 120 second idle and 5 second active limits. The contract therefore cannot emit the log1p counts, byte ratios, duration, inter-arrival, packet-length mean, or Gaussian differential entropy from this CSV. Destination port is present for the with-port schema and omitted from the no-port schema. An 80-column model remains ineligible.
+
+Label-quality limit: after CICFlowMeter wrote the CSV, the authors labeled each flow from the attack schedule plus source and destination IPs, ports, and protocol. Table 2 gives date and start and finish clock times, with no timezone offset. Benign traffic is simulated B-profile behavior mixed into the same daily captures as the attacks. The label is applied after the flow ends and is not available at decision time. The missing timezone keeps the split blocked. The fetch was not performed.
+
+### UNSW-NB15
+
+License status: blocked. The homepage says free use for academic research purposes is granted in perpetuity, commercial use should be agreed by the authors, and Nour Moustafa and Jill Slay assert copyright (`https://research.unsw.edu.au/projects/unsw-nb15-dataset`). There is no SPDX identifier. The grant is academic-use only and does not grant commercial use, so the block remains.
+
+Redistribution: the page grants academic use. It does not grant redistribution or publication of the files. A local copy is not recorded as permitted.
+
+Feature gaps: the homepage says Argus, Bro-IDS, and twelve algorithms produce 49 features, described in `UNSW-NB15_features.csv`. That CSV was not opened. Sarhan, Layeghy, Moustafa, and Portmann (`https://arxiv.org/abs/2011.09144`) name ports, timestamps, start and end time, and the TTL features `sttl`, `dttl`, and `ct_state_ttl`. They do not name a packet-length sample variance, a single packet-length mean, or a single mean inter-arrival in seconds. The contract cannot emit `packet_length_gaussian_differential_entropy_nats`. Histogram Shannon entropy is a different quantity and is not named. Destination port is named as an identifier the with-port schema could copy; the no-port schema omits it. The other contract fields stay unemitted. NF-UNSW-NB15 and NF-UQ-NIDS remain a different schema. The published 175,341 / 82,332 train and test files are not a time-ordered forward chain.
+
+Label-quality limit: labels come from the published ground-truth table and event list for IXIA PerfectStorm attacks mixed with real benign activity. They are retrospective and are not available at decision time. The same paper says the TTL features are extremely correlated with the labels; they are not contract features. No sensor timezone offset was stated on the pages that were read.
 
 ## Feature compatibility
 
@@ -76,7 +112,8 @@ Gaussian differential entropy is `0.5*ln(2*π*e*σ²)` nats. Variance 0 is entro
 
 - The label, the episode id, and the ground-truth interval are not features.
 - Future flows, other captures, and the detector's own scores do not assign the label.
-- Near-duplicate flows share a group. The group takes the block of its earliest row and is not split across train, calibration, and test.
+- Duplicate and near-duplicate group keys are fit on training rows only, and a key match must not move a future observation into training or calibration.
+- The CIC-IDS2017 development folds keep the grouping already implemented. This plan does not redraw them. That older assignment gives a group the block of its earliest row. It is not the rule for a later dataset.
 - The same group does not appear in two datasets. If the group key collides, the copy with the earlier sensor start time is kept and the later copy is dropped from every split before fitting. If the start times are equal, or either copy has no sensor start time, both copies are dropped and the count is recorded. A timestamp is not invented to pick a winner.
 - Fit does not read test labels. The threshold is frozen on calibration benign scores before test scores are used.
 - Thresholds are not retuned on a test fold, a sealed validation sample, or a reserved calibration sample.
@@ -93,8 +130,8 @@ On a dataset that has the 5-tuple, the group key adds capture or site id, source
 
 1. Before any fit, seal a final time span and at least one whole site. Those records are not requested, scored, trained on, or used to retune. A development measurement is not a holdout measurement.
 2. Order the remaining rows by capture calendar, then by sensor start time. A filename is not a start time.
-3. Assign each near-duplicate group to the block of its earliest row.
-4. Train uses only earlier blocks than calibration. Calibration uses only earlier blocks than the test block it serves.
+3. Fit duplicate and near-duplicate group keys on training rows only. A key match must not move a future observation into training or calibration. The CIC-IDS2017 development folds are not redrawn onto this rule.
+4. Calibration uses only observations earlier than the test fold, by capture order or by an explicit time key the dataset actually has, and a later capture must not calibrate an earlier one. Train uses only earlier observations than that calibration.
 5. Calibration is a group-preserving sample from the earlier blocks. It targets that dataset's own development-population attack prevalence, with a benign target of 50,000 rows when that many benign rows exist. A fold whose achieved mix is more than 0.02 away from that prevalence is marked unmatched and is reported as unmatched.
 
 For CIC-IDS2017 the blocks, the ranking folds (`wednesday_late`, `thursday_web`, `friday_pre_holdout`), and the non-ranking `port_mod4` partition remain the development-fold protocol. This plan does not redraw them. Development loaders request only Friday morning rows whose index is strictly below 78426. Infiltration and PortScan stay closed.

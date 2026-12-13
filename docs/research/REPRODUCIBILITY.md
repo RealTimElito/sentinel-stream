@@ -61,6 +61,17 @@ PYTHONPATH=. python scripts/compare_tabular_baselines.py --raw-dir data/raw --su
 
 This plan does not run that command. `TABULAR_NEW.json` in the example is a placeholder name for a file that does not yet exist. It is not one of the hashed paths below.
 
+The cross-dataset entry point refuses a real dataset id and can fit only the synthetic contract fixture. It reads `docs/research/CROSS_DATASET_QUALIFICATION.json`. It checks the validation digest above before it does either, and it does not rewrite that file. It does not take a raw-data directory and it does not fetch.
+
+```
+PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset synthetic
+PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset ctu-13
+PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset cse-cic-ids2018
+PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset unsw-nb15
+```
+
+A real dataset exits 2 and prints `fetched: false`. The synthetic command fits only when the imported versions are scikit-learn `1.9.1` and xgboost `3.4.1`, with `LogisticRegression(C=1.0)`. A different imported version exits 3 and does not fit. `production_ready` stays false.
+
 `scripts/download_dataset.py` and `scripts/prepare_dataset.py` are outside this plan.
 
 If a later logistic refit of the published 80,000-row development fold is authorized, absolute gaps against `eval/cicids2017_tabular_baselines.json` must be at most 0.005 for PR-AUC and ROC-AUC and 0.01 for precision, recall, and false-positive rate. A larger gap is written to a new file. The historical JSON is not overwritten.

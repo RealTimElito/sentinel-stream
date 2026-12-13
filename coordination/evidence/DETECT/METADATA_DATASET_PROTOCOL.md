@@ -52,7 +52,7 @@ The feature names that must be reproducible are `packet_count_log1p`, `total_byt
 
 - The label, the episode id, and the ground-truth interval are not features.
 - Do not use future flows, other captures, or the detector's own scores to assign the label.
-- A group takes its earliest block and is not split across train, calibration, and test.
+- Duplicate and near-duplicate group keys are fit on training rows only, and a key match must not move a future observation into training or calibration. The CIC-IDS2017 development folds keep the grouping already implemented there and are not redrawn.
 - Fit does not read test labels. The threshold is frozen on calibration benign scores before test scores are used.
 - Do not retune thresholds on a test fold, a sealed validation sample, or a reserved calibration sample.
 - Every with-port model has a no-port pair trained and thresholded the same way.
@@ -61,9 +61,9 @@ The feature names that must be reproducible are `packet_count_log1p`, `total_byt
 
 ## Split rules
 
-1. Order rows by capture calendar, then by start time. Do not invent timestamps when the export has none.
-2. Group key includes capture, the address pair, protocol, and the exact ports.
-3. Train uses only earlier blocks than calibration. Calibration uses only earlier blocks than the test block it serves.
+1. Order rows by capture order, or by an explicit time key the dataset actually has. Do not invent timestamps when the export has none.
+2. Fit duplicate and near-duplicate group keys on training rows only. A key match must not move a future observation into training or calibration.
+3. Calibration uses only observations earlier than the test fold, by capture order or by an explicit time key the dataset actually has, and a later capture must not calibrate an earlier one. Train uses only earlier observations than that calibration.
 4. The threshold is the lowest score whose calibration benign false-positive rate is at most the target. Targets are 0.01%, 0.1%, 0.5%, and 1%. If `benign_count * target < 1`, the target is not estimable.
 5. A test meets a target when its empirical false-positive rate exceeds the target by at most one benign row.
 6. Precision at a scenario prevalence `pi` is `recall * pi / (recall * pi + fpr * (1 - pi))`. Report per-capture, the unweighted mean of those captures, the pooled rate on concatenated captures, and the prevalence-adjusted value as four different numbers. A single capture is not the overall figure.
@@ -95,7 +95,13 @@ On the authorized CIC-IDS2017 development rows, every Bot row sits in the Friday
 
 ## Cross-dataset generalization
 
-A second dataset is scored only after it passes the license, redistribution, and label-timing gate above, and only when the deployment path can emit both `sentinel.flow` schemas from its rows. The operative preregistration is `docs/research/DATASET_QUALIFICATION.md`, together with the reproducibility pins in `docs/research/REPRODUCIBILITY.md`.
+A second dataset is scored only after it passes the license, redistribution, and label-timing gate above, and only when the deployment path can emit both `sentinel.flow` schemas from its rows. The operative preregistration is `docs/research/DATASET_QUALIFICATION.md`, together with the reproducibility pins in `docs/research/REPRODUCIBILITY.md`. The qualification record for CTU-13, CSE-CIC-IDS2018, and UNSW-NB15 is `docs/research/CROSS_DATASET_QUALIFICATION.json`.
+
+Calibration uses only observations earlier than the test fold, by capture order or by an explicit time key the dataset actually has, and a later capture must not calibrate an earlier one.
+
+Duplicate and near-duplicate group keys are fit on training rows only, and a key match must not move a future observation into training or calibration.
+
+`scripts/evaluate_cross_dataset.py` is the entry point. It refuses a real dataset until that record is complete, and it does not fetch one. The synthetic fixture is the only fit, and it uses contract fields only.
 
 These controls bind that preregistration to this protocol:
 

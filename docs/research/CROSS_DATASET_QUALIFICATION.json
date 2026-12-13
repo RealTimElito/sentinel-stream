@@ -1,0 +1,366 @@
+{
+  "record_version": "sentinel.cross_dataset.qualification.v1",
+  "production_ready": false,
+  "scorecard_gates_claimed": false,
+  "model_selected_by_mean_recall": false,
+  "network_fetch": false,
+  "sealed_local_corpus": {
+    "dataset_id": "cic-ids2017",
+    "role": "sealed local corpus",
+    "new_download": false,
+    "friday_morning_index_78426_onward_opened": false,
+    "friday_ddos_opened": false,
+    "infiltration_opened": false,
+    "portscan_opened": false
+  },
+  "datasets": {
+    "ctu-13": {
+      "dataset_id": "ctu-13",
+      "fetch_blocked": true,
+      "fetch_performed": false,
+      "license": {
+        "status": "verified",
+        "spdx": "CC-BY-2.0",
+        "permits_research_use": true,
+        "noncommercial_only": false,
+        "academic_use_only": false,
+        "academic_request_only": false,
+        "explicit_grant": "The MCFP index states: The licence of the CTU-13 is CC-BY, linking to the Creative Commons Attribution 2.0 deed. The dataset homepage JSON-LD license is the same CC-BY 2.0 URL, on the CTU-13 dataset object (sameAs the MCFP collection, citation doi:10.1016/j.cose.2014.05.011, creator Sebastian Garcia). CC-BY 2.0 permits research use, including commercial use, and permits copying and redistribution with attribution.",
+        "source_url": "https://www.stratosphereips.org/datasets-ctu13"
+      },
+      "redistribution": {
+        "status": "recorded",
+        "local_copy_permitted": true,
+        "publish_permitted": true,
+        "terms": "CC-BY 2.0 lets a user copy and redistribute the material in any medium with attribution, a link to the license, and an indication of changes. This repository still does not vendor dataset bytes. The homepage says the complete pcap of background, normal, and botnet traffic is not available for privacy; that is an availability limit on the full packet capture, not a ban on redistributing the published Argus flows under CC-BY 2.0.",
+        "source_url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "label_timing": {
+        "status": "recorded",
+        "assigned_by": "The CTU / Stratosphere authors. The homepage says they manually analyzed and labeled each scenario, and that the labeling was done inside the NetFlow files.",
+        "method": "Manual labels on bidirectional Argus NetFlows. Classes named on the page: Background, Botnet, C&C Channels, and Normal. Unidirectional NetFlows from the first analysis should not be used; the publisher says the bidirectional files have the more detailed labels.",
+        "available_at_decision_time": false,
+        "after_flow_ends": true,
+        "episode_intervals_in_text": false,
+        "timezone_offset_published": false,
+        "split_ready": false,
+        "limit": "Background is a different class from Normal and is not verified benign. Labels were written into closed NetFlow records after manual analysis, so they are not available at decision time. Scenario clocks are in homepage images, not in text, and no sensor timezone offset is stated. The Squarespace site timezone is not the capture clock.",
+        "source_url": "https://www.stratosphereips.org/datasets-ctu13"
+      },
+      "feature_map": {
+        "can_emit_contract": false,
+        "histogram_shannon_entropy_is_a_different_quantity": true,
+        "summary": "The contract cannot emit sentinel.flow v1 from the published Argus bidirectional NetFlows. The pages do not name packet-length mean, packet-length sample variance, direction counts, duration in seconds, or mean inter-arrival.",
+        "source_urls": [
+          "https://www.stratosphereips.org/datasets-ctu13",
+          "https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/"
+        ],
+        "fields": {
+          "packet_count_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "total_bytes_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "fwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "bwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "fwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "bwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "fwd_packet_ratio": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "fwd_byte_ratio": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "duration_seconds_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "inter_arrival_mean_seconds_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "packet_length_mean_log1p": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "packet_length_gaussian_differential_entropy_nats": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          },
+          "dst_port": {
+            "contract_emits": false,
+            "status": "not_documented",
+            "note": "Not named on the dataset homepage or the MCFP index. The published analysis files are Argus bidirectional NetFlows (.biargus) in detailed-bidirectional-flow-labels. Packet-length sample variance is not documented, so Gaussian differential entropy 0.5*ln(2*pi*e*sigma^2) cannot be emitted. Histogram Shannon entropy is a different quantity and is not this feature."
+          }
+        }
+      },
+      "sources": [
+        "https://www.stratosphereips.org/datasets-ctu13",
+        "https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/",
+        "https://creativecommons.org/licenses/by/2.0/",
+        "https://doi.org/10.1016/j.cose.2014.05.011"
+      ]
+    },
+    "cse-cic-ids2018": {
+      "dataset_id": "cse-cic-ids2018",
+      "fetch_blocked": true,
+      "fetch_performed": false,
+      "license": {
+        "status": "verified",
+        "spdx": null,
+        "permits_research_use": true,
+        "noncommercial_only": false,
+        "academic_use_only": false,
+        "academic_request_only": false,
+        "explicit_grant": "UNB dataset page, section 5 License: You may redistribute, republish, and mirror the CSE-CIC-IDS2018 dataset in any form. However, any use or redistribution of the data must include a citation to the CSE-CIC-IDS2018 dataset and a link to the AWS registry page. This is an explicit grant, not an SPDX identifier, and it is not limited to non-commercial or academic-request use.",
+        "source_url": "https://www.unb.ca/cic/datasets/ids-2018.html"
+      },
+      "redistribution": {
+        "status": "recorded",
+        "local_copy_permitted": true,
+        "publish_permitted": true,
+        "terms": "Redistribution, republication, and mirroring are permitted in any form if the use cites the CSE-CIC-IDS2018 dataset and links to https://registry.opendata.aws/cse-cic-ids2018. This repository does not vendor the bytes. The AWS registry lists that UNB page as the license.",
+        "source_url": "https://registry.opendata.aws/cse-cic-ids2018/"
+      },
+      "label_timing": {
+        "status": "recorded",
+        "assigned_by": "The Canadian Institute for Cybersecurity with the Communications Security Establishment, after CICFlowMeter-V3 wrote the CSV.",
+        "method": "The page says: after extracting the features, labels were applied per flow from the attack-scenario schedule and the source and destination IPs and ports, together with the protocol. Table 2 publishes attacker, victim, attack name, date, and start and finish clock times. Benign traffic is generated from B-profiles (simulated user behavior) and is mixed into the same daily captures as the attacks.",
+        "available_at_decision_time": false,
+        "after_flow_ends": true,
+        "episode_intervals_in_text": true,
+        "timezone_offset_published": false,
+        "split_ready": false,
+        "limit": "The label is applied after the flow is closed and is not available at decision time. Benign rows are simulated profile traffic mixed with attacks in the same day file, not a separately verified benign population. Table 2 times have no timezone offset, so the sensor-clock provenance item is still missing. A 78-column or 80-column CICFlowMeter model remains ineligible.",
+        "source_url": "https://www.unb.ca/cic/datasets/ids-2018.html"
+      },
+      "feature_map": {
+        "can_emit_contract": false,
+        "histogram_shannon_entropy_is_a_different_quantity": true,
+        "summary": "CICFlowMeter-V3 publishes columns that look like the contract inputs, but the official generator accumulates payload bytes rather than on-wire packet size, and the dataset page does not record the live contract's 120 second idle and 5 second active timeouts. The contract therefore cannot emit sentinel.flow v1 from the published CSV. Destination port is the one with-port field the header does supply.",
+        "source_urls": [
+          "https://www.unb.ca/cic/datasets/ids-2018.html",
+          "https://www.unb.ca/cic/research/applications.html",
+          "https://github.com/CanadianInstituteForCybersecurity/CICFlowMeter",
+          "https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/stat/descriptive/SummaryStatistics.html"
+        ],
+        "fields": {
+          "packet_count_log1p": {
+            "contract_emits": false,
+            "status": "column_present_segmentation_unverified",
+            "note": "CICFlowMeter-V3 has forward and backward packet totals. The dataset page does not record the flow timeout as the live contract's 120 second idle and 5 second active limits (it gives 600 seconds as an example of an arbitrary timeout), so these counts are not the live contract's packet counts."
+          },
+          "total_bytes_log1p": {
+            "contract_emits": false,
+            "status": "payload_bytes_not_on_wire_size",
+            "note": "Tool byte totals add packet.getPayloadBytes(), not the live contract's on-wire size_bytes. Official tree: CanadianInstituteForCybersecurity/CICFlowMeter BasicFlow.java."
+          },
+          "fwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "column_present_segmentation_unverified",
+            "note": "Tool header Total Fwd Packet. Same unverified flow timeout as the packet-count total."
+          },
+          "bwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "column_present_segmentation_unverified",
+            "note": "Tool header Total Bwd packets. Same unverified flow timeout as the packet-count total."
+          },
+          "fwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "payload_bytes_not_on_wire_size",
+            "note": "Total Length of Fwd Packet is the payload-byte sum in the fetched CICFlowMeter source."
+          },
+          "bwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "payload_bytes_not_on_wire_size",
+            "note": "Total Length of Bwd Packet is the payload-byte sum in the fetched CICFlowMeter source. The dataset homepage prose says byte totals are computed in both directions. The rendered feature table names tot_l_fw_pkt and does not print a backward total row; the tool enum does."
+          },
+          "fwd_packet_ratio": {
+            "contract_emits": false,
+            "status": "derivable_from_unverified_segmentation",
+            "note": "Forward packets over all packets can be computed from the tool counts, which are not the live contract's 120/5 segmentation."
+          },
+          "fwd_byte_ratio": {
+            "contract_emits": false,
+            "status": "payload_bytes_not_on_wire_size",
+            "note": "A byte ratio from payload totals is not the live contract's on-wire byte ratio. Zero total bytes would be ratio 0 only for the live quantity."
+          },
+          "duration_seconds_log1p": {
+            "contract_emits": false,
+            "status": "microseconds_segmentation_unverified",
+            "note": "BasicFlow comments that flow duration is in microseconds. The live contract converts CICFlowMeter microseconds once by dividing by 1e6, but the timeout used for this capture is not recorded as 120 seconds idle and 5 seconds active."
+          },
+          "inter_arrival_mean_seconds_log1p": {
+            "contract_emits": false,
+            "status": "microseconds_segmentation_unverified",
+            "note": "Flow IAT Mean is dumped from flowIAT.getMean() on the same microsecond clock. The dataset homepage describes fl_iat_avg as 'Average time between two flows', which is not the contract's packet inter-arrival. The tool name is Flow IAT Mean. Segmentation is unverified."
+          },
+          "packet_length_mean_log1p": {
+            "contract_emits": false,
+            "status": "payload_length_not_on_wire_size",
+            "note": "Packet Length Mean is flowLengthStats.getMean() of payload bytes, not the live mean of on-wire packet sizes."
+          },
+          "packet_length_gaussian_differential_entropy_nats": {
+            "contract_emits": false,
+            "status": "payload_variance_not_on_wire_variance",
+            "note": "Packet Length Variance is flowLengthStats.getVariance(). Apache Commons Math 3.6.1 SummaryStatistics.getVariance is the sample variance (divisor n-1). That variance is of payload lengths. The contract entropy is 0.5*ln(2*pi*e*sigma^2) nats of on-wire packet-length variance, and 0 when that variance is 0. The homepage table calls pkt_len_va 'Minimum inter-arrival time of packet', which is not variance and must not be aliased. Histogram Shannon entropy is a different quantity."
+          },
+          "dst_port": {
+            "contract_emits": true,
+            "status": "present_for_with_port_schema",
+            "note": "Dst Port is in the CICFlowMeter-V3 header and on the dataset page. The no-port schema omits it. The with-port schema can copy it. The rest of the contract still cannot be emitted."
+          }
+        }
+      },
+      "sources": [
+        "https://www.unb.ca/cic/datasets/ids-2018.html",
+        "https://registry.opendata.aws/cse-cic-ids2018/",
+        "https://www.unb.ca/cic/research/applications.html",
+        "https://github.com/CanadianInstituteForCybersecurity/CICFlowMeter"
+      ]
+    },
+    "unsw-nb15": {
+      "dataset_id": "unsw-nb15",
+      "fetch_blocked": true,
+      "fetch_performed": false,
+      "license": {
+        "status": "blocked",
+        "spdx": null,
+        "permits_research_use": false,
+        "noncommercial_only": true,
+        "academic_use_only": true,
+        "academic_request_only": false,
+        "explicit_grant": "Dataset homepage: Free use of the UNSW-NB15 dataset for academic research purposes is hereby granted in perpetuity. Use for commercial purposes should be agreed by the authors. Nour Moustafa and Jill Slay have asserted their rights under the Copyright. There is no SPDX identifier. The grant is academic-use only, so the download block remains.",
+        "source_url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+      },
+      "redistribution": {
+        "status": "not_granted",
+        "local_copy_permitted": false,
+        "publish_permitted": false,
+        "terms": "The homepage grants academic use and asserts copyright. It does not grant redistribution or publication of the files. Commercial use requires author agreement. Unknown or withheld redistribution keeps the fetch blocked.",
+        "source_url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+      },
+      "label_timing": {
+        "status": "recorded",
+        "assigned_by": "Nour Moustafa and Jill Slay, UNSW Canberra. The homepage names the ground-truth table UNSW-NB15_GT.csv and the event list UNSW-NB15_LIST_EVENTS.csv. The coauthor NetFlow paper says labels were matched from the published ground-truth attack events.",
+        "method": "IXIA PerfectStorm generated a hybrid of real modern normal activity and synthetic attack behaviours. Nine attack names are on the homepage: Fuzzers, Analysis, Backdoors, DoS, Exploits, Generic, Reconnaissance, Shellcode, and Worms. The published training file (175,341 rows) and testing file (82,332 rows) are a publisher partition, not a time-ordered forward chain, and must not be used as this protocol's split.",
+        "available_at_decision_time": false,
+        "after_flow_ends": true,
+        "episode_intervals_in_text": false,
+        "timezone_offset_published": false,
+        "split_ready": false,
+        "limit": "Labels are retrospective ground truth for generated attacks mixed with real benign traffic. They are not available at decision time. The coauthor paper also says TTL features sttl, dttl, and ct_state_ttl are extremely correlated with the labels; those features are not contract features and must not be used. No sensor timezone offset is published on the pages that were read.",
+        "source_url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+      },
+      "feature_map": {
+        "can_emit_contract": false,
+        "histogram_shannon_entropy_is_a_different_quantity": true,
+        "summary": "The homepage says Argus, Bro-IDS, and twelve algorithms produce 49 features with the class label, described in UNSW-NB15_features.csv. That CSV was not opened. The retrieved prose names ports, timestamps, start and end time, and the TTL features sttl, dttl, and ct_state_ttl. It does not name packet-length sample variance, a single packet-length mean, or a single mean inter-arrival in seconds, so the contract cannot emit those features. The later NetFlow tables NF-UNSW-NB15 and NF-UQ-NIDS are a different schema and stay ineligible.",
+        "source_urls": [
+          "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+          "https://arxiv.org/abs/2011.09144"
+        ],
+        "fields": {
+          "packet_count_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "total_bytes_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "fwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "bwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "fwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "bwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "fwd_packet_ratio": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "fwd_byte_ratio": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "duration_seconds_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "inter_arrival_mean_seconds_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "packet_length_mean_log1p": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read."
+          },
+          "packet_length_gaussian_differential_entropy_nats": {
+            "contract_emits": false,
+            "status": "not_named",
+            "note": "Not named in the dataset homepage prose or in Sarhan, Layeghy, Moustafa, and Portmann, arXiv:2011.09144. The 49 Argus/Bro feature names are delegated to UNSW-NB15_features.csv, which this record does not open. The contract cannot emit the field from the sources that were read. Histogram Shannon entropy is a different quantity and is not named either. No packet-length sample variance (divisor n-1) is named, so 0.5*ln(2*pi*e*sigma^2) cannot be emitted."
+          },
+          "dst_port": {
+            "contract_emits": true,
+            "status": "identifier_named",
+            "note": "The coauthor NetFlow paper drops source and destination ports as flow identifiers before fitting, so a destination port column exists. The with-port schema can copy it. The no-port schema omits it. The other contract fields are not named."
+          }
+        }
+      },
+      "sources": [
+        "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+        "https://arxiv.org/abs/2011.09144"
+      ]
+    }
+  }
+}
