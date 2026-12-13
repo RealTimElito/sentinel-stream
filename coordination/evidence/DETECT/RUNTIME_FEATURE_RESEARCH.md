@@ -1,6 +1,6 @@
 # Runtime feature research
 
-Development rows only. The Friday holdout was not requested. `production_ready` is false. No model is selected on mean recall.
+Development rows only. Feature extraction for this record did not request the Friday holdout. The historical inventory pass did open Infiltration and PortScan to count labels, and the older calendar index did read Friday morning and Friday DDoS to place the split. `production_ready` is false. No model is selected on mean recall.
 
 ## Precision
 

@@ -2,7 +2,12 @@
 """Tabular detection baselines on a fresh CIC-IDS2017 development fold.
 
 The final time holdout and the reported validation sample stay unscored.
-Environment-holdout captures are not opened. This is not a release measurement.
+Current indexing does not open Friday DDoS, Infiltration, or PortScan, and it
+does not request Friday morning index 78426. The older calendar index did read
+Friday morning and Friday DDoS to place the split. The historical inventory
+pass, in the validation script, did open Infiltration and PortScan to count
+labels. Feature loads use ``iter_bounded_csv_rows``. This is not a release
+measurement.
 """
 
 from __future__ import annotations
@@ -42,7 +47,7 @@ from src.ml.cicids2017 import (
     index_eligible_captures,
     time_split_index,
 )
-from src.ml.development_folds import iter_bounded_csv_rows
+from src.ml.development_folds import FORBIDDEN_ENTIRE_FILES, iter_bounded_csv_rows
 from src.ml.validation_measurement import split_ordered_training_period, systematic_sample
 
 SCHEMA_VERSION = "sentinel.cicids2017.tabular_baselines.v1"
@@ -1175,6 +1180,8 @@ def _feature_ablation(
 def _eligible_file_sizes(raw_dir: Path) -> List[Dict[str, Any]]:
     records = []
     for name in CAPTURE_CALENDAR:
+        if name in FORBIDDEN_ENTIRE_FILES:
+            continue
         _refuse_holdout(name)
         path = Path(raw_dir) / name
         records.append({"name": name, "bytes": path.stat().st_size})

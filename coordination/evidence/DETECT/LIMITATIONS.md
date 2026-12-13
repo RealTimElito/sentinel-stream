@@ -6,7 +6,7 @@
 
 CIC-IDS2017's MachineLearningCSV export has no source address, destination address, source port, protocol, or packet timestamp. Destination port is present. A with-port number is reported only next to the no-port pair. Host graphs, beacon timing, and a second Bot episode cannot be measured from this export. Those gaps are why the metadata-rich dataset protocol exists. This note does not start a capture and does not authorize a purchase.
 
-The Friday time holdout, beginning at Friday morning row 78426, was not requested. Friday DDoS, Infiltration, and PortScan were not opened for these tables. The sealed validation file and the historical tabular and deployable comparison files were not rewritten.
+Feature extraction for these tables did not request Friday morning index 78426 and did not open Friday DDoS, Infiltration, or PortScan. The historical inventory pass did open Infiltration and PortScan to count labels, and the older calendar index did read Friday morning and Friday DDoS to place the split. Current inventory and indexing do not repeat those reads. The sealed validation file and the historical tabular and deployable comparison files were not rewritten.
 
 ## Detection results that stay negative
 

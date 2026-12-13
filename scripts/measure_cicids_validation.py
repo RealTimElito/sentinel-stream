@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Fit CIC-IDS2017 on the train slice and score the validation slice only.
 
-Environment-holdout captures are inventoried for provenance and are not opened
-by the trainer. Feature reloads use ``load_selected_rows``, which fails before
-the record is read when asked for Friday morning index 78426 or later, or for
-Friday DDoS, Infiltration, or PortScan. The time holdout is not scored.
-Numbers from this script are validation measurements, not a final holdout result.
+Current inventory lists Friday DDoS, Infiltration, and PortScan and does not
+open them. Current indexing does not request Friday morning index 78426.
+The historical inventory pass did open Infiltration and PortScan to count
+labels, and the older calendar index did read Friday morning and Friday DDoS
+to place the split. Those reads happened and are not recomputed. Feature
+reloads use ``load_selected_rows``, which fails before the record is read when
+asked for Friday morning index 78426 or later, or for Friday DDoS, Infiltration,
+or PortScan. The time holdout is not scored. Numbers from this script are
+validation measurements, not a final holdout result.
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ from typing import Any, Dict, Mapping, Sequence
 from src.ml.cicids2017 import (
     ENVIRONMENT_HOLDOUT_FILENAMES,
     FEATURE_MAP_VERSION,
+    HoldoutCaptureError,
     assert_no_machine_paths,
     composition,
     file_sha256,
@@ -86,6 +91,7 @@ def main() -> None:
     inventory = inventory_directory(raw_dir)
     print("index eligible captures", flush=True)
     flows, _stats = index_eligible_captures(raw_dir)
+    _refuse_unopened_reserved_captures(inventory)
     parts = time_split_index(
         flows,
         train_quantile=args.train_quantile,
@@ -377,16 +383,42 @@ def _assert_sample_boundaries(
         raise ValueError("samples are not ordered fit, calibration, validation, then holdout")
 
 
+def _refuse_unopened_reserved_captures(inventory: Mapping[str, Any]) -> None:
+    """Stop before scoring when the current inventory did not read a reserved file.
+
+    The historical label census stays in the validation record. An empty label
+    map is not a new count of those captures.
+    """
+    unread = [str(item["name"]) for item in inventory["files"] if item.get("opened") is False]
+    if unread:
+        raise HoldoutCaptureError(
+            "current inventory did not open reserved captures: "
+            + ", ".join(unread)
+            + ". Historical inventory counts are not recomputed."
+        )
+
+
 def _holdout_labels(inventory: Mapping[str, Any]) -> Dict[str, Dict[str, int]]:
     labels = {}
     for item in inventory["files"]:
-        if item["environment_holdout"]:
-            labels[str(item["name"])] = dict(item["labels"])
+        if not item["environment_holdout"] or item.get("opened") is False:
+            continue
+        labels[str(item["name"])] = dict(item["labels"])
     return labels
 
 
 def _holdout_row_count(inventory: Mapping[str, Any]) -> int:
-    return sum(int(item["data_rows"]) for item in inventory["files"] if item["environment_holdout"])
+    total = 0
+    for item in inventory["files"]:
+        if not item["environment_holdout"]:
+            continue
+        if item.get("opened") is False or item.get("data_rows") is None:
+            raise HoldoutCaptureError(
+                "current inventory did not open "
+                f"{item['name']}; historical label counts are not recomputed"
+            )
+        total += int(item["data_rows"])
+    return total
 
 
 def _write(path: Path, payload: Mapping[str, Any]) -> None:

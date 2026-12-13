@@ -13,14 +13,18 @@ before feature cells are parsed. The production seal is not relaxed here.
 
 The same bound is applied in ``development_matrix._scan_open_capture``,
 ``load_development_matrix``, ``development_folds.load_selected_rows``,
-``cicids2017.load_selected_rows``, and
+``cicids2017.load_selected_rows``, ``cicids2017.inventory_directory``,
+``cicids2017.index_capture``, ``cicids2017.index_eligible_captures``, and
 ``compare_tabular_baselines.load_feature_matrix``.
-``measure_cicids_validation.py`` reloads features through
-``cicids2017.load_selected_rows``. A request for Friday morning index 78426,
-or for Friday DDoS, Infiltration, or PortScan, fails before that capture is
-opened. ``compare_deployable_contract`` uses the contract matrix loader.
+``measure_cicids_validation.py`` inventories and indexes through those three
+functions, then reloads features through ``cicids2017.load_selected_rows``.
+A request for Friday morning index 78426 fails before that record is fetched.
+A request for Friday DDoS, Infiltration, or PortScan fails before that capture
+is opened. ``compare_deployable_contract`` uses the contract matrix loader.
 There is no second boundary helper. The 112,607 count is geometry, not a
-read log.
+read log. The historical inventory pass did open Infiltration and PortScan.
+The older calendar index did read Friday morning and Friday DDoS. Those
+sentences describe past reads. These tests describe the current functions.
 """
 
 from __future__ import annotations
