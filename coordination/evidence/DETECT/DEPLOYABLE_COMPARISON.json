@@ -1,0 +1,3600 @@
+{
+  "golden_fixture": {
+    "absolute_tolerance": 1e-12,
+    "matched": true,
+    "schema_ids": [
+      "sentinel.contract.c0fa614f6027ec613980",
+      "sentinel.contract.8d5a869048c0231fae69"
+    ],
+    "schema_ids_equal_within_each_variant": true
+  },
+  "holdout_scored": false,
+  "libraries": {
+    "device": "cpu",
+    "numpy": "2.5.5",
+    "omp_num_threads": "8",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "models": [
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.03611191102893868,
+            "expected_calibration_error_10_equal_width_bins": 0.04556921755696365,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "hist_gradient_boosting",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.06474494073923e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0010985744381114858,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9772320413078989
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.000294604210574025,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0014216845669678053,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9484047965481339
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.000294604210574025,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0014216845669678053,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9484047965481339
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.006164026559702676,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0017706435061326303,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.927613599941528
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.002146046942516923,
+            "expected_calibration_error_10_equal_width_bins": 0.00245473222656851,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "hist_gradient_boosting",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 0.0001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0013468013468013469,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.003115264797507788,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0001624617161974331,
+              "precision": {
+                "deployment_0_1pct": 0.014139519786368893,
+                "deployment_1pct": 0.12642925467956292,
+                "development_prevalence": 0.7007496482425554,
+                "sealed_validation_scenario": 0.24588176576243762
+              },
+              "recall": 0.0023277467411545625,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9935054289267208
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0004,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0053872053872053875,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.14285714285714285,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.00778816199376947,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0006979836695889718,
+              "precision": {
+                "deployment_0_1pct": 0.010569639815767615,
+                "deployment_1pct": 0.0973072509251019,
+                "development_prevalence": 0.6355885081368275,
+                "sealed_validation_scenario": 0.19539931342224373
+              },
+              "recall": 0.0074487895716946,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9448636580559715
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00422,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.16767676767676767,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5714285714285714,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.11526479750778816,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.006131425511303123,
+              "precision": {
+                "deployment_0_1pct": 0.02482928624928441,
+                "deployment_1pct": 0.20441039557050958,
+                "development_prevalence": 0.8060933380228861,
+                "sealed_validation_scenario": 0.36661970955849077
+              },
+              "recall": 0.15595903165735567,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.0307298696060225
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.00912,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.16767676767676767,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5714285714285714,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.11526479750778816,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.006666947464694662,
+              "precision": {
+                "deployment_0_1pct": 0.02288050919261109,
+                "deployment_1pct": 0.1911293489023637,
+                "development_prevalence": 0.7926687705776427,
+                "sealed_validation_scenario": 0.34740153639283006
+              },
+              "recall": 0.15595903165735567,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.02962029173540064
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.003242620790243723,
+            "expected_calibration_error_10_equal_width_bins": 0.004697624550197052,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "hist_gradient_boosting",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 2.3254191568030137e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.4846101694915254,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.41027754877713657,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 3.319355159937596e-05,
+              "precision": {
+                "deployment_0_1pct": 0.9327037841761101,
+                "deployment_1pct": 0.992900588016493,
+                "development_prevalence": 0.9995582810713973,
+                "sealed_validation_scenario": 0.9968362435320229
+              },
+              "recall": 0.4595918367346939,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9996616880291961
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 2.3254191568030137e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.4846101694915254,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.41027754877713657,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 3.319355159937596e-05,
+              "precision": {
+                "deployment_0_1pct": 0.9327037841761101,
+                "deployment_1pct": 0.992900588016493,
+                "development_prevalence": 0.9995582810713973,
+                "sealed_validation_scenario": 0.9968362435320229
+              },
+              "recall": 0.4595918367346939,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9996616880291961
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.003976466758133153,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.9613559322033899,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.9315746084089035,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0015822259595702542,
+              "precision": {
+                "deployment_0_1pct": 0.3755384412784379,
+                "deployment_1pct": 0.858526605476372,
+                "development_prevalence": 0.9899181190134031,
+                "sealed_validation_scenario": 0.9318406730684085
+              },
+              "recall": 0.9505668934240363,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.3269010425904201
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.009743506267004627,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.968,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.9475130530365485,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.002544838955952157,
+              "precision": {
+                "deployment_0_1pct": 0.2741624417432141,
+                "deployment_1pct": 0.7921657019724604,
+                "development_prevalence": 0.9840435317606949,
+                "sealed_validation_scenario": 0.8956909511368989
+              },
+              "recall": 0.9602721088435374,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.18305023102539428
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": true,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 0.0016367449425160885,
+        "batch_rows": 256,
+        "batch_rows_per_second": 156407.99818599937,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 830.5072900328983,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 0.0012040833500213922
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.00366080997559315,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.5922374341127793,
+      "mean_recall_at_0_1pct": 0.15568020876879615,
+      "mean_recall_at_1pct": 0.372077046833631,
+      "model": "hist_gradient_boosting",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": true,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.03764512870322684,
+            "expected_calibration_error_10_equal_width_bins": 0.04530718929549081,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "xgboost",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 2.2661862351848074e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0008530107401806832,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9800308346748352
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0004532372470369615,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0016284750494358496,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.947199821472168
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.0004532372470369615,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0016284750494358496,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.947199821472168
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.008860788179572598,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0019774339886006746,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9334906339645386
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.002050395010954498,
+            "expected_calibration_error_10_equal_width_bins": 0.0027016842769014737,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "xgboost",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 0.0001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.003367003367003367,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.09523809523809523,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.004672897196261682,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0003911115389938204,
+              "precision": {
+                "deployment_0_1pct": 0.01177485333774118,
+                "deployment_1pct": 0.1073299359157754,
+                "development_prevalence": 0.6604873904087948,
+                "sealed_validation_scenario": 0.21313991951675876
+              },
+              "recall": 0.004655493482309125,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9804412126541138
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.00018,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.06464646464646465,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.2857142857142857,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.009345794392523364,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0007160349713886867,
+              "precision": {
+                "deployment_0_1pct": 0.06567325429028012,
+                "deployment_1pct": 0.41495965083994163,
+                "development_prevalence": 0.9198475022417296,
+                "sealed_validation_scenario": 0.615077986569662
+              },
+              "recall": 0.05027932960893855,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9402819871902466
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00494,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.1589225589225589,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5714285714285714,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.09968847352024922,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.006480417346097609,
+              "precision": {
+                "deployment_0_1pct": 0.021943989127893082,
+                "deployment_1pct": 0.1846073329521008,
+                "development_prevalence": 0.7855550763599299,
+                "sealed_validation_scenario": 0.3377737645071297
+              },
+              "recall": 0.1452513966480447,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.05976412817835808
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.0093,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.1595959595959596,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5714285714285714,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.09968847352024922,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.009440830841250835,
+              "precision": {
+                "deployment_0_1pct": 0.015215131945332366,
+                "deployment_1pct": 0.1348782387315009,
+                "development_prevalence": 0.7161164266232406,
+                "sealed_validation_scenario": 0.2599381625861679
+              },
+              "recall": 0.1457169459962756,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.027424534782767296
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.004613278396921811,
+            "expected_calibration_error_10_equal_width_bins": 0.005556126359699977,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "xgboost",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 6.976257470409042e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.7791186440677966,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5663643858202803,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 6.638710319875193e-05,
+              "precision": {
+                "deployment_0_1pct": 0.9143628513188446,
+                "deployment_1pct": 0.9908039555097113,
+                "development_prevalence": 0.9994266952306927,
+                "sealed_validation_scenario": 0.9958971048698578
+              },
+              "recall": 0.7081179138321996,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9967980980873108
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.000674371555472874,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8284745762711865,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6144545204726574,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00021022582679604775,
+              "precision": {
+                "deployment_0_1pct": 0.7828224039403922,
+                "deployment_1pct": 0.9732426791026719,
+                "development_prevalence": 0.998303689170268,
+                "sealed_validation_scenario": 0.9879436383931844
+              },
+              "recall": 0.7570068027210884,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9915274977684021
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004790363463014208,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.9576949152542373,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8972245122286342,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0011728388231779505,
+              "precision": {
+                "deployment_0_1pct": 0.4442988021286883,
+                "deployment_1pct": 0.8897216960760223,
+                "development_prevalence": 0.9923977361401978,
+                "sealed_validation_scenario": 0.94785184229599
+              },
+              "recall": 0.936780045351474,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.619455873966217
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.009952793991116898,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.9726101694915255,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.9936795823028305,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.004171322984321579,
+              "precision": {
+                "deployment_0_1pct": 0.19017536988355344,
+                "deployment_1pct": 0.70323777947749,
+                "development_prevalence": 0.97458173158039,
+                "sealed_validation_scenario": 0.842237552867908
+              },
+              "recall": 0.97859410430839,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.1132284551858902
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": true,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 0.0003385640447959304,
+        "batch_rows": 256,
+        "batch_rows_per_second": 756134.6337125199,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 7421.941184357636,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 0.00013473564060404898
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.0051965292713910295,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.5635660527345435,
+      "mean_recall_at_0_1pct": 0.26909537744334233,
+      "mean_recall_at_1pct": 0.3747703501015552,
+      "model": "xgboost",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": true,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.05817673467737722,
+            "expected_calibration_error_10_equal_width_bins": 0.09248229036362786,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "extra_trees",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 2.2661862351848074e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0013570625411965414,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9086330471235239
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0002719423482221769,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0018481899370581469,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.8989893276834063
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.001201078704647948,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.001964509583446422,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.8952312073346189
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.007682371337276497,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0022876197123027414,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.8903047500831662
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.008138196779880773,
+            "expected_calibration_error_10_equal_width_bins": 0.02449093274767301,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "extra_trees",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 6e-05,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0264797507788162,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.001997677399168437,
+              "precision": {
+                "deployment_0_1pct": 0.003950071062400309,
+                "deployment_1pct": 0.0384780706004413,
+                "development_prevalence": 0.393015905756954,
+                "sealed_validation_scenario": 0.08269953934154667
+              },
+              "recall": 0.007914338919925512,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.8353716105045292
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.00034,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0264797507788162,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.002286498227963873,
+              "precision": {
+                "deployment_0_1pct": 0.003452837532870388,
+                "deployment_1pct": 0.03378187575410537,
+                "development_prevalence": 0.36130863874524716,
+                "sealed_validation_scenario": 0.07301602595665647
+              },
+              "recall": 0.007914338919925512,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.8081550183218037
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00492,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0013468013468013469,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.19047619047619047,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.028037383177570093,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.008736830071061958,
+              "precision": {
+                "deployment_0_1pct": 0.001278503688265394,
+                "deployment_1pct": 0.012753038969234801,
+                "development_prevalence": 0.17287683013428487,
+                "sealed_validation_scenario": 0.028279177610059
+              },
+              "recall": 0.0111731843575419,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.5857915808282981
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.00774,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0013468013468013469,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.19047619047619047,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.028037383177570093,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.009025650899857395,
+              "precision": {
+                "deployment_0_1pct": 0.0012376422048048562,
+                "deployment_1pct": 0.01234998171575818,
+                "development_prevalence": 0.16827568250052774,
+                "sealed_validation_scenario": 0.027399038239135805
+              },
+              "recall": 0.0111731843575419,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.5643623423402715
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.02541227374790521,
+            "expected_calibration_error_10_equal_width_bins": 0.047860216011732855,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "extra_trees",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.301676627212055e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.02006779661016949,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.49766419345974167,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0,
+              "precision": {
+                "deployment_0_1pct": 1.0,
+                "deployment_1pct": 1.0,
+                "development_prevalence": 1.0,
+                "sealed_validation_scenario": 1.0
+              },
+              "recall": 0.17768707482993198,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9409082629431061
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.00030230449038439177,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.023728813559322035,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.569387194284144,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0,
+              "precision": {
+                "deployment_0_1pct": 1.0,
+                "deployment_1pct": 1.0,
+                "development_prevalence": 1.0,
+                "sealed_validation_scenario": 1.0
+              },
+              "recall": 0.2038095238095238,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9277794854935554
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004999651187126479,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5312542372881356,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8485847760373729,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0003872581019927195,
+              "precision": {
+                "deployment_0_1pct": 0.6215813991277194,
+                "deployment_1pct": 0.9431012787564275,
+                "development_prevalence": 0.9962850833211385,
+                "sealed_validation_scenario": 0.9739186849612432
+              },
+              "recall": 0.6354648526077098,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.769149214422098
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.005929818849847685,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.7294915254237289,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8749656499038198,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0005974839287887672,
+              "precision": {
+                "deployment_0_1pct": 0.5654793582625007,
+                "deployment_1pct": 0.929239480072239,
+                "development_prevalence": 0.9953156914882256,
+                "sealed_validation_scenario": 0.9673044124820295
+              },
+              "recall": 0.7767800453514739,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.7148458160367143
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": true,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 0.012070784927345812,
+        "batch_rows": 256,
+        "batch_rows_per_second": 21208.231406728464,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 84.41286590880343,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 0.011846535350196063
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.003970251513649634,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.38786379132958443,
+      "mean_recall_at_0_1pct": 0.07057462090981644,
+      "mean_recall_at_1pct": 0.26265107656967196,
+      "model": "extra_trees",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": true,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.09922751026279375,
+            "expected_calibration_error_10_equal_width_bins": 0.13386197436581154,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "logistic_regression",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.06474494073923e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 9.047083607976943e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9999998651614699
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0009971219434813153,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0007108422834839026,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9998953174853162
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004985609717406576,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0044072221576001965,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9981676993968882
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.009993881297165,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.010623861036795782,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9872494858818869
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.08165096201144591,
+            "expected_calibration_error_10_equal_width_bins": 0.1151602535328709,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "logistic_regression",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 0.0001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 4.813680479923944e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9999977284821627
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0008905308887859296,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9996580014273186
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.005,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.005517681250112821,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9951968553223008
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.01,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.01065628516243163,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9763162098476252
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.05886451712862705,
+            "expected_calibration_error_10_equal_width_bins": 0.07548259402879401,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "logistic_regression",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.301676627212055e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 9.958065479812789e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.999999698383493
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.000999930237425296,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0013830646499739985,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9997756731759547
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004999651187126479,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0019236053860950811,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.011717323714579715,
+              "precision": {
+                "deployment_0_1pct": 5.423778803337134e-05,
+                "deployment_1pct": 0.0005470388594485218,
+                "development_prevalence": 0.008778198301610026,
+                "sealed_validation_scenario": 0.0012315669105871195
+              },
+              "recall": 0.0006349206349206349,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9960944231284273
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.009999302374252958,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.054372881355932205,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.015114042319318495,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.025570099248719284,
+              "precision": {
+                "deployment_0_1pct": 0.0016165372677226174,
+                "deployment_1pct": 0.016076079863221116,
+                "development_prevalence": 0.20908663507691713,
+                "sealed_validation_scenario": 0.035502357423123035
+              },
+              "recall": 0.041360544217687076,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9737724507015245
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": true,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 7.732899393886328e-05,
+        "batch_rows": 256,
+        "batch_rows_per_second": 3310530.590924214,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 13241.411533502167,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 7.552064955234527e-05
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.015616748482648898,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.06969554502563904,
+      "mean_recall_at_0_1pct": 0.0,
+      "mean_recall_at_1pct": 0.013786848072562358,
+      "model": "logistic_regression",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": false,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.07393781883024,
+            "expected_calibration_error_10_equal_width_bins": 0.0857183744468712,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "hist_gradient_boosting",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 6.798558705554423e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 3.877321546275833e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9982564982466691
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0009971219434813153,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0004782029907073527,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.991876864791952
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.0010197838058331635,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0004782029907073527,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9914538209490831
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.0010197838058331635,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0004782029907073527,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9914538209490831
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.029821679026770447,
+            "expected_calibration_error_10_equal_width_bins": 0.042895340042644454,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "hist_gradient_boosting",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 0.0001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0006734006734006734,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 9.025650899857395e-05,
+              "precision": {
+                "deployment_0_1pct": 0.005136710721740418,
+                "deployment_1pct": 0.04952155455362722,
+                "development_prevalence": 0.45740819987200215,
+                "sealed_validation_scenario": 0.1050482893558465
+              },
+              "recall": 0.0004655493482309125,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9975066921211576
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.00076,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0006734006734006734,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0009747702971845987,
+              "precision": {
+                "deployment_0_1pct": 0.0009552408562801727,
+                "deployment_1pct": 0.009556261987159455,
+                "development_prevalence": 0.13503208079063492,
+                "sealed_validation_scenario": 0.021274364031454236
+              },
+              "recall": 0.000931098696461825,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9851766199061822
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00342,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0013468013468013469,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.003098806808951039,
+              "precision": {
+                "deployment_0_1pct": 0.0004509528099441226,
+                "deployment_1pct": 0.004531944780044576,
+                "development_prevalence": 0.06860708015345432,
+                "sealed_validation_scenario": 0.010152267662089574
+              },
+              "recall": 0.0013966480446927375,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9720254520329493
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.00602,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0013468013468013469,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.001557632398753894,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0051566552141185246,
+              "precision": {
+                "deployment_0_1pct": 0.0003613559152923794,
+                "deployment_1pct": 0.003634470260427105,
+                "development_prevalence": 0.055731005387014976,
+                "sealed_validation_scenario": 0.008150897191708464
+              },
+              "recall": 0.00186219739292365,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9645938875769525
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.04487619940583331,
+            "expected_calibration_error_10_equal_width_bins": 0.06285215676410758,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "hist_gradient_boosting",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.301676627212055e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6893559322033899,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.04451772464962902,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00028767744719459165,
+              "precision": {
+                "deployment_0_1pct": 0.6234496790959885,
+                "deployment_1pct": 0.9435264115862808,
+                "development_prevalence": 0.9963143931685696,
+                "sealed_validation_scenario": 0.9741198766175883
+              },
+              "recall": 0.47582766439909296,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9987153870932622
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0005813547892007534,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8143728813559322,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5350370981038747,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.002566967990351741,
+              "precision": {
+                "deployment_0_1pct": 0.21954135429513874,
+                "deployment_1pct": 0.7394850451738854,
+                "development_prevalence": 0.9786906606967795,
+                "sealed_validation_scenario": 0.8647717650467303
+              },
+              "recall": 0.721360544217687,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9865844891711363
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.0038136874171569427,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8379661016949153,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6215993404781534,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.010090839686210292,
+              "precision": {
+                "deployment_0_1pct": 0.07059575793314538,
+                "deployment_1pct": 0.43390438514508123,
+                "development_prevalence": 0.9253828789331743,
+                "sealed_validation_scenario": 0.63326954955549
+              },
+              "recall": 0.7657142857142857,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9740329301027452
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.00988303141641281,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8489491525423729,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6537510305028854,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0172606468316755,
+              "precision": {
+                "deployment_0_1pct": 0.04347206279998078,
+                "deployment_1pct": 0.3144154631639232,
+                "development_prevalence": 0.8812394199827089,
+                "sealed_validation_scenario": 0.508162093556329
+              },
+              "recall": 0.7836734693877551,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9571029298793544
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": false,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 0.0015930560184642673,
+        "batch_rows": 256,
+        "batch_rows_per_second": 160697.4249698942,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 894.0638178723971,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 0.0011184883897658437
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.007631835012167126,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.3123234751232413,
+      "mean_recall_at_0_1pct": 0.24076388097138293,
+      "mean_recall_at_1pct": 0.2618452222602263,
+      "model": "hist_gradient_boosting",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": true,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.07327684609378574,
+            "expected_calibration_error_10_equal_width_bins": 0.09055501738195992,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "xgboost",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 4.532372470369615e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9995983242988586
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0009744600811294672,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00043942977524459435,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9919037222862244
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.0009744600811294672,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00043942977524459435,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9919037222862244
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.0009744600811294672,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00043942977524459435,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9919037222862244
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.029944842534873582,
+            "expected_calibration_error_10_equal_width_bins": 0.04297595899268096,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "xgboost",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 0.0001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 3.008550299952465e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9994751811027527
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.00098,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0008664624863863099,
+              "precision": {
+                "deployment_0_1pct": 0.0005375476324216472,
+                "deployment_1pct": 0.005397965530881902,
+                "development_prevalence": 0.08072446728986077,
+                "sealed_validation_scenario": 0.012079257874238289
+              },
+              "recall": 0.0004655493482309125,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.985798180103302
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00336,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0030326187023520844,
+              "precision": {
+                "deployment_0_1pct": 0.00015364403139569383,
+                "deployment_1pct": 0.0015482454198302506,
+                "development_prevalence": 0.024475392831406935,
+                "sealed_validation_scenario": 0.0034812529296845886
+              },
+              "recall": 0.0004655493482309125,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9736947417259216
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.00602,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.047619047619047616,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.001557632398753894,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.005024279000920616,
+              "precision": {
+                "deployment_0_1pct": 0.00018547096257635052,
+                "deployment_1pct": 0.001868420279563648,
+                "development_prevalence": 0.02939727040575366,
+                "sealed_validation_scenario": 0.00419948955947259
+              },
+              "recall": 0.000931098696461825,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9621096253395081
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.04598576275906779,
+            "expected_calibration_error_10_equal_width_bins": 0.06265651106468013,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "xgboost",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 6.976257470409042e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6649491525423729,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.27507557021159657,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00025448389559521573,
+              "precision": {
+                "deployment_0_1pct": 0.6781214829677643,
+                "deployment_1pct": 0.9550746456749053,
+                "development_prevalence": 0.997101223569962,
+                "sealed_validation_scenario": 0.9795476887200734
+              },
+              "recall": 0.5356009070294785,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9965670108795166
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0005813547892007534,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.7742372881355932,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.46688650728222036,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.002566967990351741,
+              "precision": {
+                "deployment_0_1pct": 0.20764249213529712,
+                "deployment_1pct": 0.7256055848220945,
+                "development_prevalence": 0.9771617723935582,
+                "sealed_validation_scenario": 0.8562698388395771
+              },
+              "recall": 0.6720181405895692,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9868366718292236
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004115991907541334,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8008135593220339,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6276449574058808,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.00957080737782007,
+              "precision": {
+                "deployment_0_1pct": 0.07209339933490166,
+                "deployment_1pct": 0.439464986397246,
+                "development_prevalence": 0.9269288186572592,
+                "sealed_validation_scenario": 0.6385033582096854
+              },
+              "recall": 0.7428571428571429,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9765289425849915
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.0077436457921540355,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.8210169491525424,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.6600714482000549,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.016629969351287358,
+              "precision": {
+                "deployment_0_1pct": 0.0441344389484218,
+                "deployment_1pct": 0.31783440201278784,
+                "development_prevalence": 0.882884570557666,
+                "sealed_validation_scenario": 0.5121141046136389
+              },
+              "recall": 0.7670748299319727,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9574001431465149
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": false,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 0.0003109150566160679,
+        "batch_rows": 256,
+        "batch_rows_per_second": 823376.0139706598,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 7091.662936291466,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 0.00014101064996793866
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.0073645593758175235,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.30409394698780656,
+      "mean_recall_at_0_1pct": 0.2241612299792667,
+      "mean_recall_at_1pct": 0.2560019762094782,
+      "model": "xgboost",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": true,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.09554009535307459,
+            "expected_calibration_error_10_equal_width_bins": 0.13924774055603018,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "extra_trees",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 4.532372470369615e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 5.16976206170111e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9809733513212565
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0004758991093888096,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0011244232484199914,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9278420143884678
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.003082013279851338,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0024039393586910165,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9268219676103229
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.003082013279851338,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0024039393586910165,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9268219676103229
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.03206680420725897,
+            "expected_calibration_error_10_equal_width_bins": 0.05801554814629315,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "extra_trees",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 6e-05,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0002767866275956268,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.97351973950988
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0005,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0006438297641898275,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9169653465023806
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00458,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.001557632398753894,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.003959252194737444,
+              "precision": {
+                "deployment_0_1pct": 0.00011768902201316388,
+                "deployment_1pct": 0.0011863199781508061,
+                "development_prevalence": 0.018855116856212044,
+                "sealed_validation_scenario": 0.0026686659315034366
+              },
+              "recall": 0.0004655493482309125,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9157084688616547
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.00458,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.001557632398753894,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.003959252194737444,
+              "precision": {
+                "deployment_0_1pct": 0.00011768902201316388,
+                "deployment_1pct": 0.0011863199781508061,
+                "development_prevalence": 0.018855116856212044,
+                "sealed_validation_scenario": 0.0026686659315034366
+              },
+              "recall": 0.0004655493482309125,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9157084688616547
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.058148196172673805,
+            "expected_calibration_error_10_equal_width_bins": 0.08370431086280909,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "extra_trees",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.301676627212055e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.018169491525423728,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.2646331409727947,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0009736775135816949,
+              "precision": {
+                "deployment_0_1pct": 0.09280047806559574,
+                "deployment_1pct": 0.5079304133567831,
+                "development_prevalence": 0.9435077276406046,
+                "sealed_validation_scenario": 0.6992927272758429
+              },
+              "recall": 0.09950113378684808,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9743970054707545
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0005581005976327233,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.027254237288135592,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5270678757900522,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0016264840283694221,
+              "precision": {
+                "deployment_0_1pct": 0.10577518309997477,
+                "deployment_1pct": 0.5441332573754433,
+                "development_prevalence": 0.9507700484739277,
+                "sealed_validation_scenario": 0.7289301717695057
+              },
+              "recall": 0.19219954648526077,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.913436843948434
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.002650977838755436,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.027254237288135592,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5270678757900522,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.006251452217882473,
+              "precision": {
+                "deployment_0_1pct": 0.02985670257642768,
+                "deployment_1pct": 0.23696354375096287,
+                "development_prevalence": 0.8340181722068789,
+                "sealed_validation_scenario": 0.4116395555225572
+              },
+              "recall": 0.19219954648526077,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9128261646634848
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.002650977838755436,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.027254237288135592,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.5270678757900522,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.006251452217882473,
+              "precision": {
+                "deployment_0_1pct": 0.02985670257642768,
+                "deployment_1pct": 0.23696354375096287,
+                "development_prevalence": 0.8340181722068789,
+                "sealed_validation_scenario": 0.4116395555225572
+              },
+              "recall": 0.19219954648526077,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9128261646634848
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": false,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 0.011350706103257835,
+        "batch_rows": 256,
+        "batch_rows_per_second": 22553.662976660446,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 84.98550863511922,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 0.011766711949603633
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.0042048812571036445,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.2842910963543636,
+      "mean_recall_at_0_1pct": 0.06406651549508692,
+      "mean_recall_at_1pct": 0.0642216986111639,
+      "model": "extra_trees",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": true,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    },
+    {
+      "eligible": true,
+      "folds": {
+        "friday_pre_holdout": {
+          "calibration": {
+            "brier_score": 0.2024307261646907,
+            "expected_calibration_error_10_equal_width_bins": 0.2584092559356515,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.07815241915266984,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 47868,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "logistic_regression",
+          "name": "friday_pre_holdout",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.06474494073923e-05,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 2.584881030850555e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9999996466776606
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.0009971219434813153,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0003748077494733305,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9999725091576617
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004985609717406576,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0027270494875473355,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9992311262919126
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.009993881297165,
+              "category_recall": {
+                "Bot": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 122
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.005854755534876507,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9954012202227865
+            }
+          },
+          "test_attacks": 122,
+          "test_rows": 77495
+        },
+        "thursday_web": {
+          "calibration": {
+            "brier_score": 0.14628487247124625,
+            "expected_calibration_error_10_equal_width_bins": 0.19623121708203511,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.11652972877462674,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 56595,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "logistic_regression",
+          "name": "thursday_web",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 0.0001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 7.220520719885916e-05,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.99999964987735
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.001,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0010590097055832677,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9998027382256426
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.00498,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0036343287623425776,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9968545281073186
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.01,
+              "category_recall": {
+                "Web Attack - Brute Force": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 1485
+                },
+                "Web Attack - Sql Injection": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 21
+                },
+                "Web Attack - XSS": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 642
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.006967802494689908,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9919250312344009
+            }
+          },
+          "test_attacks": 2148,
+          "test_rows": 168341
+        },
+        "wednesday_late": {
+          "calibration": {
+            "brier_score": 0.15960236337829412,
+            "expected_calibration_error_10_equal_width_bins": 0.17605425936552915,
+            "matched_within_0_02": false,
+            "metric": "expected calibration error, 10 equal-width bins on [0, 1], calibration fold only",
+            "prevalence": 0.1091707579806517,
+            "reason": "achieved_mix_outside_tolerance",
+            "rows": 48273,
+            "target_prevalence": 0.1404758341905367
+          },
+          "model": "logistic_regression",
+          "name": "wednesday_late",
+          "operating_points": {
+            "0.01pct": {
+              "calibration_false_positive_rate": 9.301676627212055e-05,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0004536452051914715,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.0001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9999995475071308
+            },
+            "0.1pct": {
+              "calibration_false_positive_rate": 0.000999930237425296,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.0029763551267440445,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.001,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9998427286903694
+            },
+            "0.5pct": {
+              "calibration_false_positive_rate": 0.004999651187126479,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.015158388563715023,
+              "precision": {
+                "deployment_0_1pct": 0.0,
+                "deployment_1pct": 0.0,
+                "development_prevalence": 0.0,
+                "sealed_validation_scenario": 0.0
+              },
+              "recall": 0.0,
+              "target_fpr": 0.005,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9966617647286506
+            },
+            "1pct": {
+              "calibration_false_positive_rate": 0.009999302374252958,
+              "category_recall": {
+                "DoS GoldenEye": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.0,
+                  "rows": 7375
+                },
+                "DoS Hulk": {
+                  "at_least_minimum_rows": true,
+                  "recall": 0.006870019236053861,
+                  "rows": 3639
+                },
+                "Heartbleed": {
+                  "at_least_minimum_rows": false,
+                  "recall": 0.0,
+                  "rows": 11
+                }
+              },
+              "estimable": true,
+              "false_positive_rate": 0.02565861538631762,
+              "precision": {
+                "deployment_0_1pct": 8.845538723051417e-05,
+                "deployment_1pct": 0.0008918780764114487,
+                "development_prevalence": 0.014237832139941169,
+                "sealed_validation_scenario": 0.0020070484589411993
+              },
+              "recall": 0.0022675736961451248,
+              "target_fpr": 0.01,
+              "test_rows_consulted_for_threshold": false,
+              "threshold": 0.9908214564651374
+            }
+          },
+          "test_attacks": 11025,
+          "test_rows": 101404
+        }
+      },
+      "includes_destination_port": false,
+      "ineligible_reason": null,
+      "latency": {
+        "batch_predict_proba_seconds": 8.126907050609589e-05,
+        "batch_rows": 256,
+        "batch_rows_per_second": 3150029.8749054573,
+        "runtime_path": "ContractScorer.predict_statistics",
+        "single_row_per_second": 10537.224540408828,
+        "single_row_repeats": 100,
+        "single_row_seconds_mean": 9.490165044553578e-05
+      },
+      "mean_false_positive_rate_at_1pct_target": 0.01282705780529468,
+      "mean_precision_at_development_prevalence_at_1pct_target": 0.004745944046647056,
+      "mean_recall_at_0_1pct": 0.0,
+      "mean_recall_at_1pct": 0.0007558578987150416,
+      "model": "logistic_regression",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard": {
+        "checks": {
+          "false_positive_rate_at_most_0.01": false,
+          "precision_at_least_0.90_at_development_prevalence": false,
+          "recall_at_least_0.95": false
+        },
+        "met": false,
+        "production_ready": false
+      }
+    }
+  ],
+  "population": {
+    "development_prevalence": 0.1404758341905367,
+    "files_opened": [
+      "Monday-WorkingHours.pcap_ISCX.csv",
+      "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "Wednesday-workingHours.pcap_ISCX.csv",
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "Friday-WorkingHours-Morning.pcap_ISCX.csv"
+    ],
+    "missing_value_policy": "reject_row",
+    "nonfinite_replaced": 0,
+    "prevalence_match_tolerance": 0.02,
+    "reject_reasons": {
+      "Flow Duration is missing or invalid": 68
+    },
+    "rows_kept": 1911254,
+    "rows_rejected": 68,
+    "sealed_rows_skipped": 6000
+  },
+  "production_ready": false,
+  "ranked_eligible": [
+    {
+      "includes_destination_port": true,
+      "mean_recall_at_0_1pct": 0.26909537744334233,
+      "mean_recall_at_1pct": 0.3747703501015552,
+      "model": "xgboost",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": true,
+      "mean_recall_at_0_1pct": 0.15568020876879615,
+      "mean_recall_at_1pct": 0.372077046833631,
+      "model": "hist_gradient_boosting",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": true,
+      "mean_recall_at_0_1pct": 0.07057462090981644,
+      "mean_recall_at_1pct": 0.26265107656967196,
+      "model": "extra_trees",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": false,
+      "mean_recall_at_0_1pct": 0.24076388097138293,
+      "mean_recall_at_1pct": 0.2618452222602263,
+      "model": "hist_gradient_boosting",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": false,
+      "mean_recall_at_0_1pct": 0.2241612299792667,
+      "mean_recall_at_1pct": 0.2560019762094782,
+      "model": "xgboost",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": false,
+      "mean_recall_at_0_1pct": 0.06406651549508692,
+      "mean_recall_at_1pct": 0.0642216986111639,
+      "model": "extra_trees",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": true,
+      "mean_recall_at_0_1pct": 0.0,
+      "mean_recall_at_1pct": 0.013786848072562358,
+      "model": "logistic_regression",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "scorecard_met": false
+    },
+    {
+      "includes_destination_port": false,
+      "mean_recall_at_0_1pct": 0.0,
+      "mean_recall_at_1pct": 0.0007558578987150416,
+      "model": "logistic_regression",
+      "production_ready": false,
+      "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+      "scorecard_met": false
+    }
+  ],
+  "raw_dir_label": "local-cicids2017-ml-csv",
+  "research_references_not_refit": {
+    "cited_development_prevalence": 0.14047,
+    "friday_bot_fold_recall": 0.0,
+    "ineligible": [
+      {
+        "model": "cicflowmeter_78",
+        "reason": "features are absent from the live contract"
+      },
+      {
+        "model": "historical_seven_feature",
+        "reason": "entropy is stored under a name the legacy extractor fills with histogram Shannon entropy, duration and inter-arrival are log1p of microseconds, and legacy predict does not copy dst_port"
+      }
+    ],
+    "live_path": "ineligible; 78-column fields and the aliased entropy name are not the contract",
+    "mean_recall_at_1pct_then_0_1pct": {
+      "extra_trees_78": [
+        0.326,
+        0.201
+      ],
+      "hist_gradient_boosting_78": [
+        0.665,
+        0.647
+      ],
+      "hist_gradient_boosting_seven_feature": [
+        0.365,
+        0.172
+      ],
+      "xgboost_78": [
+        0.656,
+        0.651
+      ]
+    },
+    "source": "HGB7_COMPARISON.json development ranking; not refit by this script"
+  },
+  "schema_version": "sentinel.contract.deployable_comparison.v1",
+  "sealed_rows_read": false,
+  "winner": {
+    "artifact": "models/contract-runtime.joblib",
+    "includes_destination_port": true,
+    "model": "xgboost",
+    "production_ready": false,
+    "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+    "scorecard_met": false
+  }
+}

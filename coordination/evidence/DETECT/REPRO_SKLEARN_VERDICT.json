@@ -1,0 +1,11 @@
+{
+  "both_within_tolerance_of_historical": true,
+  "files": [
+    "REPRO_SKLEARN_1_10_0.json",
+    "REPRO_SKLEARN_1_9_1.json"
+  ],
+  "historical_files_rewritten": false,
+  "historical_table_sha256": "9d0ee44b8d8d93d0cd61850dba028ef9accc2d615db4970ab217b35c4b0f4209",
+  "historical_validation_sha256": "0d4ce12f8de1bfca4dd403c3b7c0f8386f5dd39ecd1121a546d3de6fba194a0d",
+  "schema_version": "sentinel.cicids2017.repro_sklearn_verdict.v1"
+}

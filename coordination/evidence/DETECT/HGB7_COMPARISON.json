@@ -1,0 +1,823 @@
+{
+  "categories": {
+    "development_counts": {
+      "BENIGN": 1642837,
+      "Bot": 122,
+      "DoS GoldenEye": 10198,
+      "DoS Hulk": 230876,
+      "DoS Slowhttptest": 5499,
+      "DoS slowloris": 5796,
+      "FTP-Patator": 7938,
+      "Heartbleed": 11,
+      "SSH-Patator": 5897,
+      "Web Attack - Brute Force": 1485,
+      "Web Attack - Sql Injection": 21,
+      "Web Attack - XSS": 642
+    },
+    "observed_attack_categories": [
+      "Bot",
+      "DoS GoldenEye",
+      "DoS Hulk",
+      "DoS Slowhttptest",
+      "DoS slowloris",
+      "FTP-Patator",
+      "Heartbleed",
+      "SSH-Patator",
+      "Web Attack - Brute Force",
+      "Web Attack - Sql Injection",
+      "Web Attack - XSS"
+    ],
+    "refused": [
+      {
+        "category": "DDoS",
+        "reason": "The entire Friday afternoon DDoS capture is inside the sealed time holdout."
+      },
+      {
+        "category": "PortScan",
+        "reason": "Friday-WorkingHours-Afternoon-PortScan is an environment holdout. No DATA_SPEC authorizes it as development data."
+      },
+      {
+        "category": "Infiltration",
+        "reason": "Thursday-WorkingHours-Afternoon-Infilteration is an environment holdout. No DATA_SPEC authorizes it as development data."
+      }
+    ],
+    "too_few_in_development_population": [
+      {
+        "category": "Heartbleed",
+        "reason": "fewer than 20 development rows",
+        "rows": 11
+      }
+    ]
+  },
+  "demotions": [
+    {
+      "missing_live_field_count": 78,
+      "missing_live_fields_sample": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min"
+      ],
+      "model": "hgb7",
+      "pipeline_deployable": false,
+      "reasons": [
+        "not_reproducible_by_the_live_feature_extractor",
+        "csv_feature_recipe_differs_from_extract_flow_features",
+        "entropy_uses_packet_length_variance_absent_from_the_extractor",
+        "dst_port_is_not_copied_into_features_by_predict",
+        "destination_port_ablation_drop",
+        "destination_port_permutation_drop",
+        "held_out_port_bucket_does_not_generalize"
+      ]
+    },
+    {
+      "missing_live_field_count": 78,
+      "missing_live_fields_sample": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min"
+      ],
+      "model": "hgb_full",
+      "pipeline_deployable": false,
+      "reasons": [
+        "not_reproducible_by_the_live_feature_extractor",
+        "csv_feature_recipe_differs_from_extract_flow_features",
+        "uses_cicflowmeter_columns_the_extractor_does_not_emit",
+        "destination_port_permutation_drop",
+        "held_out_port_bucket_does_not_generalize",
+        "does_not_meet_1pct_fpr_on_every_ranking_fold"
+      ]
+    },
+    {
+      "missing_live_field_count": 78,
+      "missing_live_fields_sample": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min"
+      ],
+      "model": "xgboost",
+      "pipeline_deployable": false,
+      "reasons": [
+        "not_reproducible_by_the_live_feature_extractor",
+        "csv_feature_recipe_differs_from_extract_flow_features",
+        "uses_cicflowmeter_columns_the_extractor_does_not_emit",
+        "held_out_port_bucket_does_not_generalize",
+        "does_not_meet_1pct_fpr_on_every_ranking_fold"
+      ]
+    },
+    {
+      "missing_live_field_count": 78,
+      "missing_live_fields_sample": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min"
+      ],
+      "model": "extra_trees",
+      "pipeline_deployable": false,
+      "reasons": [
+        "not_reproducible_by_the_live_feature_extractor",
+        "csv_feature_recipe_differs_from_extract_flow_features",
+        "uses_cicflowmeter_columns_the_extractor_does_not_emit",
+        "destination_port_permutation_drop",
+        "held_out_port_bucket_does_not_generalize",
+        "does_not_meet_1pct_fpr_on_every_ranking_fold"
+      ]
+    }
+  ],
+  "deployable_models": [],
+  "holdout_scored": false,
+  "pipeline_gap": {
+    "csv_entropy_uses_packet_length_variance": true,
+    "csv_seven_features_are_log1p_except_port_and_entropy": true,
+    "dst_port_is_an_event_field": true,
+    "live_entropy_is_histogram_shannon": true,
+    "live_extractor_emits_dst_port": false,
+    "missing_from_live_extractor": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Fwd Header Length [2]",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "packet_length_variance_emitted_by_extractor": false,
+    "predict_copies_dst_port_into_features": false
+  },
+  "rare_attack_ports_descriptive_only": [],
+  "research_order_by_recall_at_1pct_then_0_1pct": [
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.4284355629822651,
+            "deployment_1pct": 0.6126146777907424,
+            "development_population": 0.662779061073901,
+            "sealed_validation_scenario": 0.6404974663762047
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.955827664399093,
+            "mean": 0.3952696808083879,
+            "min": 0.0,
+            "std": 0.4988905674445554
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.22482802880360309,
+            "deployment_1pct": 0.5505290695258145,
+            "development_population": 0.6578751015388765,
+            "sealed_validation_scenario": 0.6088738673600416
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9926530612244898,
+            "mean": 0.6468371780742093,
+            "min": 0.0,
+            "std": 0.5606249994317475
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.09000730614554996,
+            "deployment_1pct": 0.4074651736858332,
+            "development_population": 0.6414121600450616,
+            "sealed_validation_scenario": 0.5197951624791637
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9990022675736961,
+            "mean": 0.6627648775214617,
+            "min": 0.0,
+            "std": 0.5739917531716562
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.06513084417807845,
+            "deployment_1pct": 0.34667119807483066,
+            "development_population": 0.6303936818878467,
+            "sealed_validation_scenario": 0.47238488450616845
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9992743764172336,
+            "mean": 0.6648729609783082,
+            "min": 0.0,
+            "std": 0.5758002272050646
+          }
+        }
+      },
+      "model": "hgb_full"
+    },
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.44539272980374095,
+            "deployment_1pct": 0.6290462472587238,
+            "development_population": 0.6641393410316748,
+            "sealed_validation_scenario": 0.6491401049450408
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.970249433106576,
+            "mean": 0.42040592525029874,
+            "min": 0.0,
+            "std": 0.49790717654404987
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.24557316591825962,
+            "deployment_1pct": 0.5649038921608623,
+            "development_population": 0.6592060062000967,
+            "sealed_validation_scenario": 0.6168888759769874
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9982766439909297,
+            "mean": 0.6505739030559462,
+            "min": 0.0,
+            "std": 0.5638592644604016
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.06576751750110736,
+            "deployment_1pct": 0.3488993358579344,
+            "development_population": 0.630941453228088,
+            "sealed_validation_scenario": 0.47438618519264814
+          },
+          "recall": {
+            "folds": 3,
+            "max": 1.0,
+            "mean": 0.6556486654252017,
+            "min": 0.0,
+            "std": 0.5680488721456448
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.051299831031884624,
+            "deployment_1pct": 0.29841874865675466,
+            "development_population": 0.6172534474480227,
+            "sealed_validation_scenario": 0.4276889547676981
+          },
+          "recall": {
+            "folds": 3,
+            "max": 1.0,
+            "mean": 0.6558038485412787,
+            "min": 0.0,
+            "std": 0.5681764846073983
+          }
+        }
+      },
+      "model": "xgboost"
+    },
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.2754774889636856,
+            "deployment_1pct": 0.3361266823519112,
+            "development_population": 0.4419682906049589,
+            "sealed_validation_scenario": 0.3513617562032474
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.5155555555555555,
+            "mean": 0.17200703496792882,
+            "min": 0.0,
+            "std": 0.2975218373204044
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.2752759167413184,
+            "deployment_1pct": 0.33418780646489304,
+            "development_population": 0.42592075126310647,
+            "sealed_validation_scenario": 0.3472676424838646
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.5155555555555555,
+            "mean": 0.17231740120008276,
+            "min": 0.0,
+            "std": 0.2972537814905871
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": true,
+          "precision_mean": {
+            "deployment_0_1pct": 0.07434975993874395,
+            "deployment_1pct": 0.30388393909013295,
+            "development_population": 0.5913359670684767,
+            "sealed_validation_scenario": 0.40159935563631627
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9636281179138322,
+            "mean": 0.35829813738034005,
+            "min": 0.0,
+            "std": 0.5271748628844809
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": true,
+          "precision_mean": {
+            "deployment_0_1pct": 0.049722084716677106,
+            "deployment_1pct": 0.2575985996141056,
+            "development_population": 0.5779360656841309,
+            "sealed_validation_scenario": 0.36430650189459995
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9792290249433107,
+            "mean": 0.36520545400034626,
+            "min": 0.0,
+            "std": 0.5349347738855734
+          }
+        }
+      },
+      "model": "hgb7"
+    },
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.33375489008649045,
+            "deployment_1pct": 0.3375388731054208,
+            "development_population": 0.3904396430325534,
+            "sealed_validation_scenario": 0.34266046055044935
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.10612244897959183,
+            "mean": 0.03816744574924942,
+            "min": 0.0,
+            "std": 0.05899972440506466
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.2814718731984986,
+            "deployment_1pct": 0.330879526722692,
+            "development_population": 0.38265421507934055,
+            "sealed_validation_scenario": 0.3385710372266111
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.5950113378684807,
+            "mean": 0.20113040871221236,
+            "min": 0.0,
+            "std": 0.3411366227724615
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.059993868293637974,
+            "deployment_1pct": 0.23187986612385827,
+            "development_population": 0.3620222901876912,
+            "sealed_validation_scenario": 0.28326563297609836
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.8590476190476191,
+            "mean": 0.28976323490289974,
+            "min": 0.0,
+            "std": 0.4930413345784981
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.011606086698532143,
+            "deployment_1pct": 0.09316430015712883,
+            "development_population": 0.3971722800201916,
+            "sealed_validation_scenario": 0.16501971110833133
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9115646258503401,
+            "mean": 0.3255805115342226,
+            "min": 0.0,
+            "std": 0.5085224125166568
+          }
+        }
+      },
+      "model": "extra_trees"
+    }
+  ],
+  "schema_version": "sentinel.cicids2017.hgb7_comparison.v1",
+  "scorecard_gates_met": false,
+  "seven_feature_source": "packet_count and total_bytes are sums of the forward and backward CSV columns, then log1p. duration, size_mean, and inter_arrival_mean are log1p of Flow Duration, Packet Length Mean, and Flow IAT Mean. dst_port is Destination Port. entropy is the Gaussian differential entropy of Packet Length Variance.",
+  "seven_features": [
+    "packet_count",
+    "total_bytes",
+    "duration",
+    "dst_port",
+    "entropy",
+    "size_mean",
+    "inter_arrival_mean"
+  ],
+  "summary": [
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.2754774889636856,
+            "deployment_1pct": 0.3361266823519112,
+            "development_population": 0.4419682906049589,
+            "sealed_validation_scenario": 0.3513617562032474
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.5155555555555555,
+            "mean": 0.17200703496792882,
+            "min": 0.0,
+            "std": 0.2975218373204044
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.2752759167413184,
+            "deployment_1pct": 0.33418780646489304,
+            "development_population": 0.42592075126310647,
+            "sealed_validation_scenario": 0.3472676424838646
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.5155555555555555,
+            "mean": 0.17231740120008276,
+            "min": 0.0,
+            "std": 0.2972537814905871
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": true,
+          "precision_mean": {
+            "deployment_0_1pct": 0.07434975993874395,
+            "deployment_1pct": 0.30388393909013295,
+            "development_population": 0.5913359670684767,
+            "sealed_validation_scenario": 0.40159935563631627
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9636281179138322,
+            "mean": 0.35829813738034005,
+            "min": 0.0,
+            "std": 0.5271748628844809
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": true,
+          "precision_mean": {
+            "deployment_0_1pct": 0.049722084716677106,
+            "deployment_1pct": 0.2575985996141056,
+            "development_population": 0.5779360656841309,
+            "sealed_validation_scenario": 0.36430650189459995
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9792290249433107,
+            "mean": 0.36520545400034626,
+            "min": 0.0,
+            "std": 0.5349347738855734
+          }
+        }
+      },
+      "model": "hgb7"
+    },
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.4284355629822651,
+            "deployment_1pct": 0.6126146777907424,
+            "development_population": 0.662779061073901,
+            "sealed_validation_scenario": 0.6404974663762047
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.955827664399093,
+            "mean": 0.3952696808083879,
+            "min": 0.0,
+            "std": 0.4988905674445554
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.22482802880360309,
+            "deployment_1pct": 0.5505290695258145,
+            "development_population": 0.6578751015388765,
+            "sealed_validation_scenario": 0.6088738673600416
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9926530612244898,
+            "mean": 0.6468371780742093,
+            "min": 0.0,
+            "std": 0.5606249994317475
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.09000730614554996,
+            "deployment_1pct": 0.4074651736858332,
+            "development_population": 0.6414121600450616,
+            "sealed_validation_scenario": 0.5197951624791637
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9990022675736961,
+            "mean": 0.6627648775214617,
+            "min": 0.0,
+            "std": 0.5739917531716562
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.06513084417807845,
+            "deployment_1pct": 0.34667119807483066,
+            "development_population": 0.6303936818878467,
+            "sealed_validation_scenario": 0.47238488450616845
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9992743764172336,
+            "mean": 0.6648729609783082,
+            "min": 0.0,
+            "std": 0.5758002272050646
+          }
+        }
+      },
+      "model": "hgb_full"
+    },
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.44539272980374095,
+            "deployment_1pct": 0.6290462472587238,
+            "development_population": 0.6641393410316748,
+            "sealed_validation_scenario": 0.6491401049450408
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.970249433106576,
+            "mean": 0.42040592525029874,
+            "min": 0.0,
+            "std": 0.49790717654404987
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.24557316591825962,
+            "deployment_1pct": 0.5649038921608623,
+            "development_population": 0.6592060062000967,
+            "sealed_validation_scenario": 0.6168888759769874
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9982766439909297,
+            "mean": 0.6505739030559462,
+            "min": 0.0,
+            "std": 0.5638592644604016
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.06576751750110736,
+            "deployment_1pct": 0.3488993358579344,
+            "development_population": 0.630941453228088,
+            "sealed_validation_scenario": 0.47438618519264814
+          },
+          "recall": {
+            "folds": 3,
+            "max": 1.0,
+            "mean": 0.6556486654252017,
+            "min": 0.0,
+            "std": 0.5680488721456448
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.051299831031884624,
+            "deployment_1pct": 0.29841874865675466,
+            "development_population": 0.6172534474480227,
+            "sealed_validation_scenario": 0.4276889547676981
+          },
+          "recall": {
+            "folds": 3,
+            "max": 1.0,
+            "mean": 0.6558038485412787,
+            "min": 0.0,
+            "std": 0.5681764846073983
+          }
+        }
+      },
+      "model": "xgboost"
+    },
+    {
+      "fpr": {
+        "0.01pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.33375489008649045,
+            "deployment_1pct": 0.3375388731054208,
+            "development_population": 0.3904396430325534,
+            "sealed_validation_scenario": 0.34266046055044935
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.10612244897959183,
+            "mean": 0.03816744574924942,
+            "min": 0.0,
+            "std": 0.05899972440506466
+          }
+        },
+        "0.1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.2814718731984986,
+            "deployment_1pct": 0.330879526722692,
+            "development_population": 0.38265421507934055,
+            "sealed_validation_scenario": 0.3385710372266111
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.5950113378684807,
+            "mean": 0.20113040871221236,
+            "min": 0.0,
+            "std": 0.3411366227724615
+          }
+        },
+        "0.5pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.059993868293637974,
+            "deployment_1pct": 0.23187986612385827,
+            "development_population": 0.3620222901876912,
+            "sealed_validation_scenario": 0.28326563297609836
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.8590476190476191,
+            "mean": 0.28976323490289974,
+            "min": 0.0,
+            "std": 0.4930413345784981
+          }
+        },
+        "1pct": {
+          "meets_target_on_every_ranking_fold": false,
+          "precision_mean": {
+            "deployment_0_1pct": 0.011606086698532143,
+            "deployment_1pct": 0.09316430015712883,
+            "development_population": 0.3971722800201916,
+            "sealed_validation_scenario": 0.16501971110833133
+          },
+          "recall": {
+            "folds": 3,
+            "max": 0.9115646258503401,
+            "mean": 0.3255805115342226,
+            "min": 0.0,
+            "std": 0.5085224125166568
+          }
+        }
+      },
+      "model": "extra_trees"
+    }
+  ],
+  "tgn_retrained": false
+}

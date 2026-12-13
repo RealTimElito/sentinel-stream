@@ -17,3 +17,9 @@ flake8==7.5.0
 # redis matches requirements.txt. psycopg matches requirements-durable.txt.
 redis>=5.0.0
 psycopg[binary]==3.2.9
+# Tabular baselines. Collection imports these before any test body runs.
+# xgboost matches the floor in requirements.txt.
+# scikit-learn 1.10.0 requires Python >=3.12. CI is Python 3.11, so pin
+# 1.9.1 (newest 1.9.x; Requires-Python >=3.11). LogisticRegression there takes C.
+scikit-learn==1.9.1
+xgboost>=2.0.0

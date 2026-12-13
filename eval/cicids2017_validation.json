@@ -1,0 +1,594 @@
+{
+  "capture_live": false,
+  "checkpoint": {
+    "contains_raw_flows": false,
+    "file_name": "cicids2017_validation.pt",
+    "file_sha256": "4f93b013b23c83310b5d3a556e330794e3a9b6aa203e768a7bd914d062218cb1",
+    "gitignored": true,
+    "state_dict_sha256": "73df8e857e5a9847f39be006e50def4f94424817bd1f17417e5ebfeebb188be9"
+  },
+  "dataset_files": [
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 77123859,
+      "data_rows": 225745,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 97718,
+        "DDoS": 128027
+      },
+      "name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 68,
+      "protocol_column_present": false,
+      "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 76906168,
+      "data_rows": 286467,
+      "endpoint_columns_present": false,
+      "environment_holdout": true,
+      "labels": {
+        "BENIGN": 127537,
+        "PortScan": 158930
+      },
+      "name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 742,
+      "protocol_column_present": false,
+      "sha256": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 58316725,
+      "data_rows": 191033,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 189067,
+        "Bot": 1966
+      },
+      "name": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 244,
+      "protocol_column_present": false,
+      "sha256": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 176927918,
+      "data_rows": 529918,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 529918
+      },
+      "name": "Monday-WorkingHours.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 874,
+      "protocol_column_present": false,
+      "sha256": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 83102436,
+      "data_rows": 288602,
+      "endpoint_columns_present": false,
+      "environment_holdout": true,
+      "labels": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      },
+      "name": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 414,
+      "protocol_column_present": false,
+      "sha256": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 52023263,
+      "data_rows": 170366,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 168186,
+        "Web Attack - Brute Force": 1507,
+        "Web Attack - Sql Injection": 21,
+        "Web Attack - XSS": 652
+      },
+      "name": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 270,
+      "protocol_column_present": false,
+      "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 135078995,
+      "data_rows": 445909,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 432074,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "name": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 528,
+      "protocol_column_present": false,
+      "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+      "timestamp_column_present": false
+    },
+    {
+      "bad_column_counts": 0,
+      "blank_labels": 0,
+      "bytes": 225166395,
+      "data_rows": 692703,
+      "endpoint_columns_present": false,
+      "environment_holdout": false,
+      "labels": {
+        "BENIGN": 440031,
+        "DoS GoldenEye": 10293,
+        "DoS Hulk": 231073,
+        "DoS Slowhttptest": 5499,
+        "DoS slowloris": 5796,
+        "Heartbleed": 11
+      },
+      "name": "Wednesday-workingHours.pcap_ISCX.csv",
+      "nonfinite_numeric_cells": 2594,
+      "protocol_column_present": false,
+      "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+      "timestamp_column_present": false
+    }
+  ],
+  "download_executed": false,
+  "endpoint_columns_present": false,
+  "feature_map_version": "cicids2017.flow-export.v2",
+  "final_holdout_evaluated": false,
+  "holdout_scored": false,
+  "limitations": [
+    "metrics_are_validation_not_final_holdout",
+    "decision_threshold_is_frozen_on_a_training_period_calibration_slice",
+    "validation_rows_are_not_used_to_choose_the_threshold",
+    "fit_sample_is_class_capped_inside_the_pre_validation_training_period",
+    "calibration_and_validation_samples_are_systematic_and_prevalence_preserving",
+    "export_has_no_timestamp_ip_protocol_or_source_port",
+    "those_fields_are_not_invented_as_measured_features",
+    "time_axis_is_capture_calendar_then_file_row_order",
+    "calendar_order_key_is_not_a_graph_time_feature",
+    "graphs_do_not_use_the_label_as_a_feature",
+    "each_graph_is_one_flow_and_memory_resets_every_forward",
+    "environment_holdout_files_are_not_opened_by_the_trainer",
+    "time_holdout_rows_are_not_scored",
+    "one_validation_report_after_the_protocol_fix",
+    "not_a_release_measurement"
+  ],
+  "measurement": {
+    "audit": [
+      {
+        "result": "passed",
+        "sequence": 1,
+        "step": "leakage_check"
+      },
+      {
+        "sequence": 2,
+        "step": "split"
+      },
+      {
+        "held_out_environment_count": 575069,
+        "held_out_time_count": 338352,
+        "opened_for_fit": false,
+        "scored": false,
+        "sequence": 3,
+        "step": "holdout_withheld"
+      },
+      {
+        "calibration_row_count": 2000,
+        "fit_row_count": 2400,
+        "selected_on": "training_period_calibration",
+        "sequence": 4,
+        "step": "carve_calibration"
+      },
+      {
+        "row_count": 2400,
+        "sequence": 5,
+        "step": "fit_normalizer"
+      },
+      {
+        "row_count": 2400,
+        "sequence": 6,
+        "step": "fit_baseline"
+      },
+      {
+        "row_count": 2400,
+        "sequence": 7,
+        "step": "fit_tgn",
+        "validation_loader": false
+      },
+      {
+        "row_count": 2000,
+        "sequence": 8,
+        "step": "score_calibration"
+      },
+      {
+        "row_count": 2000,
+        "sequence": 9,
+        "step": "calibrate_training_period"
+      },
+      {
+        "decision_threshold": 0.11900118279799794,
+        "model": "tgn",
+        "sequence": 10,
+        "step": "freeze_threshold"
+      },
+      {
+        "decision_threshold": 0.13636651998833685,
+        "model": "logistic_flow_baseline",
+        "sequence": 11,
+        "step": "freeze_threshold"
+      },
+      {
+        "row_count": 4000,
+        "sequence": 12,
+        "step": "score_validation"
+      }
+    ],
+    "comparison": {
+      "models": [
+        "tgn",
+        "logistic_flow_baseline"
+      ],
+      "same_split": true,
+      "validation": {
+        "logistic_flow_baseline": {
+          "count": 4000,
+          "decision_threshold": 0.13636651998833685,
+          "false_negative": 47,
+          "false_positive": 314,
+          "false_positive_rate": 0.08028637177192534,
+          "final_holdout": false,
+          "mean_score_labeled_negative": 0.1251006427190032,
+          "mean_score_labeled_positive": 0.13695458910963762,
+          "metrics_split": "validation",
+          "per_category": {
+            "BENIGN": {
+              "labeled_positive": 0,
+              "predicted_positive": 314,
+              "rows": 3911
+            },
+            "Bot": {
+              "labeled_positive": 3,
+              "predicted_positive": 0,
+              "rows": 3
+            },
+            "DoS GoldenEye": {
+              "labeled_positive": 54,
+              "predicted_positive": 10,
+              "rows": 54
+            },
+            "Web Attack - Brute Force": {
+              "labeled_positive": 22,
+              "predicted_positive": 22,
+              "rows": 22
+            },
+            "Web Attack - XSS": {
+              "labeled_positive": 10,
+              "predicted_positive": 10,
+              "rows": 10
+            }
+          },
+          "positive_prevalence": 0.02225,
+          "pr_auc": 0.242914808733212,
+          "pr_auc_defined": true,
+          "precision": 0.11797752808988764,
+          "recall": 0.47191011235955055,
+          "release_gate": "open",
+          "release_measurement": false,
+          "true_negative": 3597,
+          "true_positive": 42
+        },
+        "tgn": {
+          "count": 4000,
+          "decision_threshold": 0.11900118279799794,
+          "false_negative": 46,
+          "false_positive": 1189,
+          "false_positive_rate": 0.3040143185885963,
+          "final_holdout": false,
+          "mean_score_labeled_negative": 0.11900368022350875,
+          "mean_score_labeled_positive": 0.11900079257320184,
+          "metrics_split": "validation",
+          "per_category": {
+            "BENIGN": {
+              "labeled_positive": 0,
+              "predicted_positive": 1189,
+              "rows": 3911
+            },
+            "Bot": {
+              "labeled_positive": 3,
+              "predicted_positive": 1,
+              "rows": 3
+            },
+            "DoS GoldenEye": {
+              "labeled_positive": 54,
+              "predicted_positive": 10,
+              "rows": 54
+            },
+            "Web Attack - Brute Force": {
+              "labeled_positive": 22,
+              "predicted_positive": 22,
+              "rows": 22
+            },
+            "Web Attack - XSS": {
+              "labeled_positive": 10,
+              "predicted_positive": 10,
+              "rows": 10
+            }
+          },
+          "positive_prevalence": 0.02225,
+          "pr_auc": 0.018783497704456635,
+          "pr_auc_defined": true,
+          "precision": 0.0349025974025974,
+          "recall": 0.48314606741573035,
+          "release_gate": "open",
+          "release_measurement": false,
+          "true_negative": 2722,
+          "true_positive": 43
+        }
+      }
+    },
+    "final_holdout_evaluated": false,
+    "frozen_thresholds": {
+      "logistic_flow_baseline": {
+        "config_default_0_5_is_release_approved": false,
+        "decision_threshold": 0.13636651998833685,
+        "held_out_rows_consulted": false,
+        "model": "logistic_flow_baseline",
+        "selected_on": "training_period_calibration",
+        "threshold_approval": "test",
+        "validation_rows_consulted": false
+      },
+      "tgn": {
+        "config_default_0_5_is_release_approved": false,
+        "decision_threshold": 0.11900118279799794,
+        "held_out_rows_consulted": false,
+        "model": "tgn",
+        "selected_on": "training_period_calibration",
+        "threshold_approval": "test",
+        "validation_rows_consulted": false
+      }
+    },
+    "graph_policy": "one_flow_per_graph_memory_reset_each_forward",
+    "graph_time_policy": "calendar_order_key_withheld_from_the_encoder",
+    "graphs_use_label_as_feature": false,
+    "holdout_evaluated": false,
+    "hyperparameters": {
+      "baseline_feature_names": [
+        "packet_count",
+        "total_bytes",
+        "duration",
+        "dst_port",
+        "entropy",
+        "size_mean",
+        "inter_arrival_mean"
+      ],
+      "calibration_fraction": 0.2,
+      "device": "cpu",
+      "epochs": 3,
+      "held_out_captures": [
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+      ],
+      "held_out_environment_count": 575069,
+      "held_out_time_count": 338352,
+      "held_out_time_start": 4000000078426.0,
+      "learning_rate": 0.001,
+      "model_config": {
+        "dropout": 0.1,
+        "edge_dim": 32,
+        "memory_dim": 64,
+        "message_dim": 64,
+        "node_dim": 64,
+        "num_heads": 4,
+        "num_layers": 2,
+        "time_dim": 16
+      },
+      "positive_class_weight": 0.2,
+      "positive_class_weight_source": "fit_rows_inside_training_period",
+      "train_quantile": 0.7,
+      "validation_quantile": 0.85,
+      "weight_decay": 1e-05
+    },
+    "metrics_population": "systematic_sample_of_validation_split",
+    "metrics_split": "validation",
+    "release_metrics_claimed": false,
+    "schema_version": "sentinel.detection_validation.v2",
+    "seed": 7,
+    "seed_not_used_for": [
+      "row_assignment",
+      "systematic_sample",
+      "class_capped_training_sample"
+    ],
+    "split": {
+      "applied_before_fit": true,
+      "calibration": {
+        "count": 2000,
+        "row_ids": []
+      },
+      "fit": {
+        "count": 2400,
+        "row_ids": []
+      },
+      "train": {
+        "count": 4400,
+        "row_ids": []
+      },
+      "validation": {
+        "count": 4000,
+        "row_ids": []
+      }
+    },
+    "threshold_and_metrics_share_validation_rows": false,
+    "threshold_selected_on": "training_period_calibration",
+    "usage": {
+      "calibration_row_count": 2000,
+      "calibration_row_ids": [],
+      "fit_row_count": 2400,
+      "fit_row_ids": [],
+      "held_out_row_count": 913421,
+      "held_out_row_ids": [],
+      "held_out_scored": false,
+      "held_out_used_for_calibration": false,
+      "held_out_used_for_fit": false,
+      "scored_row_count": 4000,
+      "scored_row_ids": []
+    },
+    "validation_labels_used_during_fit": false,
+    "validation_labels_used_for_threshold": false
+  },
+  "metrics_split": "validation",
+  "production_ready": false,
+  "ranking_on_validation": {
+    "logistic_flow_baseline": {
+      "attacks_rank_above_benign": true,
+      "mean_score_labeled_negative": 0.1251006427190032,
+      "mean_score_labeled_positive": 0.13695458910963762,
+      "positive_prevalence": 0.02225,
+      "pr_auc": 0.242914808733212,
+      "pr_auc_beats_prevalence": true
+    },
+    "tgn": {
+      "attacks_rank_above_benign": false,
+      "mean_score_labeled_negative": 0.11900368022350875,
+      "mean_score_labeled_positive": 0.11900079257320184,
+      "positive_prevalence": 0.02225,
+      "pr_auc": 0.018783497704456635,
+      "pr_auc_beats_prevalence": false
+    }
+  },
+  "release_metrics_claimed": false,
+  "sample": {
+    "benign_also_capped_at_selected_attack_rows": true,
+    "calibration_composition": {
+      "BENIGN": 1762,
+      "DoS GoldenEye": 41,
+      "DoS Hulk": 197
+    },
+    "calibration_fraction_of_training_period": 0.2,
+    "calibration_pool_rows": 315794,
+    "calibration_population": "systematic_sample_of_training_period_calibration_pool",
+    "calibration_rows": 2000,
+    "excluded_from_fit_and_threshold": [
+      "validation_split",
+      "time_holdout",
+      "environment_holdout_files"
+    ],
+    "fit_benign_fraction": 0.16666666666666666,
+    "fit_class_cap": 400,
+    "fit_composition": {
+      "BENIGN": 400,
+      "DoS Hulk": 400,
+      "DoS Slowhttptest": 400,
+      "DoS slowloris": 400,
+      "FTP-Patator": 400,
+      "SSH-Patator": 400
+    },
+    "fit_pool_rows": 1263177,
+    "fit_population": "class_capped_sample_of_pre_validation_fit_pool",
+    "fit_rows": 2400,
+    "method": "class_capped_fit_systematic_calibration_and_validation",
+    "scored_population": "systematic_sample_of_validation_split",
+    "seed_used_for_row_selection": false,
+    "train_rows_in_split": 1578971,
+    "validation_rows_in_split": 338351,
+    "validation_rows_scored": 4000,
+    "validation_sample_composition": {
+      "BENIGN": 3911,
+      "Bot": 3,
+      "DoS GoldenEye": 54,
+      "Web Attack - Brute Force": 22,
+      "Web Attack - XSS": 10
+    }
+  },
+  "sampling_rule": "Time order is the published capture calendar, then file row order. Environment-holdout captures are not opened for fit, calibration, or scoring. The final time holdout is not scored. Inside the pre-validation training period, the later calibration_fraction is the calibration pool and the earlier remainder is the fit pool. The fit sample keeps each attack category in that pool, in calendar order, up to fit_class_cap rows via a systematic sample. BENIGN uses the same cap and is also capped at the number of selected attack rows, so the fit sample is not a 98 percent benign draw when any attack is present. Categories are concatenated with BENIGN first and then attack names in sorted order. The model seed is not used. The calibration sample is a systematic, prevalence-preserving sample of the calibration pool and is disjoint from the fit sample. The decision threshold and the Platt calibrator are fit on that calibration sample only, then frozen. The validation sample is a systematic, prevalence-preserving sample of the validation split. It does not choose the threshold and it excludes the time holdout. The export has no timestamp, IP, protocol, or source port. Those fields are not invented as measurements. The label is not a graph feature. The calendar order key is withheld from the graph time encoder.",
+  "schema_version": "sentinel.cicids2017.validation_summary.v2",
+  "split_composition_not_model_metrics": {
+    "calibration_pool": {
+      "BENIGN": 278406,
+      "DoS GoldenEye": 5677,
+      "DoS Hulk": 31700,
+      "Heartbleed": 11
+    },
+    "fit_pool": {
+      "BENIGN": 1038674,
+      "DoS Hulk": 199373,
+      "DoS Slowhttptest": 5499,
+      "DoS slowloris": 5796,
+      "FTP-Patator": 7938,
+      "SSH-Patator": 5897
+    },
+    "time_holdout_unscored": {
+      "BENIGN": 208484,
+      "Bot": 1841,
+      "DDoS": 128027
+    },
+    "train": {
+      "BENIGN": 1317080,
+      "DoS GoldenEye": 5677,
+      "DoS Hulk": 231073,
+      "DoS Slowhttptest": 5499,
+      "DoS slowloris": 5796,
+      "FTP-Patator": 7938,
+      "Heartbleed": 11,
+      "SSH-Patator": 5897
+    },
+    "validation": {
+      "BENIGN": 331430,
+      "Bot": 125,
+      "DoS GoldenEye": 4616,
+      "Web Attack - Brute Force": 1507,
+      "Web Attack - Sql Injection": 21,
+      "Web Attack - XSS": 652
+    }
+  },
+  "threshold_approval": "test",
+  "time_axis": "capture_calendar_then_file_row_order",
+  "timestamp_column_present": false,
+  "unmeasured_export_fields": [
+    "timestamp",
+    "src_ip",
+    "dst_ip",
+    "protocol",
+    "src_port"
+  ],
+  "untouched_holdout": {
+    "environment_filenames": [
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+    ],
+    "environment_label_counts": {
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+        "BENIGN": 127537,
+        "PortScan": 158930
+      },
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      }
+    },
+    "evaluated": false,
+    "time_holdout_first_capture": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "time_holdout_first_row_index": 78426,
+    "time_holdout_rows": 338352
+  },
+  "validation_scoring_passes": 1
+}

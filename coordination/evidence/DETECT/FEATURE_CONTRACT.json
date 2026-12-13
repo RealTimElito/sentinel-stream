@@ -1,0 +1,169 @@
+{
+  "golden_fixture": {
+    "absolute_tolerance": 1e-12,
+    "matched": true,
+    "schema_ids": [
+      "sentinel.contract.c0fa614f6027ec613980",
+      "sentinel.contract.8d5a869048c0231fae69"
+    ],
+    "schema_ids_equal_within_each_variant": true
+  },
+  "production_ready": false,
+  "schema_version": "sentinel.contract.feature_contract.v1",
+  "with_destination_port": {
+    "cicflowmeter_78_scores_on_live_path": false,
+    "destination_port": {
+      "included": true,
+      "source_csv": "Destination Port",
+      "source_live": "first packet destination port in the forward direction",
+      "transform": "identity"
+    },
+    "entropy": {
+      "aliased": false,
+      "feature": "packet_length_gaussian_differential_entropy_nats",
+      "formula": "0.5 * ln(2 * pi * e * sample_variance)",
+      "histogram_shannon_feature": null,
+      "histogram_shannon_kind": "histogram_shannon_bits",
+      "kind": "gaussian_differential_nats",
+      "legacy_extract_flow_features_computes": "histogram_shannon_bits",
+      "live_path_computes": "gaussian_differential_nats",
+      "unit": "nats",
+      "zero_variance": 0.0
+    },
+    "feature_names": [
+      "packet_count_log1p",
+      "total_bytes_log1p",
+      "fwd_packets_log1p",
+      "bwd_packets_log1p",
+      "fwd_bytes_log1p",
+      "bwd_bytes_log1p",
+      "fwd_packet_ratio",
+      "fwd_byte_ratio",
+      "duration_seconds_log1p",
+      "inter_arrival_mean_seconds_log1p",
+      "packet_length_mean_log1p",
+      "packet_length_gaussian_differential_entropy_nats",
+      "dst_port"
+    ],
+    "flow_identity": {
+      "csv": "capture_filename_and_row_index",
+      "csv_has_5tuple": false,
+      "csv_is_already_a_flow": true,
+      "live": "bidirectional_5tuple_first_packet_forward",
+      "live_active_timeout_seconds": 5.0,
+      "live_idle_timeout_seconds": 120.0,
+      "timeouts_applied_to_csv_rows": false
+    },
+    "golden_absolute_tolerance": 1e-12,
+    "invalid_value_policy": "reject_row",
+    "missing_value_policy": "reject_row",
+    "name": "sentinel.flow",
+    "production_ready": false,
+    "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+    "transforms": [
+      "log1p",
+      "log1p",
+      "log1p",
+      "log1p",
+      "log1p",
+      "log1p",
+      "identity",
+      "identity",
+      "log1p",
+      "log1p",
+      "log1p",
+      "identity",
+      "identity"
+    ],
+    "units": {
+      "cic_duration_input": "microseconds",
+      "cic_inter_arrival_input": "microseconds",
+      "conversion": "microseconds_to_seconds = value / 1000000",
+      "duration_output": "seconds",
+      "inter_arrival_output": "seconds",
+      "live_timestamp": "seconds",
+      "packet_length": "bytes",
+      "variance_estimator": "sample_unbiased_n_minus_1"
+    },
+    "version": "v1",
+    "zero_byte_forward_ratio": 0.0,
+    "zero_packet_flow": "reject"
+  },
+  "without_destination_port": {
+    "cicflowmeter_78_scores_on_live_path": false,
+    "destination_port": {
+      "included": false,
+      "source_csv": "Destination Port",
+      "source_live": "first packet destination port in the forward direction",
+      "transform": "omitted"
+    },
+    "entropy": {
+      "aliased": false,
+      "feature": "packet_length_gaussian_differential_entropy_nats",
+      "formula": "0.5 * ln(2 * pi * e * sample_variance)",
+      "histogram_shannon_feature": null,
+      "histogram_shannon_kind": "histogram_shannon_bits",
+      "kind": "gaussian_differential_nats",
+      "legacy_extract_flow_features_computes": "histogram_shannon_bits",
+      "live_path_computes": "gaussian_differential_nats",
+      "unit": "nats",
+      "zero_variance": 0.0
+    },
+    "feature_names": [
+      "packet_count_log1p",
+      "total_bytes_log1p",
+      "fwd_packets_log1p",
+      "bwd_packets_log1p",
+      "fwd_bytes_log1p",
+      "bwd_bytes_log1p",
+      "fwd_packet_ratio",
+      "fwd_byte_ratio",
+      "duration_seconds_log1p",
+      "inter_arrival_mean_seconds_log1p",
+      "packet_length_mean_log1p",
+      "packet_length_gaussian_differential_entropy_nats"
+    ],
+    "flow_identity": {
+      "csv": "capture_filename_and_row_index",
+      "csv_has_5tuple": false,
+      "csv_is_already_a_flow": true,
+      "live": "bidirectional_5tuple_first_packet_forward",
+      "live_active_timeout_seconds": 5.0,
+      "live_idle_timeout_seconds": 120.0,
+      "timeouts_applied_to_csv_rows": false
+    },
+    "golden_absolute_tolerance": 1e-12,
+    "invalid_value_policy": "reject_row",
+    "missing_value_policy": "reject_row",
+    "name": "sentinel.flow",
+    "production_ready": false,
+    "schema_id": "sentinel.contract.8d5a869048c0231fae69",
+    "transforms": [
+      "log1p",
+      "log1p",
+      "log1p",
+      "log1p",
+      "log1p",
+      "log1p",
+      "identity",
+      "identity",
+      "log1p",
+      "log1p",
+      "log1p",
+      "identity"
+    ],
+    "units": {
+      "cic_duration_input": "microseconds",
+      "cic_inter_arrival_input": "microseconds",
+      "conversion": "microseconds_to_seconds = value / 1000000",
+      "duration_output": "seconds",
+      "inter_arrival_output": "seconds",
+      "live_timestamp": "seconds",
+      "packet_length": "bytes",
+      "variance_estimator": "sample_unbiased_n_minus_1"
+    },
+    "version": "v1.noport",
+    "zero_byte_forward_ratio": 0.0,
+    "zero_packet_flow": "reject"
+  }
+}

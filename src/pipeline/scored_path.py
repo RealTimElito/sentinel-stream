@@ -458,6 +458,11 @@ def _single_counter(snapshot: Mapping[str, Any]) -> Mapping[str, Any]:
     return row
 
 
+def flows_from_durable_stream(orchestrator: ReleaseOrchestrator) -> list[dict[str, Any]]:
+    """Read durable ``event_json`` bodies as the dicts the scorer accepts."""
+    return _flows_from_redis(orchestrator)
+
+
 def _flows_from_redis(orchestrator: ReleaseOrchestrator) -> list[dict[str, Any]]:
     client = orchestrator.buffer.redis_client
     if client is None:

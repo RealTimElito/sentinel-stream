@@ -1,0 +1,83 @@
+{
+  "detection_quality_result": false,
+  "engine": {
+    "family": "xgboost",
+    "fixture_validation_score_is_a_holdout": false,
+    "production_ready": false,
+    "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+    "source": "development_contract_fit",
+    "split_id": "friday_pre_holdout",
+    "threshold": 0.9334906339645386
+  },
+  "holdout_scored": false,
+  "production_ready": false,
+  "rejections_before_score": {
+    "cicflowmeter_78": {
+      "error": "cicflowmeter_78 uses cicflowmeter.research 78 schema sentinel.contract.d4347e4c22d9b25cc8ca; runtime requires sentinel.flow v1 schema sentinel.contract.c0fa614f6027ec613980",
+      "production_ready": false,
+      "rejected_before_score": true,
+      "runtime_schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "schema_id": "sentinel.contract.d4347e4c22d9b25cc8ca"
+    },
+    "histogram_shannon": {
+      "error": "histogram_shannon uses sentinel.flow v1 schema sentinel.contract.95fba51be3095eae48ee; runtime requires sentinel.flow v1 schema sentinel.contract.c0fa614f6027ec613980",
+      "production_ready": false,
+      "rejected_before_score": true,
+      "runtime_schema_id": "sentinel.contract.c0fa614f6027ec613980",
+      "schema_id": "sentinel.contract.95fba51be3095eae48ee"
+    }
+  },
+  "replay": {
+    "acked": 6,
+    "alerts": 0,
+    "calibration_split_id": "friday_pre_holdout",
+    "closed_flows": 2,
+    "detection_quality_result": false,
+    "drops": 0,
+    "entropy_kind": "gaussian_differential_nats",
+    "events_in": 6,
+    "family": "xgboost",
+    "feature_names": [
+      "packet_count_log1p",
+      "total_bytes_log1p",
+      "fwd_packets_log1p",
+      "bwd_packets_log1p",
+      "fwd_bytes_log1p",
+      "bwd_bytes_log1p",
+      "fwd_packet_ratio",
+      "fwd_byte_ratio",
+      "duration_seconds_log1p",
+      "inter_arrival_mean_seconds_log1p",
+      "packet_length_mean_log1p",
+      "packet_length_gaussian_differential_entropy_nats",
+      "dst_port"
+    ],
+    "fixture": true,
+    "includes_destination_port": true,
+    "inference_seconds": 0.0012546509969979525,
+    "pending": 0,
+    "postgresql_rows": 6,
+    "production_ready": false,
+    "redis_messages": 6,
+    "rejected_events": 0,
+    "rejected_flows": 0,
+    "rows_before_inference": 0,
+    "schema_id": "sentinel.contract.c0fa614f6027ec613980",
+    "score_calls": 2,
+    "score_class": "development_contract",
+    "scored_before_insert": true,
+    "scores_out": [
+      0.002782127121463418,
+      3.134350845357403e-05
+    ],
+    "threshold": 0.9334906339645386,
+    "threshold_version": "friday_pre_holdout-1pct",
+    "timings": {
+      "full_path_seconds": 0.02319251699373126,
+      "normalize_seconds": 0.0004319229628890753,
+      "publish_seconds": 0.0038392520509660244,
+      "queue_lag_seconds": 0.01892134197987616
+    }
+  },
+  "schema_version": "sentinel.contract.replay.v1"
+}

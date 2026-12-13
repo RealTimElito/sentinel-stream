@@ -1,0 +1,125 @@
+{
+  "alpha_versus_c": {
+    "alpha_parameter_available": false,
+    "ci_constructor": "C=1.0",
+    "constructed": true,
+    "note": "sklearn 1.9 has no alpha parameter. C=1.0 is the constructor used here.",
+    "sklearn": "1.9.1"
+  },
+  "comparison_to_published_development_fold": {
+    "models": [
+      {
+        "absolute_gaps": {
+          "false_positive_rate": 0.0,
+          "pr_auc": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.0
+        },
+        "model": "logistic_regression",
+        "within_tolerance": true
+      },
+      {
+        "absolute_gaps": {
+          "false_positive_rate": 0.0,
+          "pr_auc": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.0
+        },
+        "model": "xgboost",
+        "within_tolerance": true
+      },
+      {
+        "absolute_gaps": {
+          "false_positive_rate": 0.0,
+          "pr_auc": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.0
+        },
+        "model": "extra_trees",
+        "within_tolerance": true
+      },
+      {
+        "absolute_gaps": {
+          "false_positive_rate": 0.0,
+          "pr_auc": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.0
+        },
+        "model": "hist_gradient_boosting",
+        "within_tolerance": true
+      },
+      {
+        "absolute_gaps": {
+          "false_positive_rate": 0.0,
+          "pr_auc": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.0
+        },
+        "model": "isolation_forest",
+        "within_tolerance": true
+      }
+    ],
+    "within_predeclared_tolerance": true
+  },
+  "historical_file_rewritten": false,
+  "historical_table_sha256": "9d0ee44b8d8d93d0cd61850dba028ef9accc2d615db4970ab217b35c4b0f4209",
+  "historical_validation_sha256": "0d4ce12f8de1bfca4dd403c3b7c0f8386f5dd39ecd1121a546d3de6fba194a0d",
+  "holdout_scored": false,
+  "logistic_regression_constructor": "C=1.0",
+  "measured": {
+    "extra_trees": {
+      "false_positive_rate": 0.10246598639455783,
+      "pr_auc": 0.2630055457288024,
+      "precision": 0.39588903743315507,
+      "recall": 0.5019067796610169,
+      "roc_auc": 0.7465707241583074,
+      "threshold_selected_on": "development_calibration"
+    },
+    "hist_gradient_boosting": {
+      "false_positive_rate": 0.41122448979591836,
+      "pr_auc": 0.5351907269259158,
+      "precision": 0.23573723858188905,
+      "recall": 0.948093220338983,
+      "roc_auc": 0.8942988206935317,
+      "threshold_selected_on": "development_calibration"
+    },
+    "isolation_forest": {
+      "false_positive_rate": 0.28599773242630383,
+      "pr_auc": 0.3975564881789717,
+      "precision": 0.18563357546408393,
+      "recall": 0.4872881355932203,
+      "roc_auc": 0.703847350734079,
+      "threshold_selected_on": "development_calibration"
+    },
+    "logistic_regression": {
+      "false_positive_rate": 0.10110544217687074,
+      "pr_auc": 0.24735312151464,
+      "precision": 0.38637536555995183,
+      "recall": 0.47584745762711866,
+      "roc_auc": 0.5781972038462277,
+      "threshold_selected_on": "development_calibration"
+    },
+    "xgboost": {
+      "false_positive_rate": 0.3235827664399093,
+      "pr_auc": 0.5586185119026417,
+      "precision": 0.2717065390749601,
+      "recall": 0.9023305084745763,
+      "roc_auc": 0.9102139872545063,
+      "threshold_selected_on": "development_calibration"
+    }
+  },
+  "predeclared_absolute_tolerance": {
+    "false_positive_rate": 0.01,
+    "pr_auc": 0.005,
+    "precision": 0.01,
+    "recall": 0.01,
+    "roc_auc": 0.005
+  },
+  "schema_version": "sentinel.cicids2017.repro_sklearn.v1",
+  "sklearn": "1.9.1"
+}

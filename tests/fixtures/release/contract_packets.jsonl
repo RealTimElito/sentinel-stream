@@ -1,0 +1,7 @@
+{"fixture_id":"contract-replay","input_class":"synthetic_fixture","source_id":"flow_metadata","sensor_id":"sensor-contract"}
+{"record_id":"contract-a-1","event_timestamp":"1700000100.0","src_ip":"10.8.0.1","dst_ip":"10.8.0.2","src_port":40000,"dst_port":80,"protocol":6,"packet_size":50}
+{"record_id":"contract-a-2","event_timestamp":"1700000100.5","src_ip":"10.8.0.1","dst_ip":"10.8.0.2","src_port":40000,"dst_port":80,"protocol":6,"packet_size":100}
+{"record_id":"contract-a-3","event_timestamp":"1700000101.0","src_ip":"10.8.0.1","dst_ip":"10.8.0.2","src_port":40000,"dst_port":80,"protocol":6,"packet_size":150}
+{"record_id":"contract-a-4","event_timestamp":"1700000101.5","src_ip":"10.8.0.2","dst_ip":"10.8.0.1","src_port":80,"dst_port":40000,"protocol":6,"packet_size":200}
+{"record_id":"contract-b-1","event_timestamp":"1700000100.0","src_ip":"10.8.0.3","dst_ip":"10.8.0.4","src_port":41000,"dst_port":443,"protocol":6,"packet_size":60}
+{"record_id":"contract-b-2","event_timestamp":"1700000100.2","src_ip":"10.8.0.3","dst_ip":"10.8.0.4","src_port":41000,"dst_port":443,"protocol":6,"packet_size":60}

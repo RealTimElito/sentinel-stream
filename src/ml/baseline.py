@@ -32,22 +32,30 @@ class NumpyLogistic:
         self.bias = 0.0
         self.constant_probability: Optional[float] = None
 
-    def fit(self, features: np.ndarray, labels: np.ndarray) -> None:
+    def fit(
+        self,
+        features: np.ndarray,
+        labels: np.ndarray,
+        positive_weight: float = 1.0,
+    ) -> None:
         features = np.asarray(features, dtype=float)
         labels = np.asarray(labels, dtype=float)
         if labels.size == 0 or len(set(labels.tolist())) < 2:
             self.weights = None
             self.constant_probability = float(labels.mean()) if labels.size else 0.0
             return
+        if positive_weight <= 0.0:
+            raise ValueError("positive_weight must be positive")
         generator = np.random.default_rng(self.seed)
         weights = generator.normal(scale=0.01, size=int(features.shape[1]))
         bias = 0.0
-        count = max(features.shape[0], 1)
+        sample_weight = np.where(labels > 0.5, float(positive_weight), 1.0)
+        weight_sum = float(sample_weight.sum()) or 1.0
         for _ in range(self.steps):
             probabilities = _sigmoid(features @ weights + bias)
-            error = probabilities - labels
-            weights = weights - self.learning_rate * (features.T @ error) / count
-            bias = bias - self.learning_rate * float(error.mean())
+            error = (probabilities - labels) * sample_weight
+            weights = weights - self.learning_rate * (features.T @ error) / weight_sum
+            bias = bias - self.learning_rate * float(error.sum()) / weight_sum
         self.weights = weights
         self.bias = float(bias)
         self.constant_probability = None
@@ -71,9 +79,10 @@ class LogisticFlowBaseline:
         self.model = NumpyLogistic(seed=seed)
         self.fit_row_ids: List[str] = []
 
-    def fit(self, rows: Sequence[Mapping]) -> None:
+    def fit(self, rows: Sequence[Mapping], positive_weight: float = 1.0) -> None:
         self.fit_row_ids = [str(row["row_id"]) for row in rows]
-        self.model.fit(_matrix(rows), np.asarray([int(row["label"]) for row in rows], dtype=int))
+        labels = np.asarray([int(row["label"]) for row in rows], dtype=int)
+        self.model.fit(_matrix(rows), labels, positive_weight=positive_weight)
 
     def predict_proba(self, rows: Sequence[Mapping]) -> np.ndarray:
         return self.model.predict_proba(_matrix(rows))
