@@ -2,7 +2,7 @@
 
 This protocol is registered before any later dataset is scored. It does not buy data, start a capture, name a vendor spend, or open the CIC-IDS2017 holdout. `production_ready` stays false. Scorecard gates are not claimed.
 
-CIC-IDS2017 cannot host the claim this protocol describes. The MachineLearningCSV export used here has no source address, destination address, source port, protocol, or packet timestamp. Destination port is present. A with-port result is always paired with the no-port contract. Histogram Shannon entropy is not the contract's Gaussian differential entropy.
+CIC-IDS2017 cannot host the claim this protocol describes. The MachineLearningCSV export used here has no source address, destination address, source port, protocol, or packet timestamp. Destination port is present. A with-port result is always paired with the no-port contract. Histogram Shannon entropy is a different legacy quantity and must not be aliased to `packet_length_gaussian_differential_entropy_nats`. A dataset that lacks the contract fields cannot be scored as the same model.
 
 ## Provenance
 
@@ -17,6 +17,8 @@ Record the following before any split is drawn. A dataset that is missing one of
 ## License
 
 Record an explicit license, or an SPDX identifier, that permits this research use. Record it before the first split. A dataset with an unknown license is not eligible. This protocol does not select a supplier and does not authorize a purchase.
+
+Before any file is fetched, also record the redistribution terms and the label timing: who assigned each label, and the episode intervals on the sensor clock. A missing license, an unknown redistribution term, or a label time that is only a filename blocks the fetch. Candidate names are listed in `docs/research/DATASET_QUALIFICATION.md`. That note is part of this protocol. Naming a candidate does not authorize a download.
 
 ## Feature compatibility
 
@@ -90,3 +92,16 @@ Isolation on duration, a one-class model, or a port rule can be reported. None o
 ## What this protocol does not replace
 
 On the authorized CIC-IDS2017 development rows, every Bot row sits in the Friday pre-holdout test and none sit in that fold's training side. Friday Bot recall of the deployable models at the frozen 0.1% and 1% targets is 0. Destination-port rarity does not meet those targets. That negative result stays. It is not a reason to open Friday morning from row 78426, Friday DDoS, Infiltration, or PortScan.
+
+## Cross-dataset generalization
+
+A second dataset is scored only after it passes the license, redistribution, and label-timing gate above, and only when the deployment path can emit both `sentinel.flow` schemas from its rows. The operative preregistration is `docs/research/DATASET_QUALIFICATION.md`, together with the reproducibility pins in `docs/research/REPRODUCIBILITY.md`.
+
+These controls bind that preregistration to this protocol:
+
+- Near-duplicate flows share a group. A group takes its earliest block and does not cross train, calibration, and test. The same group does not cross from one dataset into another.
+- The threshold is frozen on calibration benign scores before test scores are used. Targets remain 0.01%, 0.1%, 0.5%, and 1%.
+- Every with-port result is paired with the no-port schema, trained and thresholded the same way.
+- Precision is reported as per-fold, equal-fold mean, pooled, and prevalence-adjusted. Those four numbers stay separate. Mean recall is not a selection rule.
+- A Bot claim and an unseen-attack claim use the conditions in the qualification note. CIC-IDS2017 Bot remains an unseen class under the forward-chain folds already measured: 122 development rows, all in the Friday pre-holdout test, recall 0 at the frozen 0.1% and 1% targets.
+- `production_ready` stays false. Scorecard gates are not claimed. This section does not start a capture, fit a model, or open the reserved rows.
