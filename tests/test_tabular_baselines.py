@@ -45,6 +45,7 @@ from src.ml.cicids2017 import (
     features_from_values,
     time_split_index,
 )
+from src.ml.development_folds import FORBIDDEN_ENTIRE_FILES
 from src.ml.validation_measurement import split_ordered_training_period, systematic_sample
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -237,8 +238,10 @@ def test_synthetic_comparison_leaves_holdout_captures_unread(tmp_path: Path):
     raw_dir = tmp_path / "raw"
     raw_dir.mkdir()
     for name in CAPTURE_CALENDAR:
+        if name in FORBIDDEN_ENTIRE_FILES:
+            continue
         _write_capture(raw_dir / name, rows=40)
-    for name in ENVIRONMENT_HOLDOUT_FILENAMES:
+    for name in FORBIDDEN_ENTIRE_FILES:
         path = raw_dir / name
         path.write_text("SHOULD_NOT_BE_READ\n", encoding="utf-8")
         os.chmod(path, 0)
@@ -262,6 +265,7 @@ def test_synthetic_comparison_leaves_holdout_captures_unread(tmp_path: Path):
     assert report["sealed_calibration_sample_used"] is False
     opened = set(report["leakage_check"]["feature_files_opened"])
     assert opened.isdisjoint(ENVIRONMENT_HOLDOUT_FILENAMES)
+    assert opened.isdisjoint(FORBIDDEN_ENTIRE_FILES)
     assert report["leakage_check"]["label_is_a_feature"] is False
     assert report["leakage_check"]["environment_holdout_files_opened"] == []
     assert report["features"]["host_identity_present"] is False

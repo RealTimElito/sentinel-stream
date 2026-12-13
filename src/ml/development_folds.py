@@ -1,8 +1,11 @@
 """Development-fold protocol for CIC-IDS2017.
 
 The Friday time holdout and the sealed validation sample are excluded by
-published row geometry. This module does not score those rows and does not
-open the holdout files. Thresholds are functions of calibration scores only.
+published row geometry. This module's current feature load does not score
+those rows and does not open the holdout files. The historical inventory in
+``cicids2017`` did open Infiltration and PortScan to count labels, and the
+older calendar index did read Friday morning and Friday DDoS to place the
+split. Thresholds are functions of calibration scores only.
 """
 
 from __future__ import annotations
@@ -933,9 +936,12 @@ def open_development_capture(path: Path) -> Tuple[TextIO, Optional[int]]:
 def load_development_matrix(raw_dir: Path) -> DevelopmentData:
     """Load pre-holdout rows except the two sealed samples.
 
-    Friday morning never requests row 78426. Friday DDoS, Infiltration, and
-    PortScan are never opened. Sealed validation and sealed calibration lines
-    are counted and discarded before their feature cells are parsed.
+    This load does not request Friday morning row 78426. It does not open
+    Friday DDoS, Infiltration, or PortScan. The historical inventory pass did
+    open Infiltration and PortScan to count labels, and the older calendar
+    index did read Friday morning and Friday DDoS to place the split. Sealed
+    validation and sealed calibration lines are counted and discarded before
+    their feature cells are parsed.
     """
     digests = assert_published_geometry()
     if digests["sealed_validation"] != PUBLISHED_SEALED_VALIDATION_ID_SHA256:

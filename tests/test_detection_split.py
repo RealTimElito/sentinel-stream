@@ -20,6 +20,7 @@ from src.ml.cicids2017 import (
     normalize_category,
     time_split_index,
 )
+from src.ml.development_folds import FORBIDDEN_ENTIRE_FILES
 from src.ml.evaluation import BETA_MODEL_CONFIG, split_rows
 from src.ml.graph_construction import TemporalLeakageError, build_isolated_temporal_graph
 from src.ml.tgn_model import TemporalGraphNetwork
@@ -350,18 +351,25 @@ def test_average_precision_and_unweighted_baseline_are_stable():
 
 def test_calendar_split_holds_later_captures_and_skips_holdout_files(tmp_path):
     for name in CAPTURE_CALENDAR:
+        if name in FORBIDDEN_ENTIRE_FILES:
+            continue
         _write_csv(tmp_path / name, ["BENIGN"] * 10)
-    holdout = tmp_path / ENVIRONMENT_HOLDOUT_FILENAMES[0]
-    holdout.write_text("do-not-read\n", encoding="utf-8")
-    holdout.chmod(0)
+    sealed = []
+    for name in FORBIDDEN_ENTIRE_FILES:
+        holdout = tmp_path / name
+        holdout.write_text("do-not-read\n", encoding="utf-8")
+        holdout.chmod(0)
+        sealed.append(holdout)
     try:
         flows, stats = index_eligible_captures(tmp_path)
     finally:
-        holdout.chmod(0o644)
-    assert ENVIRONMENT_HOLDOUT_FILENAMES[0] not in stats
+        for holdout in sealed:
+            holdout.chmod(0o644)
+    for name in FORBIDDEN_ENTIRE_FILES:
+        assert name not in stats
     parts = time_split_index(flows, train_quantile=0.5, validation_quantile=0.75)
     assert {item.capture_id for item in parts["train"]} <= set(CAPTURE_CALENDAR[:3])
-    assert parts["held_out_time"][-1].capture_id == CAPTURE_CALENDAR[-1]
+    assert parts["held_out_time"][-1].capture_id == "Friday-WorkingHours-Morning.pcap_ISCX.csv"
     assert max(item.order_key for item in parts["train"]) < min(
         item.order_key for item in parts["validation"]
     )

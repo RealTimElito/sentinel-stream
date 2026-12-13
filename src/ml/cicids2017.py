@@ -3,6 +3,13 @@
 The local export has flow statistics and a label. It has no timestamp and no
 endpoint addresses. Time order is the published capture calendar, then the
 file row order. Two whole captures stay out of the trainer.
+
+Current inventory and indexing do not open Friday DDoS, Infiltration, or
+PortScan, and they do not request Friday morning index 78426. The historical
+inventory pass did open Infiltration and PortScan to count labels. The older
+calendar index did read Friday morning, including that index, and Friday DDoS
+to place the split. Those reads happened. Feature extraction, training, and
+scoring use the bounded loaders and do not repeat them.
 """
 
 from __future__ import annotations
@@ -13,7 +20,7 @@ import math
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from .baseline import BASELINE_FEATURE_NAMES
 from .validation_measurement import quantile_bounds
@@ -173,13 +180,23 @@ def file_sha256(path: Path) -> str:
 
 
 def index_eligible_captures(raw_dir: Path) -> Tuple[List[IndexedFlow], Dict[str, Dict[str, int]]]:
-    """Index every eligible capture. Environment-holdout files are not opened."""
+    """Index development captures. Reserved captures are not opened.
+
+    Friday morning is delegated to ``index_capture``, which stops before
+    index 78426. Friday DDoS, Infiltration, and PortScan are skipped from the
+    directory listing and are not opened. The older calendar index did read
+    Friday morning and Friday DDoS; this function does not.
+    """
+    # development_folds imports this module. This function-level import is the
+    # cycle break. Membership in FORBIDDEN_ENTIRE_FILES is not a second stop.
+    from .development_folds import FORBIDDEN_ENTIRE_FILES
+
     raw_dir = Path(raw_dir)
     flows: List[IndexedFlow] = []
     stats: Dict[str, Dict[str, int]] = {}
     seen = set()
     for path in sorted(raw_dir.glob("*.csv")):
-        if path.name in ENVIRONMENT_HOLDOUT_FILENAMES:
+        if path.name in FORBIDDEN_ENTIRE_FILES:
             continue
         if path.name not in CAPTURE_CALENDAR:
             raise UnexpectedCaptureError(path.name)
@@ -187,7 +204,8 @@ def index_eligible_captures(raw_dir: Path) -> Tuple[List[IndexedFlow], Dict[str,
         flows.extend(capture_flows)
         stats[path.name] = capture_stats
         seen.add(path.name)
-    missing = [name for name in CAPTURE_CALENDAR if name not in seen]
+    required = [name for name in CAPTURE_CALENDAR if name not in FORBIDDEN_ENTIRE_FILES]
+    missing = [name for name in required if name not in seen]
     if missing:
         raise FileNotFoundError("missing CIC-IDS2017 captures: " + ", ".join(missing))
     flows.sort(key=lambda item: (item.order_key, item.row_id))
@@ -195,8 +213,18 @@ def index_eligible_captures(raw_dir: Path) -> Tuple[List[IndexedFlow], Dict[str,
 
 
 def index_capture(path: Path) -> Tuple[List[IndexedFlow], Dict[str, int]]:
-    if path.name in ENVIRONMENT_HOLDOUT_FILENAMES:
-        raise HoldoutCaptureError(path.name)
+    """Index one capture below its exclusive stop. The file opens after the check.
+
+    ``row_stop_exclusive`` raises before open for Friday DDoS, Infiltration,
+    and PortScan. Friday morning passes that integer to ``iter_bounded_csv_rows``,
+    which stops with ``itertools.islice`` before index 78426. The record at the
+    stop is not fetched and then discarded.
+    """
+    # development_folds imports this module. This function-level import is the
+    # cycle break. It is not a second boundary helper.
+    from .development_folds import iter_bounded_csv_rows, row_stop_exclusive
+
+    stop = row_stop_exclusive(path.name)
     flows: List[IndexedFlow] = []
     blank = 0
     bad_columns = 0
@@ -212,7 +240,7 @@ def index_capture(path: Path) -> Tuple[List[IndexedFlow], Dict[str, int]]:
         _require_columns(columns, path.name)
         _reject_timestamp_column(columns, path.name)
         label_index = columns["Label"]
-        for row_index, record in enumerate(reader):
+        for row_index, record in iter_bounded_csv_rows(reader, stop):
             data_rows += 1
             if len(record) <= label_index:
                 bad_columns += 1
@@ -267,6 +295,30 @@ def composition(flows: Sequence[IndexedFlow]) -> Dict[str, int]:
     return dict(sorted(counts.items()))
 
 
+def exclusive_scan_stop(filename: str, indexes: Iterable[int]) -> int:
+    """Exclusive CSV stop for one capture. Forbidden rows are not fetched.
+
+    ``development_folds`` imports this module, so ``row_stop_exclusive`` is
+    imported here. That function-level import is the cycle break. It is not a
+    second boundary: the only stop is the merged helper, and callers pass the
+    returned integer to ``iter_bounded_csv_rows``. Call this before opening
+    the file. An index at or after the stop raises ``HoldoutCaptureError``
+    without a read.
+    """
+    from .development_folds import row_stop_exclusive
+
+    stop: Optional[int] = row_stop_exclusive(filename)
+    wanted = [int(index) for index in indexes]
+    if not wanted:
+        raise ValueError(f"{filename} has no selected rows")
+    if stop is not None:
+        forbidden = [index for index in wanted if index >= stop]
+        if forbidden:
+            raise HoldoutCaptureError(f"{filename}:{min(forbidden)}")
+        return min(stop, max(wanted) + 1)
+    return max(wanted) + 1
+
+
 def materialize_flows(raw_dir: Path, selected: Sequence[IndexedFlow]) -> List[Dict[str, object]]:
     """Load features for selected rows. Holdout captures and other rows are skipped."""
     wanted: Dict[str, Dict[int, IndexedFlow]] = {}
@@ -274,6 +326,8 @@ def materialize_flows(raw_dir: Path, selected: Sequence[IndexedFlow]) -> List[Di
         if item.capture_id in ENVIRONMENT_HOLDOUT_FILENAMES:
             raise HoldoutCaptureError(item.capture_id)
         wanted.setdefault(item.capture_id, {})[item.row_index] = item
+    for capture_id, rows in wanted.items():
+        exclusive_scan_stop(capture_id, rows.keys())
     loaded: Dict[str, Dict[str, object]] = {}
     for capture_id, rows in wanted.items():
         path = Path(raw_dir) / capture_id
@@ -320,8 +374,25 @@ def detection_row(
 
 
 def inventory_directory(raw_dir: Path) -> Dict[str, object]:
-    """Hash and count labels. This is provenance, not a model score."""
-    files = [_inventory_file(path) for path in sorted(Path(raw_dir).glob("*.csv"))]
+    """Count labels on development captures. This is provenance, not a model score.
+
+    Reserved captures are listed and not opened. Friday morning is counted
+    only through ``iter_bounded_csv_rows``. A full-file digest of that capture
+    would read index 78426, so it is not computed. The historical inventory
+    pass did open Infiltration and PortScan; this function does not.
+    """
+    # development_folds imports this module. This function-level import is the
+    # cycle break. Membership in FORBIDDEN_ENTIRE_FILES is not a second stop.
+    from .development_folds import FORBIDDEN_ENTIRE_FILES
+
+    files: List[Dict[str, object]] = []
+    for path in sorted(Path(raw_dir).glob("*.csv")):
+        if path.name in FORBIDDEN_ENTIRE_FILES:
+            files.append(_unopened_capture(path.name))
+            continue
+        if path.name not in CAPTURE_CALENDAR:
+            raise UnexpectedCaptureError(path.name)
+        files.append(_inventory_file(path))
     timestamp_present = any(bool(item["timestamp_column_present"]) for item in files)
     return {
         "files": files,
@@ -335,8 +406,35 @@ def inventory_directory(raw_dir: Path) -> Dict[str, object]:
     }
 
 
+def _unopened_capture(name: str) -> Dict[str, object]:
+    """Directory listing for a reserved capture. The file is not opened."""
+    return {
+        "name": name,
+        "opened": False,
+        "bytes": None,
+        "sha256": None,
+        "data_rows": None,
+        "blank_labels": None,
+        "bad_column_counts": None,
+        "nonfinite_numeric_cells": None,
+        "labels": {},
+        "environment_holdout": name in ENVIRONMENT_HOLDOUT_FILENAMES,
+        "exclusive_row_stop": None,
+        "records_requested": False,
+        "timestamp_column_present": False,
+        "endpoint_columns_present": False,
+        "protocol_column_present": False,
+    }
+
+
 def _inventory_file(path: Path) -> Dict[str, object]:
-    digest = file_sha256(path)
+    # development_folds imports this module. This function-level import is the
+    # cycle break. The stop integer is passed only to iter_bounded_csv_rows.
+    from .development_folds import iter_bounded_csv_rows, row_stop_exclusive
+
+    stop = row_stop_exclusive(path.name)
+    # A full-file digest reads every byte, including a forbidden row.
+    digest = None if stop is not None else file_sha256(path)
     labels: Counter[str] = Counter()
     blank = 0
     bad_columns = 0
@@ -351,7 +449,7 @@ def _inventory_file(path: Path) -> Dict[str, object]:
             raise ValueError(f"{path.name} has no Label column")
         label_index = columns["Label"]
         numeric_indexes = [index for name, index in columns.items() if name != "Label"]
-        for record in reader:
+        for _row_index, record in iter_bounded_csv_rows(reader, stop):
             data_rows += 1
             if len(record) != len(header):
                 bad_columns += 1
@@ -365,6 +463,7 @@ def _inventory_file(path: Path) -> Dict[str, object]:
             labels[category] += 1
     return {
         "name": path.name,
+        "opened": True,
         "bytes": path.stat().st_size,
         "sha256": digest,
         "data_rows": data_rows,
@@ -373,13 +472,16 @@ def _inventory_file(path: Path) -> Dict[str, object]:
         "nonfinite_numeric_cells": nonfinite,
         "labels": dict(sorted(labels.items())),
         "environment_holdout": path.name in ENVIRONMENT_HOLDOUT_FILENAMES,
+        "exclusive_row_stop": stop,
+        "records_requested": True,
         **schema,
     }
 
 
 def _read_selected(path: Path, wanted: Mapping[int, IndexedFlow]) -> Dict[str, Dict[str, object]]:
-    if path.name in ENVIRONMENT_HOLDOUT_FILENAMES:
-        raise HoldoutCaptureError(path.name)
+    from .development_folds import iter_bounded_csv_rows
+
+    scan_stop = exclusive_scan_stop(path.name, wanted.keys())
     found: Dict[str, Dict[str, object]] = {}
     with path.open("r", encoding="utf-8", newline="") as handle:
         reader = csv.reader(handle)
@@ -389,7 +491,7 @@ def _read_selected(path: Path, wanted: Mapping[int, IndexedFlow]) -> Dict[str, D
         _reject_timestamp_column(columns, path.name)
         indexes = [columns[name] for name in SOURCE_COLUMNS]
         label_index = columns["Label"]
-        for row_index, record in enumerate(reader):
+        for row_index, record in iter_bounded_csv_rows(reader, scan_stop):
             item = wanted.get(row_index)
             if item is None:
                 continue
