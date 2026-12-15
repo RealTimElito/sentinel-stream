@@ -9,8 +9,10 @@ Run from the repository root:
 
     PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset synthetic
     PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset ctu-13
+    PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset ctu-13-pcap
     PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset cse-cic-ids2018
     PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset unsw-nb15
+    PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset iot-23
 
 Exit 0 writes the synthetic report to stdout. Exit 2 refuses a real dataset.
 Exit 3 means the imported stack is not scikit-learn==1.9.1 and xgboost==3.4.1.

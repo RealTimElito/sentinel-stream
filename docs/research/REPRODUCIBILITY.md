@@ -66,11 +66,15 @@ The cross-dataset entry point refuses a real dataset id and can fit only the syn
 ```
 PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset synthetic
 PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset ctu-13
+PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset ctu-13-pcap
 PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset cse-cic-ids2018
 PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset unsw-nb15
+PYTHONPATH=. python scripts/evaluate_cross_dataset.py --dataset iot-23
 ```
 
-A real dataset exits 2 and prints `fetched: false`. The synthetic command fits only when the imported versions are scikit-learn `1.9.1` and xgboost `3.4.1`, with `LogisticRegression(C=1.0)`. A different imported version exits 3 and does not fit. `production_ready` stays false.
+A real dataset exits 2 and prints `fetched: false`. Completing the qualification note does not open a real file. The synthetic command fits only when the imported versions are scikit-learn `1.9.1` and xgboost `3.4.1`, with `LogisticRegression(C=1.0)`. A different imported version exits 3 and does not fit. `production_ready` stays false.
+
+The offline packet path in `src/detection/offline_packets.py` emits both schemas from synthetic packets. A truncated record carries original length and captured length as distinct fields. The contract length is the original length. Timestamps on that path are seconds. A microsecond clock converts once through `microseconds_to_seconds`. The path does not read a pcap, a capinfos file, or a labeled flow table.
 
 `scripts/download_dataset.py` and `scripts/prepare_dataset.py` are outside this plan.
 

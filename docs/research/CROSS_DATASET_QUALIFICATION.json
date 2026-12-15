@@ -4,6 +4,7 @@
   "scorecard_gates_claimed": false,
   "model_selected_by_mean_recall": false,
   "network_fetch": false,
+  "packet_qualification_recorded": "2026-12-15",
   "sealed_local_corpus": {
     "dataset_id": "cic-ids2017",
     "role": "sealed local corpus",
@@ -360,6 +361,285 @@
       "sources": [
         "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
         "https://arxiv.org/abs/2011.09144"
+      ]
+    },
+    "iot-23": {
+      "dataset_id": "iot-23",
+      "fetch_blocked": true,
+      "fetch_performed": false,
+      "role": "primary packet candidate",
+      "license": {
+        "status": "conflict",
+        "spdx": "CC-BY-2.0",
+        "permits_research_use": false,
+        "noncommercial_only": false,
+        "academic_use_only": false,
+        "academic_request_only": false,
+        "explicit_grant": "The MCFP IoT-23 index states that the licence is CC-BY and links the Creative Commons Attribution 2.0 deed. The same host's per-capture README says authorization from the Stratosphere Lab is required to use the files. Those two statements conflict. This record does not treat CC-BY 2.0 as an unconditional research grant while the authorization sentence stands.",
+        "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/README.md"
+      },
+      "redistribution": {
+        "status": "recorded",
+        "local_copy_permitted": false,
+        "publish_permitted": false,
+        "terms": "CC-BY 2.0 would permit copying with attribution. The per-capture README on the same host requires Stratosphere Lab authorization. A local copy is not permitted until that contradiction is resolved. This repository does not vendor dataset bytes.",
+        "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-34-1/README.md"
+      },
+      "label_timing": {
+        "status": "recorded",
+        "assigned_by": "An analyst at the Stratosphere Laboratory, using manual pcap review and the Flaber script on Zeek conn.log flows. The dataset authors named on the page are Sebastian Garcia, Agustin Parmisano, and Maria Jose Erquiaga.",
+        "method": "The original pcap is analysed, suspicious flows are marked, and Flaber compares each closed Zeek connection with labeling rules. The labeled file is bro/conn.log.labeled. Published rule descriptions use destination IP, destination port, response size, periodicity, and similarity to known botnet patterns.",
+        "available_at_decision_time": false,
+        "after_flow_ends": true,
+        "episode_intervals_in_text": false,
+        "timezone_offset_published": false,
+        "split_ready": false,
+        "limit": "The label is written onto a closed Zeek flow after analysis. It is not available at decision time. Capture 34-1 states Fri Dec 21 15:49:28 CET 2018 as a timeline start. That line is one scenario clock, not a packet timestamp, and the other scenario offsets were not all transcribed. Destination IP, destination port, and response size are label proxies.",
+        "source_url": "https://www.stratosphereips.org/datasets-iot23"
+      },
+      "provenance": {
+        "captured_by": "Stratosphere Laboratory, AIC group, FEL, CTU University, Czech Republic. Funded by Avast Software.",
+        "site": "Controlled network with an internet connection. Malicious scenarios run one malware sample on a Raspberry Pi. Benign scenarios capture a Philips HUE lamp, an Amazon Echo, and a Somfy smart door lock, each real hardware.",
+        "example_device": "CTU-IoT-Malware-Capture-34-1 names origin device RPi02 and infected device 192.168.1.195.",
+        "source_url": "https://www.stratosphereips.org/datasets-iot23"
+      },
+      "episodes": {
+        "independent_scenarios": 23,
+        "malicious_scenarios": 20,
+        "benign_scenarios": 3,
+        "one_mixed_capture": false,
+        "note": "Twenty malware executions and three benign device captures are separate scenarios. Benign and malicious traffic are not one mixed capture. Rotations of one infection are one episode."
+      },
+      "truncation": {
+        "publisher_claim": "The dataset page and the scenario README call the .pcap the original capture. They do not state a snaplen and do not say whether original length equals captured length. A capinfos sidecar is published beside CTU-IoT-Malware-Capture-34-1 and was not opened.",
+        "snaplen_named": false,
+        "original_length_equals_captured_length": "not_stated",
+        "capinfos_opened": false,
+        "source_url": "https://www.stratosphereips.org/datasets-iot23"
+      },
+      "feature_map": {
+        "can_emit_contract": false,
+        "histogram_shannon_entropy_is_a_different_quantity": true,
+        "summary": "The labeled artifact is a Zeek conn.log. Payload byte counts must not be aliased to on-wire packet length. Per-packet original length, captured length, length mean, and sample variance are not published in that log. The pcap was not opened, and the publisher does not state snaplen, so the contract is not emitted.",
+        "source_urls": [
+          "https://www.stratosphereips.org/datasets-iot23",
+          "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/README.md"
+        ],
+        "fields": {
+          "packet_count_log1p": {
+            "contract_emits": false,
+            "status": "different_segmentation",
+            "note": "Zeek conn.log has orig_pkts and resp_pkts for a Zeek connection. Those counts use Zeek timeouts, not the live 120 second idle and 5 second active limits. The pcap was not opened."
+          },
+          "total_bytes_log1p": {
+            "contract_emits": false,
+            "status": "payload_bytes",
+            "note": "Zeek orig_bytes and resp_bytes are payload byte counts. orig_ip_bytes and resp_ip_bytes are connection IP byte totals. Neither is a sum of on-wire packet lengths. Payload bytes are not aliased to packet length."
+          },
+          "fwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "different_segmentation",
+            "note": "Zeek orig_pkts counts the originator of a Zeek connection. Contract forward is the first packet of a live segment. The pcap was not opened."
+          },
+          "bwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "different_segmentation",
+            "note": "Zeek resp_pkts counts the responder of a Zeek connection. It is not the live segment's backward count."
+          },
+          "fwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "payload_bytes",
+            "note": "Zeek orig_bytes is originator payload. It is not the on-wire forward byte total."
+          },
+          "bwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "payload_bytes",
+            "note": "Zeek resp_bytes is responder payload. It is not the on-wire backward byte total."
+          },
+          "fwd_packet_ratio": {
+            "contract_emits": false,
+            "status": "counts_unavailable",
+            "note": "The ratio needs the contract forward and backward packet counts. Those counts are not emitted."
+          },
+          "fwd_byte_ratio": {
+            "contract_emits": false,
+            "status": "on_wire_bytes_unavailable",
+            "note": "The ratio needs on-wire byte totals. Payload totals are not those totals."
+          },
+          "duration_seconds_log1p": {
+            "contract_emits": false,
+            "status": "different_segmentation",
+            "note": "Zeek duration is the connection duration. The contract duration is the live segment in seconds. Pcap timestamps were not read."
+          },
+          "inter_arrival_mean_seconds_log1p": {
+            "contract_emits": false,
+            "status": "not_published",
+            "note": "The conn.log does not publish a mean packet inter-arrival in seconds. The pcap was not opened."
+          },
+          "packet_length_mean_log1p": {
+            "contract_emits": false,
+            "status": "original_length_not_demonstrated",
+            "note": "The conn.log does not publish a per-packet length mean. The publisher does not state snaplen. The capinfos sidecar was not opened. Captured length is not substituted for original length."
+          },
+          "packet_length_gaussian_differential_entropy_nats": {
+            "contract_emits": false,
+            "status": "variance_not_published",
+            "note": "Per-packet sample variance is not in the conn.log, so 0.5*ln(2*pi*e*sigma^2) nats cannot be emitted. Variance 0 would be 0. Histogram Shannon entropy is a different quantity."
+          },
+          "dst_port": {
+            "contract_emits": false,
+            "status": "zeek_responder_port",
+            "note": "id.resp_p is the Zeek responder port. The contract destination port is the first packet's destination in the live segment. The published label rules also use a suspicious destination port. The no-port schema omits destination port."
+          }
+        }
+      },
+      "sources": [
+        "https://www.stratosphereips.org/datasets-iot23",
+        "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/README.md",
+        "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-34-1/README.md",
+        "http://doi.org/10.5281/zenodo.4743746"
+      ]
+    },
+    "ctu-13-pcap": {
+      "dataset_id": "ctu-13-pcap",
+      "fetch_blocked": true,
+      "fetch_performed": false,
+      "role": "secondary packet candidate",
+      "artifact": "truncated mixed-traffic pcap",
+      "not_the_argus_table": true,
+      "license": {
+        "status": "verified",
+        "spdx": "CC-BY-2.0",
+        "permits_research_use": true,
+        "noncommercial_only": false,
+        "academic_use_only": false,
+        "academic_request_only": false,
+        "explicit_grant": "The MCFP CTU-13 index states that the licence is CC-BY and links the Creative Commons Attribution 2.0 deed. CC-BY 2.0 permits research use, including commercial use. Scenario READMEs allow use when the project and the authors are referenced.",
+        "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/README.md"
+      },
+      "redistribution": {
+        "status": "recorded",
+        "local_copy_permitted": true,
+        "publish_permitted": true,
+        "terms": "CC-BY 2.0 permits copying and redistribution with attribution. This repository does not vendor dataset bytes. The dataset page says the complete mixed pcap is not available for privacy. That limit applies to the untruncated mixed capture. The published truncated file is a different artifact.",
+        "source_url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "label_timing": {
+        "status": "recorded",
+        "assigned_by": "The CTU / Stratosphere authors. The dataset page says they manually labeled each scenario inside the NetFlow files.",
+        "method": "Scenario 42's README describes Background on every flow, then LEGITIMATE where filters match, then Botnet on flows to or from the infected IP. The bidirectional NetFlows are the published labeling. From-Botnet is the malware label on that page. To-Botnet is not treated as malicious there. The label is not stored on the truncated pcap.",
+        "available_at_decision_time": false,
+        "after_flow_ends": true,
+        "episode_intervals_in_text": false,
+        "timezone_offset_published": false,
+        "split_ready": false,
+        "limit": "Labels were written into closed NetFlow records after manual analysis. They are not available at decision time. The infected IP is a label proxy. Background is not verified benign. Scenario 42 states Wed ago 10 15:58:00 CEST 2011 and scenario 43 states CEST. Those lines are two capture narratives. Packet timestamps in the truncated files were not read, and the other scenario offsets were not all transcribed.",
+        "source_url": "https://www.stratosphereips.org/datasets-ctu13"
+      },
+      "provenance": {
+        "captured_by": "CTU University, Czech Republic, 2011, by the authors of the CTU-13 dataset.",
+        "site": "Scenario 42's README says the mixed capture was taken on the main router of the university network. The botnet-only pcap was taken on the infected virtual machine interface.",
+        "example_device": "Scenario 42 names infected host 147.32.84.165, a Windows XP virtual machine.",
+        "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-42/"
+      },
+      "episodes": {
+        "independent_scenarios": 13,
+        "one_mixed_capture": false,
+        "note": "Thirteen scenarios, each a separate malware execution. Inside one scenario the truncated file mixes background, normal, and one botnet. The botnet-only pcap is a different file."
+      },
+      "truncation": {
+        "publisher_claim": "Scenario READMEs state that the truncated pcap of the complete mixed capture keeps only the following starting bytes of each packet: TCP 54, UDP 42, ICMP 66. The README does not state that the pcap original-length field still holds the pre-truncation on-wire length.",
+        "tcp_prefix_bytes": 54,
+        "udp_prefix_bytes": 42,
+        "icmp_prefix_bytes": 66,
+        "snaplen_named": false,
+        "original_length_field_stated": false,
+        "complete_mixed_pcap_published": false,
+        "example_file": "capture20110810.truncated.pcap.bz2",
+        "description_page_status": "The README links https://stratosphereips.org/new-dataset-ctu-13-extended-now-includes-pcap-files-of-normal-traffic.html. A request for that page returned 404. The byte counts are taken from the scenario README.",
+        "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-42/"
+      },
+      "feature_map": {
+        "can_emit_contract": false,
+        "histogram_shannon_entropy_is_a_different_quantity": true,
+        "summary": "The publisher's stored prefix is captured length. Using 54, 42, or 66 bytes as the contract packet length would substitute captured length for original length. The file was not opened, so equality was not demonstrated. The Argus table remains a different, already rejected artifact.",
+        "source_urls": [
+          "https://www.stratosphereips.org/datasets-ctu13",
+          "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-42/"
+        ],
+        "fields": {
+          "packet_count_log1p": {
+            "contract_emits": false,
+            "status": "file_not_opened",
+            "note": "A truncated pcap has one record per stored packet, but this record does not open the file. The live 120 second idle and 5 second active segmentation was not run."
+          },
+          "total_bytes_log1p": {
+            "contract_emits": false,
+            "status": "captured_prefix",
+            "note": "Summing the stated TCP 54, UDP 42, and ICMP 66 prefixes would use captured length. Original length is not stated to survive truncation."
+          },
+          "fwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "direction_not_recovered",
+            "note": "Forward is the first packet's direction on a bidirectional 5-tuple. The truncated file was not opened, so direction was not recovered."
+          },
+          "bwd_packets_log1p": {
+            "contract_emits": false,
+            "status": "direction_not_recovered",
+            "note": "Backward is the opposite of the first packet's direction. The truncated file was not opened."
+          },
+          "fwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "captured_prefix",
+            "note": "Forward bytes would be captured prefixes unless original length is shown to be present and is the value used. That demonstration was not made."
+          },
+          "bwd_bytes_log1p": {
+            "contract_emits": false,
+            "status": "captured_prefix",
+            "note": "Backward bytes have the same captured-prefix gap as forward bytes."
+          },
+          "fwd_packet_ratio": {
+            "contract_emits": false,
+            "status": "counts_unavailable",
+            "note": "The ratio needs contract packet counts. Those counts were not emitted."
+          },
+          "fwd_byte_ratio": {
+            "contract_emits": false,
+            "status": "on_wire_bytes_unavailable",
+            "note": "The ratio needs on-wire byte totals. Captured prefixes are not those totals."
+          },
+          "duration_seconds_log1p": {
+            "contract_emits": false,
+            "status": "timestamps_not_read",
+            "note": "A pcap record can carry a timestamp. This record does not open the file, so duration in seconds was not recovered."
+          },
+          "inter_arrival_mean_seconds_log1p": {
+            "contract_emits": false,
+            "status": "timestamps_not_read",
+            "note": "Mean inter-arrival in seconds needs the per-packet timestamps. They were not read."
+          },
+          "packet_length_mean_log1p": {
+            "contract_emits": false,
+            "status": "captured_prefix",
+            "note": "The stated prefix lengths are captured length. The contract mean uses original packet length. Equality of the two lengths was not demonstrated."
+          },
+          "packet_length_gaussian_differential_entropy_nats": {
+            "contract_emits": false,
+            "status": "variance_not_available",
+            "note": "Sample variance of original packet length is not available from the stated prefix. 0.5*ln(2*pi*e*sigma^2) nats is not emitted. Histogram Shannon entropy is a different quantity."
+          },
+          "dst_port": {
+            "contract_emits": false,
+            "status": "transport_header_not_demonstrated",
+            "note": "The prefixes are sized for an Ethernet, IPv4, and transport header without options. The README does not say ports survive when options are present. The file was not opened. The no-port schema omits destination port."
+          }
+        }
+      },
+      "sources": [
+        "https://www.stratosphereips.org/datasets-ctu13",
+        "https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/README.md",
+        "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-42/",
+        "https://doi.org/10.1016/j.cose.2014.05.011"
       ]
     }
   }

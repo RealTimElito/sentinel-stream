@@ -2,7 +2,7 @@
 
 Registered 2026-12-13. This note is a preregistration. It extends `coordination/evidence/DETECT/METADATA_DATASET_PROTOCOL.md` and leaves the CIC-IDS2017 development-fold rules in `coordination/evidence/DETECT/DEVELOPMENT_FOLD_PROTOCOL.md` as they stand. It does not replace those files.
 
-No dataset is fetched. No capture is started. No model is fit. No threshold is retuned. Friday morning index 78426 onward, Friday DDoS, Infiltration, and PortScan are not read. `production_ready` stays false. Scorecard gates are not claimed.
+No dataset is fetched. No capture is started. No real corpus is fit. The synthetic packet path may run on contract fields. No threshold is retuned. Friday morning index 78426 onward, Friday DDoS, Infiltration, and PortScan are not read. `production_ready` stays false. Scorecard gates are not claimed.
 
 Parent commit for this plan: `3deb59ac8fa07bba8d2bd2d8b53989fae262da8f`.
 
@@ -36,7 +36,7 @@ Each name below is a candidate. CTU-13, CSE-CIC-IDS2018, and UNSW-NB15 now have 
 | --- | --- | --- | --- |
 | CIC-IDS2017 packet captures, Canadian Institute for Cybersecurity, University of New Brunswick | The measured CSV cannot supply addresses, protocol, source port, or packet timestamps. A packet capture would be a different file from that CSV. | The measured export's header is recorded in `coordination/evidence/DETECT/DATA_SPEC.md`. | License, redistribution, and label timing of any file other than the export already measured. Not fetched. |
 | CSE-CIC-IDS2018, Canadian Institute for Cybersecurity | A later public collection from the same publisher. | The license grant permits use and redistribution with citation. The published CICFlowMeter-V3 table does not emit the live contract. | License gate open. Score and fetch still blocked. Not fetched. |
-| CTU-13 botnet scenarios, Czech Technical University | Labeled botnet captures. Relevant only to a future question about a second botnet episode. | SPDX `CC-BY-2.0`. The published Argus bidirectional NetFlows do not name the contract fields. | License gate open. Score and fetch still blocked. Not fetched. |
+| CTU-13 botnet scenarios, Czech Technical University | Labeled botnet captures. Relevant only to a future question about a second botnet episode. | SPDX `CC-BY-2.0`. The published Argus bidirectional NetFlows do not name the contract fields. The truncated mixed pcaps are a separate candidate below. | License gate open for the published files. Score and fetch still blocked. Not fetched. |
 | UNSW-NB15, UNSW Canberra | A public corpus generated outside the CIC collection. | Academic-use only. The 49-feature names were not opened. The contract fields are not named in the retrieved prose. | Block remains. Not fetched. |
 | ISCX Botnet 2014, University of New Brunswick | An earlier public botnet collection. | Field compatibility with the live contract is unverified. | The same three records. Not fetched. |
 | Published NetFlow conversions of CSE-CIC-IDS2018 and UNSW-NB15, including tables cited as NF-CSE-CIC-IDS2018, NF-UNSW-NB15, and a merged NF-UQ-NIDS collection | Named so a NetFlow-only table is not treated as the live contract. The merged name itself is checked against the publisher's citation before any use of the name in a result. | A NetFlow record that lacks packet-length mean, packet-length sample variance, direction counts, and inter-arrival time in seconds is ineligible. | The same three records. Ineligibility does not authorize a fetch. Not fetched. |
@@ -76,6 +76,22 @@ Redistribution: the page grants academic use. It does not grant redistribution o
 Feature gaps: the homepage says Argus, Bro-IDS, and twelve algorithms produce 49 features, described in `UNSW-NB15_features.csv`. That CSV was not opened. Sarhan, Layeghy, Moustafa, and Portmann (`https://arxiv.org/abs/2011.09144`) name ports, timestamps, start and end time, and the TTL features `sttl`, `dttl`, and `ct_state_ttl`. They do not name a packet-length sample variance, a single packet-length mean, or a single mean inter-arrival in seconds. The contract cannot emit `packet_length_gaussian_differential_entropy_nats`. Histogram Shannon entropy is a different quantity and is not named. Destination port is named as an identifier the with-port schema could copy; the no-port schema omits it. The other contract fields stay unemitted. NF-UNSW-NB15 and NF-UQ-NIDS remain a different schema. The published 175,341 / 82,332 train and test files are not a time-ordered forward chain.
 
 Label-quality limit: labels come from the published ground-truth table and event list for IXIA PerfectStorm attacks mixed with real benign activity. They are retrospective and are not available at decision time. The same paper says the TTL features are extremely correlated with the labels; they are not contract features. No sensor timezone offset was stated on the pages that were read.
+
+## Packet candidates recorded 2026-12-15
+
+IoT-23 is the primary packet candidate. The CTU-13 truncated mixed pcaps are the secondary candidate. The Argus tables, the CSE-CIC-IDS2018 table, and the UNSW-NB15 table stay rejected. Publisher quotations, sensor provenance, label timing, and the snaplen claims are in `docs/research/PACKET_DATASET_QUALIFICATION.md`. That note is part of this preregistration. No pcap, capinfos file, or labeled flow was opened.
+
+| Rank | Dataset | License block | Feature verdict | Truncation verdict |
+| --- | --- | --- | --- | --- |
+| 1 | IoT-23 original pcaps | Index states SPDX `CC-BY-2.0`. Per-capture README requires Stratosphere Lab authorization. Local copy is not permitted. | Cannot emit either schema. Zeek payload bytes are not on-wire packet length. | Snaplen is not stated. Original and captured length are not shown to be equal. Capinfos was not opened. |
+| 2 | CTU-13 truncated mixed pcaps | SPDX `CC-BY-2.0`. Published files may be copied with attribution. The complete mixed pcap is unpublished. | Cannot emit either schema from the stated prefix. | TCP 54, UDP 42, and ICMP 66 starting bytes. Those prefixes are captured length. Original-length survival is not stated. |
+| 3 | CSE-CIC-IDS2018 flow table | Redistribution grant with citation. License gate does not block. | Cannot emit. Payload bytes are not on-wire length. | Not a pcap. |
+| 4 | CTU-13 Argus NetFlows | SPDX `CC-BY-2.0`. License gate does not block. | Cannot emit. Contract fields are not named. | Not the pcap candidate. |
+| 5 | UNSW-NB15 flow table | Academic use only. License blocks. | Cannot emit from the prose that was read. | Not a pcap. |
+
+The acquisition proposal for rank 1, which is still blocked: a later download would be `https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/iot_23_datasets_full.tar.gz` under the CC-BY 2.0 deed the index states, using the scenario `.pcap` files and leaving the small labeled-flow archive and the malware binaries unused. Binaries are not executed. The check that blocks the fetch today is the authorization sentence on the per-capture README, together with `can_emit_contract` false. `scripts/evaluate_cross_dataset.py --dataset iot-23` exits 2 and prints `fetched: false`.
+
+The preregistered packet evaluation, written before any real fit, covers unseen attack families, Bot detection, temporal transfer, feature dependence, and false-positive stability at 0.01%, 0.1%, 0.5%, and 1%. It includes an analysis of device identity, capture-environment shortcuts, and label leakage through IP, MAC, port, TTL, or scenario id. IoT-23 label rules already use destination IP, destination port, and response size. CTU-13 assigns botnet labels from the infected IP. Precision stays per-fold, equal-fold mean, pooled, and prevalence-adjusted. CIC-IDS2017 Bot remains the forward-chain unseen class: 122 development rows, recall 0 at the frozen 0.1% and 1% targets. The full design is in the packet note. `eval/cicids2017_validation.json` is not rewritten.
 
 ## Feature compatibility
 
@@ -130,7 +146,7 @@ On a dataset that has the 5-tuple, the group key adds capture or site id, source
 
 1. Before any fit, seal a final time span and at least one whole site. Those records are not requested, scored, trained on, or used to retune. A development measurement is not a holdout measurement.
 2. Order the remaining rows by capture calendar, then by sensor start time. A filename is not a start time.
-3. Fit duplicate and near-duplicate group keys on training rows only. A key match must not move a future observation into training or calibration. The CIC-IDS2017 development folds are not redrawn onto this rule.
+3. Fit duplicate and near-duplicate group keys on training rows only. A key match must not move a future observation into training or calibration. A later row that matches a training key stays in the test fold and is not moved into training or calibration. The CIC-IDS2017 development folds are not redrawn onto this rule.
 4. Calibration uses only observations earlier than the test fold, by capture order or by an explicit time key the dataset actually has, and a later capture must not calibrate an earlier one. Train uses only earlier observations than that calibration.
 5. Calibration is a group-preserving sample from the earlier blocks. It targets that dataset's own development-population attack prevalence, with a benign target of 50,000 rows when that many benign rows exist. A fold whose achieved mix is more than 0.02 away from that prevalence is marked unmatched and is reported as unmatched.
 

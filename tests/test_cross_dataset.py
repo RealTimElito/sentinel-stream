@@ -32,7 +32,11 @@ from src.ml.cross_dataset import (
 from src.ml.development_folds import threshold_at_target_fpr
 
 ROOT = Path(__file__).resolve().parents[1]
-REAL_DATASETS = ("ctu-13", "cse-cic-ids2018", "unsw-nb15")
+REAL_DATASETS = ("ctu-13", "ctu-13-pcap", "cse-cic-ids2018", "unsw-nb15", "iot-23")
+FUTURE_DUPLICATE_RULE = (
+    "A later row that matches a training key stays in the test fold and is not "
+    "moved into training or calibration."
+)
 ORDER_RULE = (
     "Calibration uses only observations earlier than the test fold, by capture "
     "order or by an explicit time key the dataset actually has, and a later "
@@ -325,6 +329,85 @@ def test_cli_refuses_an_unqualified_dataset_and_leaves_the_digest() -> None:
     assert "academic-use only" in payload["message"]
 
 
+def test_packet_candidates_stay_unfetched() -> None:
+    qualification = _qualification()
+    iot = qualification["datasets"]["iot-23"]
+    pcap = qualification["datasets"]["ctu-13-pcap"]
+    assert iot["fetch_performed"] is False
+    assert iot["fetch_blocked"] is True
+    assert iot["license"]["status"] == "conflict"
+    assert iot["license"]["spdx"] == "CC-BY-2.0"
+    assert iot["redistribution"]["local_copy_permitted"] is False
+    assert iot["feature_map"]["can_emit_contract"] is False
+    assert iot["truncation"]["capinfos_opened"] is False
+    assert pcap["fetch_performed"] is False
+    assert pcap["truncation"]["tcp_prefix_bytes"] == 54
+    assert pcap["truncation"]["udp_prefix_bytes"] == 42
+    assert pcap["truncation"]["icmp_prefix_bytes"] == 66
+    assert pcap["truncation"]["original_length_field_stated"] is False
+    assert pcap["feature_map"]["can_emit_contract"] is False
+    note = (ROOT / "docs" / "research" / "PACKET_DATASET_QUALIFICATION.md").read_text(
+        encoding="utf-8"
+    )
+    assert FUTURE_DUPLICATE_RULE in note
+    assert "sentinel.contract.c0fa614f6027ec613980" in note
+    assert "sentinel.contract.8d5a869048c0231fae69" in note
+    assert "/home/" not in note
+    assert "/mnt/" not in note
+    assert "password" not in note.lower()
+
+
+def test_future_duplicate_stays_in_the_test_fold() -> None:
+    """The protocol sentence and the fold must describe the same rule."""
+    protocol = (
+        ROOT / "coordination" / "evidence" / "DETECT" / "METADATA_DATASET_PROTOCOL.md"
+    ).read_text(encoding="utf-8")
+    qualification = (ROOT / "docs" / "research" / "DATASET_QUALIFICATION.md").read_text(
+        encoding="utf-8"
+    )
+    assert FUTURE_DUPLICATE_RULE in protocol
+    assert FUTURE_DUPLICATE_RULE in qualification
+    assert "A group takes its earliest block" not in protocol
+    train = [_row("train", "early", 1.0, 5.0)]
+    calibration = [
+        _row("calibration-drop", "middle", 2.0, 5.0),
+        _row("calibration-keep", "middle", 2.5, 6.0),
+    ]
+    future = [
+        _row("test-of-train", "late", 3.0, 5.0),
+        _row("test-of-calibration", "late", 3.5, 6.0),
+    ]
+    fold = make_fold("late", train, calibration, future)
+    assert [row.row_id for row in fold.train] == ["train"]
+    assert [row.row_id for row in fold.calibration] == ["calibration-keep"]
+    assert "calibration-drop" not in {row.row_id for row in fold.train}
+    assert [row.row_id for row in fold.test] == ["test-of-train", "test-of-calibration"]
+    assert max(row.order_key for row in fold.train) < min(row.order_key for row in fold.test)
+    assert max(row.order_key for row in fold.calibration) < min(row.order_key for row in fold.test)
+
+
+def test_cli_refuses_iot23_without_a_fetch() -> None:
+    before = hashlib.sha256((ROOT / VALIDATION_RELATIVE).read_bytes()).hexdigest()
+    completed = subprocess.run(
+        [sys.executable, "scripts/evaluate_cross_dataset.py", "--dataset", "iot-23"],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+        env={**os.environ, "PYTHONPATH": "."},
+    )
+    after = hashlib.sha256((ROOT / VALIDATION_RELATIVE).read_bytes()).hexdigest()
+    assert before == after == HISTORICAL_VALIDATION_SHA256
+    assert completed.returncode == 2
+    payload = json.loads(completed.stdout)
+    assert payload["dataset_id"] == "iot-23"
+    assert payload["refused"] is True
+    assert payload["fetched"] is False
+    assert payload["production_ready"] is False
+    assert "no dataset file was fetched" in payload["message"]
+    assert "feature map cannot emit the contract" in payload["message"]
+
+
 def test_protocol_sentences_are_in_the_notes() -> None:
     qualification = (ROOT / "docs" / "research" / "DATASET_QUALIFICATION.md").read_text(
         encoding="utf-8"
@@ -342,6 +425,9 @@ def test_protocol_sentences_are_in_the_notes() -> None:
         assert "/mnt/" not in text
     assert "scripts/evaluate_cross_dataset.py --dataset synthetic" in reproducibility
     assert "scripts/evaluate_cross_dataset.py --dataset ctu-13" in reproducibility
+    assert "scripts/evaluate_cross_dataset.py --dataset iot-23" in reproducibility
+    assert FUTURE_DUPLICATE_RULE in qualification
+    assert FUTURE_DUPLICATE_RULE in protocol
     record = (ROOT / QUALIFICATION_RELATIVE).read_text(encoding="utf-8")
     assert "/home/" not in record
     assert "/mnt/" not in record

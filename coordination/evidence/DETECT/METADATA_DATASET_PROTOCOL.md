@@ -95,7 +95,7 @@ On the authorized CIC-IDS2017 development rows, every Bot row sits in the Friday
 
 ## Cross-dataset generalization
 
-A second dataset is scored only after it passes the license, redistribution, and label-timing gate above, and only when the deployment path can emit both `sentinel.flow` schemas from its rows. The operative preregistration is `docs/research/DATASET_QUALIFICATION.md`, together with the reproducibility pins in `docs/research/REPRODUCIBILITY.md`. The qualification record for CTU-13, CSE-CIC-IDS2018, and UNSW-NB15 is `docs/research/CROSS_DATASET_QUALIFICATION.json`.
+A second dataset is scored only after it passes the license, redistribution, and label-timing gate above, and only when the deployment path can emit both `sentinel.flow` schemas from its rows. The operative preregistration is `docs/research/DATASET_QUALIFICATION.md`, together with the packet note in `docs/research/PACKET_DATASET_QUALIFICATION.md` and the reproducibility pins in `docs/research/REPRODUCIBILITY.md`. The qualification record for CTU-13 Argus flows, the CTU-13 truncated mixed pcaps, CSE-CIC-IDS2018, UNSW-NB15, and IoT-23 is `docs/research/CROSS_DATASET_QUALIFICATION.json`.
 
 Calibration uses only observations earlier than the test fold, by capture order or by an explicit time key the dataset actually has, and a later capture must not calibrate an earlier one.
 
@@ -105,7 +105,7 @@ Duplicate and near-duplicate group keys are fit on training rows only, and a key
 
 These controls bind that preregistration to this protocol:
 
-- Near-duplicate flows share a group. A group takes its earliest block and does not cross train, calibration, and test. The same group does not cross from one dataset into another.
+- Near-duplicate flows share a group key that is fit on training rows only. A later row that matches a training key stays in the test fold and is not moved into training or calibration. A calibration row that matches a training key is excluded from calibration and is not added to training. Calibration uses only earlier observations. The same group key does not cross from one dataset into another.
 - The threshold is frozen on calibration benign scores before test scores are used. Targets remain 0.01%, 0.1%, 0.5%, and 1%.
 - Every with-port result is paired with the no-port schema, trained and thresholded the same way.
 - Precision is reported as per-fold, equal-fold mean, pooled, and prevalence-adjusted. Those four numbers stay separate. Mean recall is not a selection rule.
