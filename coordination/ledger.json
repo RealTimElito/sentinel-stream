@@ -1,49 +1,110 @@
 {
   "ledger_version": 1,
-  "updated_at": "2026-12-06T16:02:54+0100",
+  "updated_at": "2026-12-12T10:40:21+0100",
+  "post_merge": {
+    "recorded_at": "2026-12-12T10:40:21+0100",
+    "fetch": "read-only git fetch origin main",
+    "origin_main_sha": "374912c16d295fc98f76790643d4a17426151ac0",
+    "origin_main_moved_by_this_record": false,
+    "parents": [
+      "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "ac27684b25706c5dde4b6623c4650aaf1945a81c"
+    ],
+    "subject": "Merge pull request #1 from RealTimElito/ci/sentinel-merge-candidate",
+    "local_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "local_main_moved": false,
+    "post_merge_ci_url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/48958593139",
+    "post_merge_ci_conclusion": "success",
+    "post_merge_ci_jobs": "black, flake8, mypy, pytest 109 passed",
+    "actions_rerun": false,
+    "pushed": false,
+    "pull_request_opened": false,
+    "deployed": false,
+    "live_capture": false,
+    "evidence": "coordination/evidence/W08/POST_MERGE.json",
+    "comparison_block": "left as the earlier baseline snapshot; this object is the current origin/main record",
+    "approved_labeled_holdout": false,
+    "detection_quality": "insufficient_evidence",
+    "recall": null,
+    "precision": null,
+    "false_positive_rate": null,
+    "dataset_downloaded": false,
+    "holdout_note": "No approved labeled holdout is in 374912c. docs/DATASET.md says fixture output and data/raw, including CIC-IDS2017 names, are not that holdout. eval/ time-holdout fields are a synthetic fixture split. No quality number was computed.",
+    "local_branch": "qual/post-merge",
+    "local_qualification_sha": "f9aaa95e32d5c21607b4ea5e9bfa5e8206f23022",
+    "local_qualification_pushed": false,
+    "fixture_checkpoint_marked_production": false,
+    "trained_production_model_claimed": false
+  },
   "repo": "https://github.com/RealTimElito/sentinel-stream",
   "workspace": "/home/tim/gigglebyte/sentinel-stream",
   "worktree": "/mnt/8TB1/tim/gigglebyte/sentinel-stream",
   "branch": "main",
-  "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+  "head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
   "plan_reference_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
   "comparison": {
-    "ahead_of_plan_sha": 0,
-    "behind_plan_sha": 0,
-    "commits_since_plan_sha": [],
-    "origin_head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
-    "working_tree_at_start": "clean",
-    "working_tree_after_w00": "untracked coordination/ only",
+    "product_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+    "integration_base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "local_head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "ahead_of_product_sha": 1,
+    "behind_product_sha": 0,
+    "commits_since_product_sha": [
+      {
+        "sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "subject": "Record the W00 baseline ledger and frozen interface inventory at 30533d27.",
+        "committed_at": "2026-12-06 16:22:32 +0100",
+        "paths": "coordination/ only"
+      }
+    ],
+    "product_path_diff_vs_30533d27": "empty",
+    "ahead_of_origin_main": 0,
+    "behind_origin_main": 0,
+    "ahead_of_last_reviewed_github_main": 0,
+    "last_reviewed_github_main": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
     "other_worktrees": [],
     "other_branches": [],
-    "open_pull_requests": [],
-    "open_issues": [],
-    "ci": {
-      "authenticated_account": "RealTimElito",
-      "writes_performed": false,
-      "latest_run": {
-        "id": 34642070016,
-        "conclusion": "success",
-        "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
-        "jobs": ["test:success", "lint:success"],
-        "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/34642070016"
-      }
-    }
+    "working_tree_before_this_update": "uncommitted coordination/LEDGER.md and coordination/ledger.json from the 16:27 and 17:06 attempts; preserved and extended",
+    "ci_on_product_sha": {
+      "id": 34642070016,
+      "conclusion": "success",
+      "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+      "jobs": [
+        "test:success",
+        "lint:success"
+      ],
+      "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/34642070016",
+      "disposition": "reused"
+    },
+    "ci_on_integration_base": {
+      "id": 47666542379,
+      "conclusion": "failure",
+      "head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/47666542379",
+      "jobs": [
+        "lint:failure",
+        "test:failure"
+      ],
+      "failed_step": "actions/setup-python@v5",
+      "error": "The version '3.9' with architecture 'x64' was not found for Ubuntu 26.04.",
+      "lint_and_test_steps": "skipped",
+      "disposition": "observed read-only; not re-triggered",
+      "classification": "GitHub runner image drift since the 2026-09-11 green run. Product source unchanged.",
+      "reconfirmed_at": "2026-12-06T17:06:02+0100",
+      "setup_python": "actions/setup-python@v5 python-version 3.9; Version 3.9 was not found in the local cache; lint and test steps skipped on both jobs."
+    },
+    "refs_rechecked_at": "2026-12-06T17:26:15+0100",
+    "refs_recheck": "git fetch origin; git ls-remote origin refs/heads/main; both match local HEAD. Product path diff vs 30533d27 excluding coordination/ is empty. Extra commit is coordination-only, so packet base is verified HEAD."
   },
   "plan": {
-    "filename": "Open-World Anomaly Detection for Acoustic Safety.pdf",
-    "path": "/home/tim/.cursor/projects/home-tim-gigglebyte-sentinel-stream/uploads/06953e44-fa04-4306-9e6b-daba6ff8692b/Open-World Anomaly Detection for Acoustic Safety.pdf",
-    "sha256": "14154ead0ba57bd590f48ee99c1cb6d6c489264aa5dfa36e90af658b5fee6565",
-    "pages": 2,
-    "kind": "SafeReaction master's thesis opportunity (acoustic anomaly detection, spring 2027)",
-    "work_item_ids_extracted": [],
-    "dependency_graph": {},
-    "shared_contracts_named": [],
-    "acceptance_tests_named": [],
-    "authorization_limits_named": [],
-    "concurrency_cap_named": null,
-    "numeric_gates_named": [],
-    "engineering_plan_present": false
+    "filename": "Sentinel_Stream_Agent_Development_Plan.md",
+    "path": "coordination/Sentinel_Stream_Agent_Development_Plan.md",
+    "sha256": "db246eb9d4fa029a830667c3d3d55fa6e5edf43dd6851f6a37fa35305ec49538",
+    "kind": "Sentinel Stream development specification",
+    "contains_W00_through_W09": true,
+    "release_scorecard_heading_seen": true,
+    "engineering_plan_present": true,
+    "thesis_pdf_used": false
   },
   "stale_assumptions": [
     {
@@ -72,7 +133,9 @@
     "kind": "repository interface inventory; the plan named no contracts",
     "snapshot_dir": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory",
     "manifest": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/MANIFEST.sha256",
-    "authorizes_edits": false
+    "authorizes_edits": false,
+    "left_in_place": true,
+    "note": "Beta interface inventory only. Not a v1 contract freeze. Not modified by the contract-close attempt."
   },
   "single_owner_shared_paths": [
     "src/inference/api.py",
@@ -166,10 +229,15 @@
       "objective": "Inspect main against the plan SHA, run supported checks, freeze a contract snapshot, and write this ledger. Do not implement features.",
       "dependencies": [],
       "worker": "W00 baseline worker",
-      "lease": {"owner": null, "expiry": null},
+      "lease": {
+        "owner": null,
+        "expiry": null
+      },
       "base_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
       "candidate_sha": null,
-      "write_scope": ["coordination/"],
+      "write_scope": [
+        "coordination/"
+      ],
       "budget": null,
       "state": "accepted",
       "acceptance_scope": "baseline inspection only",
@@ -182,17 +250,1095 @@
       "blockers": [
         "Attached PDF contains no implementable work breakdown. Later items cannot be extracted or dispatched."
       ]
+    },
+    {
+      "id": "W00",
+      "title": "Contract freeze",
+      "objective": "Freeze v1 contracts from the development specification and write disjoint packets for W01, W02, W03, W04, and W07.",
+      "dependencies": [
+        "Sentinel_Stream_Agent_Development_Plan.md"
+      ],
+      "worker": "W00 close",
+      "lease": {
+        "owner": null,
+        "expiry": null
+      },
+      "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "product_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+      "candidate_sha": null,
+      "write_scope": [
+        "coordination/Sentinel_Stream_Agent_Development_Plan.md",
+        "coordination/contracts/5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts/",
+        "coordination/LEDGER.md",
+        "coordination/ledger.json"
+      ],
+      "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+      "state": "accepted",
+      "acceptance_scope": "v1 contracts and W01/W02/W03/W04/W07 packets are readable, versioned, and reviewable. Not an implementation acceptance.",
+      "evidence": [
+        "coordination/Sentinel_Stream_Agent_Development_Plan.md",
+        "coordination/contracts/5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts/",
+        "coordination/LEDGER.md section W00 contract close"
+      ],
+      "review_findings": [],
+      "blockers": [],
+      "gate_decision": "accepted"
     }
   ],
   "eligible_dispatch_order": [],
-  "worker_packets": [],
-  "recommended_concurrent_workers": 0,
+  "worker_packets": [
+    {
+      "id": "W01",
+      "objective": "Own checkpoint bootstrap and production readiness. Add a trusted manifest with digest, provenance, model and feature versions, thresholds, and an evaluation reference. Use the constrained sentinel.checkpoint.v1 format. Production stays unready and declines scoring when the checkpoint is missing, corrupt, incompatible, or demo-only. Verify activation, rollback, and demo compatibility.",
+      "dependencies": [
+        "W00 contract freeze accepted"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "worker": "w01-model-readiness",
+      "lease": {
+        "owner": "w01-model-readiness",
+        "state": "leased",
+        "started_at": "2026-12-06T17:36:29+0100",
+        "record": "coordination/evidence/W01/LEASE.json"
+      },
+      "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "candidate_sha": "a514547196acb055a2ba81a0c8f52180bae1ca90",
+      "allowed_paths": [
+        "src/inference/api.py",
+        "src/inference/__init__.py",
+        "src/inference/readiness.py",
+        "src/inference/checkpoint.py",
+        "scripts/create_demo_model.py",
+        "configs/inference_config.yaml",
+        "tests/test_api.py",
+        "tests/test_readiness.py",
+        "tests/fixtures/readiness/"
+      ],
+      "forbidden_paths": [
+        "any path not listed in allowed_paths",
+        "src/ingestion/**",
+        "src/ml/**",
+        "src/utils/**",
+        "src/processing/**",
+        "src/ml/tgn_model.py",
+        "docker-compose.yml",
+        "Dockerfile.api",
+        "dashboard/**",
+        ".github/**",
+        "requirements.txt",
+        "requirements-ci.txt",
+        "requirements-durable.txt",
+        "pyproject.toml",
+        "environment.yml",
+        "Makefile",
+        "configs/tgn_config.yaml",
+        "models/**",
+        "data/**",
+        "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+      ],
+      "operations_allowed": [
+        "Edit only allowed_paths.",
+        "Add synthetic fixture checkpoints under tests/fixtures/readiness/.",
+        "Run local tests that do not bind host port 8000, do not capture live, and do not push.",
+        "Read the rest of the repository."
+      ],
+      "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+      "acceptance_tests": [
+        "Missing checkpoint: production_ready is false, production scoring declines, and GET /health can still show the process as live.",
+        "Corrupt checkpoint: production_ready is false and production scoring declines.",
+        "Incompatible model_config or feature_version: production_ready is false and production scoring declines.",
+        "demo_only checkpoint: POST /demo/predict returns PredictionResponse, and production scoring declines.",
+        "Activation with a fixture manifest whose threshold_approval is test sets production_ready true only inside that test. The evidence says this is not release approval.",
+        "Rollback restores the previous readiness value.",
+        "GET /health liveness stays distinct from production_ready.",
+        "The built-in synthetic POST /demo/predict path still returns a score.",
+        "process_redis_stream acknowledgement is unchanged.",
+        "No release-scorecard row is reported as measured."
+      ],
+      "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+      "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+      "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+      "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+      "stop_conditions": [
+        "Stop if a write would touch a path owned by another leased item.",
+        "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+        "Preserve local demo compatibility, including POST /demo/predict.",
+        "Do not bind host port 8000.",
+        "Do not commit or push.",
+        "src/inference/api.py is owned only by this packet. Do not change process_redis_stream acknowledgement. If decline cannot be implemented without that change, stop and report.",
+        "Do not treat config threshold 0.5, or a threshold_approval of test, as a release-approved threshold.",
+        "Do not edit src/ml/graph_construction.py or src/utils/feature_engineering.py.",
+        "Do not replace or commit models/tgn_model.pt."
+      ],
+      "acceptance_scope": "readiness/demo-compatibility only",
+      "dispatch_note": "Readiness and demo-compatibility accepted on local branch integration at b198b5dabe3562adf5b460d04c63253343062d2a. Scorecard rows stay open and unmeasured. This is not a release claim and not a re-dispatch.",
+      "integrated_by": "W01 integration",
+      "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a",
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W01/REVIEW.json",
+      "review_findings": [
+        {
+          "id": "W01-INFO-1",
+          "severity": "info",
+          "blocking": false,
+          "summary": "Redis is missing from the project venv. Judged an environment gap, not a product defect."
+        }
+      ],
+      "scorecard_rows_closed": false,
+      "scorecard": {
+        "recall": "unmeasured",
+        "precision": "unmeasured",
+        "latency": "unmeasured",
+        "availability": "unmeasured",
+        "rows_closed": false
+      },
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "integration": {
+        "branch": "integration",
+        "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "fast_forwarded": false,
+        "merge_commit": true,
+        "merge_strategy": "ort",
+        "merge_clean": true,
+        "parent_shas": [
+          "8d2835dadc3a96109f0919303df5465343178d35",
+          "a514547196acb055a2ba81a0c8f52180bae1ca90"
+        ],
+        "reason": "Approved candidate a514547196acb055a2ba81a0c8f52180bae1ca90 merged onto integration, whose tip was the accepted W02 SHA 8d2835dadc3a96109f0919303df5465343178d35. The merge was clean. W02 was not re-marked. W03, W04, and W07 were not merged.",
+        "primary_checkout_branch": "main",
+        "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_api.py tests/test_readiness.py -q --tb=line",
+        "test_cwd": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "test_exit_code": 0,
+        "test_summary": "10 passed, 2 warnings in 2.08s",
+        "companion_w02_test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line",
+        "companion_w02_test_exit_code": 0,
+        "companion_w02_test_summary": "25 passed, 1 warning in 1.72s",
+        "ports_bound": [],
+        "compose_started": false,
+        "pushed": false
+      }
+    },
+    {
+      "id": "W02",
+      "objective": "Version dataset lineage, seeds, dependencies, and feature processing. Split by time and by capture or environment before fitting. Prevent feature and temporal-state leakage. Compare TGN against a simple baseline, calibrate on validation data, and freeze thresholds before held-out evaluation. Produce a reproducible report and a candidate artifact. Qualify the pipeline on synthetic fixtures while approved real data is pending.",
+      "dependencies": [
+        "W00 contract freeze accepted"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "worker": "w02-evaluation",
+      "lease": {
+        "owner": "w02-evaluation",
+        "state": "leased",
+        "started_at": "2026-12-06T17:35:09+0100",
+        "record": "coordination/evidence/W02/LEASE.json"
+      },
+      "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "candidate_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "allowed_paths": [
+        "src/ml/training.py",
+        "src/ml/graph_construction.py",
+        "src/ml/__init__.py",
+        "src/ml/baseline.py",
+        "src/ml/evaluation.py",
+        "src/utils/feature_engineering.py",
+        "src/utils/__init__.py",
+        "scripts/train_model.py",
+        "scripts/prepare_dataset.py",
+        "scripts/download_dataset.py",
+        "configs/tgn_config.yaml",
+        "tests/test_dataset.py",
+        "tests/test_feature_engineering.py",
+        "tests/test_tgn.py",
+        "tests/test_evaluation.py",
+        "tests/fixtures/evaluation/",
+        "docs/DATASET.md",
+        "eval/"
+      ],
+      "forbidden_paths": [
+        "any path not listed in allowed_paths",
+        "src/inference/**",
+        "src/inference/api.py",
+        "src/ml/tgn_model.py",
+        "src/ml/explainability.py",
+        "src/ingestion/**",
+        "src/processing/**",
+        "scripts/create_demo_model.py",
+        "docker-compose.yml",
+        "Dockerfile.api",
+        "dashboard/**",
+        ".github/**",
+        "requirements.txt",
+        "requirements-ci.txt",
+        "requirements-durable.txt",
+        "pyproject.toml",
+        "environment.yml",
+        "Makefile",
+        "configs/inference_config.yaml",
+        "data/**",
+        "models/**",
+        "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+      ],
+      "operations_allowed": [
+        "Edit only allowed_paths.",
+        "Run fixture training and evaluation locally.",
+        "Record dependency versions inside eval/. Do not edit requirement files.",
+        "Read the rest of the repository."
+      ],
+      "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+      "acceptance_tests": [
+        "The lineage record includes dataset identity, the time split, the capture or environment split, the seed, dependency versions, and feature_version.",
+        "A fixture that leaks a future feature or a feature from another capture environment fails the leakage check and is not used to fit.",
+        "Held-out rows are not used to fit or to calibrate.",
+        "Thresholds cited by a held-out report are frozen before that report is computed.",
+        "The report compares TGN with a simple baseline on the same fixture split.",
+        "Calibration is fit on validation data only.",
+        "Any candidate artifact is sentinel.checkpoint.v1, or the report names the missing field. Fixture artifacts stay demo_only and use threshold_approval test.",
+        "The report states that the recall, precision, and false-positive scorecard rows are open and unmeasured.",
+        "scripts/download_dataset.py is not executed, and data/raw is not treated as approved held-out data."
+      ],
+      "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+      "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+      "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+      "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+      "stop_conditions": [
+        "Stop if a write would touch a path owned by another leased item.",
+        "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+        "Preserve local demo compatibility, including POST /demo/predict.",
+        "Do not bind host port 8000.",
+        "Do not commit or push.",
+        "Preserve the callable signatures already used by scripts/create_demo_model.py and src/inference/api.py: TemporalGraphDataset, TGNTrainer, collate_temporal_batch, extract_flow_features, NetworkGraphBuilder, and aggregate_flows_by_time_window. If a required change would break those callers, stop. Those callers are not in this packet.",
+        "Do not edit src/ml/tgn_model.py. If the baseline comparison cannot be done without editing it, stop and report.",
+        "Do not claim the 95 percent recall, 90 percent precision, or 1 percent false-positive gates.",
+        "Do not download datasets."
+      ],
+      "acceptance_scope": "fixture qualification only",
+      "dispatch_note": "Fixture qualification accepted on local branch integration at the candidate SHA. The W02 quality gate stays open. Recall, precision, and false-positive scorecard rows are unmeasured. This is not a release claim and not a re-dispatch.",
+      "integrated_by": "W02 integration",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W02/REVIEW.json",
+      "review_findings": [
+        {
+          "id": "W02-INFO-1",
+          "severity": "info",
+          "blocking": false,
+          "summary": "Committed checkpoint metadata omits model_state_dict. Not a fixture-qualification defect."
+        }
+      ],
+      "quality_gate": "open",
+      "release_quality_gate_claimed": false,
+      "scorecard_rows_open": [
+        {
+          "row": "Recall >= 95% on held-out data",
+          "status": "open",
+          "measured": false
+        },
+        {
+          "row": "Precision >= 90% on held-out data",
+          "status": "open",
+          "measured": false
+        },
+        {
+          "row": "False positives <= 1% on realistic benign traffic",
+          "status": "open",
+          "measured": false
+        }
+      ],
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "integration": {
+        "branch": "integration",
+        "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "fast_forwarded": true,
+        "merge_commit": false,
+        "parent_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "reason": "Local branch integration did not exist. It was created at the candidate. That commit's parent is the last integration base, so the update is a fast-forward. W01, W03, W04, and W07 were not merged.",
+        "primary_checkout_branch": "main",
+        "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "test_command": "TORCH_DEVICE=cpu PYTHONPATH=. /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line",
+        "test_cwd": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "test_exit_code": 0,
+        "test_summary": "25 passed, 1 warning in 1.73s",
+        "ports_bound": [],
+        "compose_started": false,
+        "download_executed": false,
+        "pushed": false
+      }
+    },
+    {
+      "id": "W03",
+      "objective": "Extend the existing capture path with versioned adapters for Zeek connections, Suricata EVE, offline PCAP replay, and flow metadata. Carry sensor identity and provenance on sentinel.event.v1 records. Verify deterministic replay, malformed-input handling, sensor isolation, and counters for rejects, drops, and backpressure.",
+      "dependencies": [
+        "W00 contract freeze accepted"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "worker": "w03-ingestion",
+      "lease": {
+        "owner": "w03-ingestion",
+        "state": "leased",
+        "started_at": "2026-12-06T17:34:47+0100",
+        "record": "coordination/evidence/W03/LEASE.json"
+      },
+      "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "candidate_sha": "c0eade6310b7b0ef5353d9f99be35d294de3e2d9",
+      "allowed_paths": [
+        "src/ingestion/capture.py",
+        "src/ingestion/__init__.py",
+        "src/ingestion/adapters/",
+        "src/ingestion/publish.py",
+        "src/ingestion/provenance.py",
+        "scripts/capture_live.py",
+        "scripts/replay_fixtures.py",
+        "tests/test_ingestion.py",
+        "tests/fixtures/ingestion/"
+      ],
+      "forbidden_paths": [
+        "any path not listed in allowed_paths",
+        "src/ingestion/redis_buffer.py",
+        "src/inference/**",
+        "src/ml/**",
+        "src/utils/**",
+        "src/processing/**",
+        "scripts/create_demo_model.py",
+        "docker-compose.yml",
+        "Dockerfile.api",
+        "dashboard/**",
+        ".github/**",
+        "requirements.txt",
+        "requirements-ci.txt",
+        "pyproject.toml",
+        "Makefile",
+        "data/**",
+        "models/**",
+        "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+      ],
+      "operations_allowed": [
+        "Edit only allowed_paths.",
+        "Parse synthetic Zeek, Suricata, PCAP, and flow-metadata fixtures offline.",
+        "Publish v1 events from src/ingestion/publish.py without editing redis_buffer.py.",
+        "Read the rest of the repository."
+      ],
+      "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+      "acceptance_tests": [
+        "Each of zeek_conn, suricata_eve, pcap_replay, and flow_metadata emits sentinel.event.v1 with sensor_id, source_id, provenance, and evidence_ref.",
+        "Replaying the same fixture twice yields the same event_id set and the same counts.",
+        "Malformed records increment the reject counter and are not emitted as accepted events.",
+        "Two sensor_id values keep separate counters.",
+        "A fixture that crosses a bounded queue increments the drop or backpressure counter.",
+        "Payload bytes from a synthetic PCAP fixture are absent from the event.",
+        "No live capture process is started. scripts/capture_live.py is not executed."
+      ],
+      "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+      "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+      "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+      "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+      "stop_conditions": [
+        "Stop if a write would touch a path owned by another leased item.",
+        "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+        "Preserve local demo compatibility, including POST /demo/predict.",
+        "Do not bind host port 8000.",
+        "Do not commit or push.",
+        "Do not execute scripts/capture_live.py and do not open a network interface.",
+        "Stop if publishing or PacketMetadata changes would require an edit to src/ingestion/redis_buffer.py or src/inference/api.py. New PacketMetadata fields must stay optional with defaults.",
+        "Do not treat an unapproved PCAP or data/raw file as approved passive replay."
+      ],
+      "acceptance_scope": "passive-ingestion fixture scope only",
+      "dispatch_note": "Passive-ingestion fixture scope accepted on local branch integration at ab8183d92840021e2747c6ca369d786887661bb3. Scorecard rows stay open and unmeasured. W04 was not marked. This is not a release claim and not a re-dispatch.",
+      "integrated_by": "W03 integration",
+      "integrated_sha": "ab8183d92840021e2747c6ca369d786887661bb3",
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W03/REVIEW.json",
+      "review_findings": [
+        {
+          "id": "redis-v1-field-boundary",
+          "severity": "none",
+          "blocking": false,
+          "summary": "The Redis v1-field boundary is acceptable and belongs to W04."
+        },
+        {
+          "id": "feature-version-unassigned",
+          "severity": "none",
+          "blocking": false,
+          "summary": "feature_version unassigned is not a W03 defect."
+        },
+        {
+          "id": "pcap-non-tcpudp-port-zero",
+          "severity": "low",
+          "blocking": false,
+          "summary": "The ICMP ports-0 note is non-blocking."
+        }
+      ],
+      "scorecard_rows_closed": false,
+      "scorecard": {
+        "rows_closed": false,
+        "recall": "unmeasured",
+        "precision": "unmeasured",
+        "latency": "unmeasured",
+        "availability": "unmeasured"
+      },
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "w04_marked": false,
+      "integration": {
+        "branch": "integration",
+        "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "fast_forwarded": false,
+        "merge_commit": true,
+        "merge_strategy": "ort",
+        "merge_clean": true,
+        "parent_shas": [
+          "b198b5dabe3562adf5b460d04c63253343062d2a",
+          "c0eade6310b7b0ef5353d9f99be35d294de3e2d9"
+        ],
+        "reason": "Approved candidate c0eade6310b7b0ef5353d9f99be35d294de3e2d9 merged onto integration, whose tip was the accepted W01 SHA b198b5dabe3562adf5b460d04c63253343062d2a. The merge was clean. W01 and W02 were not re-marked. W04 and W07 were not merged.",
+        "primary_checkout_branch": "main",
+        "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_ingestion.py -q --tb=line -p no:cacheprovider",
+        "test_cwd": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "test_exit_code": 0,
+        "test_summary": "23 passed in 0.17s",
+        "replay_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python scripts/replay_fixtures.py tests/fixtures/ingestion/zeek_conn.jsonl tests/fixtures/ingestion/suricata_eve.jsonl tests/fixtures/ingestion/pcap_replay.jsonl tests/fixtures/ingestion/flow_metadata.jsonl tests/fixtures/ingestion/malformed_zeek.jsonl tests/fixtures/ingestion/two_sensors.jsonl tests/fixtures/ingestion/naive_suricata.jsonl tests/fixtures/ingestion/duplicate_flow.jsonl tests/fixtures/ingestion/rejected_input_class.jsonl",
+        "replay_exit_code": 0,
+        "replay_summary": "nine synthetic fixtures, live_capture false, exit 0",
+        "companion_test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_api.py tests/test_readiness.py tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line -p no:cacheprovider",
+        "companion_test_exit_code": 0,
+        "companion_test_summary": "35 passed, 2 warnings in 2.14s",
+        "ports_bound": [],
+        "compose_started": false,
+        "capture_live": false,
+        "pushed": false
+      }
+    },
+    {
+      "id": "W04",
+      "objective": "Add a dedicated Redis consumer, PostgreSQL migrations, and idempotent result persistence. Commit before ACK. Reclaim stale pending records, bound retries, quarantine malformed records, and define retention and replay behavior. Prove that a worker killed after the database commit and before ACK recovers with one durable result. Verify duplicates, partial batches, out-of-order input, and broker or database failure.",
+      "dependencies": [
+        "W00 contract freeze accepted"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "dispatch_note": "Durable-fixture scope accepted on local branch integration at 85783553da3d228d2cb98498974180b661368a1a. Parent is the prior integrated SHA 3f6d035e3e45235e95a17064b62b3ffce6e34edb. tests/test_durable.py exited 0 and the companion pytest exited 0. Retention, RPO, RTO, and the capacity-loss gate stay open. W05 is eligible and was not dispatched. This is not a release claim and not a re-dispatch.",
+      "worker": "w04-durable",
+      "lease": {
+        "owner": "w04-durable",
+        "state": "leased",
+        "started_at": "2026-12-06T18:02:21+0100",
+        "record": "coordination/evidence/W04/LEASE.json"
+      },
+      "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "candidate_sha": "09e9b1101e177db116094bde1992aea5e7f5b7c9",
+      "allowed_paths": [
+        "src/ingestion/redis_buffer.py",
+        "src/processing/",
+        "migrations/",
+        "requirements-durable.txt",
+        "tests/test_durable.py",
+        "tests/fixtures/durable/"
+      ],
+      "forbidden_paths": [
+        "any path not listed in allowed_paths",
+        "src/inference/api.py",
+        "src/inference/**",
+        "src/ingestion/capture.py",
+        "src/ingestion/__init__.py",
+        "src/ingestion/adapters/**",
+        "src/ingestion/publish.py",
+        "src/ingestion/provenance.py",
+        "src/ml/**",
+        "src/utils/**",
+        "docker-compose.yml",
+        "Dockerfile.api",
+        "dashboard/**",
+        ".github/**",
+        "requirements.txt",
+        "requirements-ci.txt",
+        "pyproject.toml",
+        "environment.yml",
+        "Makefile",
+        "data/**",
+        "models/**",
+        "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+      ],
+      "operations_allowed": [
+        "Edit only allowed_paths.",
+        "Run PostgreSQL and Redis only on ephemeral test ports. Do not edit Compose files.",
+        "Pin a PostgreSQL client in requirements-durable.txt. Do not add it to W07 requirement files in this lease.",
+        "Read the rest of the repository."
+      ],
+      "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+      "acceptance_tests": [
+        "A dedicated consumer, outside src/inference/api.py, reads the stream.",
+        "Migrations apply on a throwaway PostgreSQL database.",
+        "A repeated event_id produces one durable result.",
+        "ACK happens only after the durable commit.",
+        "Killing the worker after commit and before ACK recovers to one durable result.",
+        "Fixtures cover duplicates, partial batches, out-of-order event_timestamp, Redis failure, and PostgreSQL failure.",
+        "Stale pending records are reclaimed. The stale bound is recorded as an implementation bound, not a service level.",
+        "Retries are finite. The bound is recorded. Overflow is quarantine or an explicit loss count.",
+        "Malformed records are quarantined and counted.",
+        "Retention and replay behavior is defined. The retention duration is recorded as unagreed.",
+        "src/inference/api.py is unchanged by this packet.",
+        "The declared-capacity loss gate stays open."
+      ],
+      "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+      "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+      "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+      "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+      "stop_conditions": [
+        "Stop if a write would touch a path owned by another leased item.",
+        "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+        "Preserve local demo compatibility, including POST /demo/predict.",
+        "Do not bind host port 8000.",
+        "Do not commit or push.",
+        "Do not edit src/inference/api.py. If the durable path cannot be proven without that edit, stop and report it for a later coordinated lease with W01.",
+        "Do not edit docker-compose.yml, Dockerfiles, or W07 requirement files. Put the database client pin in requirements-durable.txt.",
+        "Do not publish host port 8000 or the host Redis port 6379.",
+        "Do not claim zero unexplained loss inside a declared capacity. Declared capacity is unknown.",
+        "Do not invent an agreed retention duration, RPO, or RTO."
+      ],
+      "acceptance_scope": "durable-fixture scope only",
+      "integrated_by": "W04 fix",
+      "integrated_sha": "85783553da3d228d2cb98498974180b661368a1a",
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W04/REVIEW.json",
+      "review_findings": [
+        {
+          "id": "add-packet-beta-shape-quarantined",
+          "severity": "info",
+          "blocking": false,
+          "summary": "add_packet still stores beta packet fields. The consumer persists v1 events from its fixture path. Accepted for this lease by the reviewer."
+        },
+        {
+          "id": "approximate-trim-still-uncounted",
+          "severity": "info",
+          "blocking": false,
+          "summary": "Approximate XTRIM does not close explicit loss accounting. The capacity-loss gate stays open."
+        },
+        {
+          "id": "quarantine-acks-after-the-row-is-stored",
+          "severity": "info",
+          "blocking": false,
+          "summary": "A committed quarantine row is acknowledged and is not counted as a durable commit."
+        }
+      ],
+      "scorecard_rows_closed": false,
+      "retention_duration": "unagreed",
+      "recovery_point_objective": "unagreed",
+      "recovery_time_objective": "unagreed",
+      "capacity_loss_gate": "open",
+      "w05_marked": false,
+      "accepted": true,
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "integration": {
+        "branch": "integration",
+        "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "fast_forwarded": false,
+        "merge_commit": true,
+        "merge_strategy": "ort",
+        "merge_clean": true,
+        "parent_shas": [
+          "dd865b6564038cd08975e9a33361d5bc5300e445",
+          "09e9b1101e177db116094bde1992aea5e7f5b7c9"
+        ],
+        "reason": "The guard in tests/test_durable.py now runs git diff --exit-code on 5b97c8fb06cd4a78e66408d7c036a0fd72935783..09e9b1101e177db116094bde1992aea5e7f5b7c9 for src/inference/api.py. That range is the W04 candidate against the product base. The candidate does not change api.py. The accepted W01 readiness edit remains on the integrated tree and is outside this check. On 85783553da3d228d2cb98498974180b661368a1a, tests/test_durable.py exited 0 (23 passed) and the companion pytest exited 0 (58 passed, 2 warnings). Retention, RPO, RTO, and the capacity-loss gate stay open. W05 is eligible and was not dispatched.",
+        "primary_checkout_branch": "main",
+        "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "durable_test_command": "TORCH_DEVICE=cpu PYTHONPATH=. W04_REDIS_PORT=16379 W04_DATABASE_URL=postgresql://sentinel@127.0.0.1:15432/sentinel_durable /home/tim/gigglebyte/sentinel-stream/venv/bin/pytest tests/test_durable.py -q --tb=line",
+        "durable_test_cwd": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "durable_test_exit_code": 0,
+        "durable_test_summary": "23 passed in 2.47s on 85783553da3d228d2cb98498974180b661368a1a",
+        "companion_test_command": "TORCH_DEVICE=cpu PYTHONPATH=. /home/tim/gigglebyte/sentinel-stream/venv/bin/pytest tests/test_api.py tests/test_readiness.py tests/test_ingestion.py tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line",
+        "companion_test_exit_code": 0,
+        "companion_test_summary": "58 passed, 2 warnings in 2.46s",
+        "ports_bound": [
+          "127.0.0.1:16379",
+          "127.0.0.1:15432"
+        ],
+        "ports_not_published": [
+          6379,
+          8000,
+          3000,
+          8443
+        ],
+        "compose_project": "w04-fix-durable",
+        "containers_removed": true,
+        "compose_started": true,
+        "make_docker_up": false,
+        "capture_live": false,
+        "pip_install": false,
+        "pushed": false,
+        "prior_not_accepted": {
+          "integrated_sha": "3f6d035e3e45235e95a17064b62b3ffce6e34edb",
+          "durable_test_exit_code": 1,
+          "durable_test_summary": "1 failed, 22 passed in 2.61s. Failed: tests/test_durable.py::test_inference_api_is_unchanged. git diff --exit-code against base 5b97c8f of src/inference/api.py returned 1 because the integration parent already contains the accepted W01 api.py. The merge commit did not change api.py.",
+          "companion_test_exit_code": 0,
+          "companion_test_summary": "58 passed, 2 warnings in 2.85s",
+          "reason": "Candidate 09e9b1101e177db116094bde1992aea5e7f5b7c9 merged cleanly onto integration. The merge did not change src/inference/api.py or src/ingestion/publish.py. On the integrated SHA, tests/test_durable.py exited 1 because test_inference_api_is_unchanged diffs src/inference/api.py against base 5b97c8fb06cd4a78e66408d7c036a0fd72935783, and that diff is the already-accepted W01 readiness change present on parent dd865b6564038cd08975e9a33361d5bc5300e445. 22 other durable tests passed. The companion pytest exited 0 (58 passed). Acceptance requires both pytest commands to exit 0, so W04 is not accepted. Retention, RPO, RTO, and the capacity-loss gate stay open. W05 was not marked and was not dispatched.",
+          "compose_project": "w04-integration-durable"
+        },
+        "fix_sha": "85783553da3d228d2cb98498974180b661368a1a",
+        "fix_parent_sha": "3f6d035e3e45235e95a17064b62b3ffce6e34edb",
+        "fix_paths": [
+          "tests/test_durable.py"
+        ],
+        "api_py_edited": false,
+        "publish_py_edited": false,
+        "evidence": "coordination/evidence/W04/FIX.json"
+      },
+      "w05_dispatched": false,
+      "w05_eligible": true,
+      "w05_packet_written": false
+    },
+    {
+      "id": "W07",
+      "objective": "Own Compose, container builds, and GitHub Actions. Establish a supported runner and Python pairing and keep CPU CI. Add a production Compose profile with private data services, TLS ingress, secrets injection, non-root services where applicable, bounded capture privileges, and persistent stores. Add image, dependency, and release checks. Prepare the workflow locally. Do not push and do not re-trigger Actions. Hosted verification waits for remote-execution authorization. Integrated wiring after W04 and W05 is a later lease, not this packet.",
+      "dependencies": [
+        "W00 contract freeze accepted"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "dispatch_note": "Local deploy/CI scope accepted on local branch integration at dd865b6564038cd08975e9a33361d5bc5300e445. Hosted execution of ubuntu-26.04 + Python 3.11 is still unverified and blocks hosted CI acceptance of run 47666542379. The pair is not hosted-green. Scorecard rows stay open. W04 and W05 were not marked. This is not a release claim and not a re-dispatch.",
+      "worker": "w07-deploy-ci",
+      "lease": {
+        "owner": "w07-deploy-ci",
+        "state": "leased",
+        "started_at": "2026-12-06T17:56:36+0100",
+        "record": "coordination/evidence/W07/LEASE.json"
+      },
+      "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "candidate_sha": "ff6155883c87d3ef0773354104acccaf0b75b410",
+      "allowed_paths": [
+        "docker-compose.yml",
+        "Dockerfile.api",
+        "dashboard/Dockerfile",
+        "dashboard/nginx.conf",
+        ".github/workflows/ci.yml",
+        "requirements.txt",
+        "requirements-ci.txt",
+        "pyproject.toml",
+        "environment.yml",
+        "Makefile",
+        "scripts/setup.sh",
+        "scripts/install_system_deps.sh",
+        "scripts/secure_transmission.sh",
+        "deploy/"
+      ],
+      "forbidden_paths": [
+        "any path not listed in allowed_paths",
+        "src/**",
+        "dashboard/src/**",
+        "dashboard/package.json",
+        "configs/**",
+        "tests/**",
+        "scripts/create_demo_model.py",
+        "scripts/train_model.py",
+        "scripts/prepare_dataset.py",
+        "scripts/download_dataset.py",
+        "scripts/capture_live.py",
+        "scripts/replay_fixtures.py",
+        "requirements-durable.txt",
+        "docs/DATASET.md",
+        "eval/**",
+        "migrations/**",
+        "data/**",
+        "models/**",
+        "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+      ],
+      "operations_allowed": [
+        "Edit only allowed_paths.",
+        "Name a runner image and Python version in the workflow file without pushing it.",
+        "Keep the CPU PyTorch install path.",
+        "Document the production profile in compose and deploy/.",
+        "Read the rest of the repository."
+      ],
+      "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+      "acceptance_tests": [
+        "The workflow names an explicit runner image and Python version as a pair. The evidence records that actions/setup-python@v5 could not find Python 3.9 on Ubuntu 26.04 in run 47666542379, so lint and test were skipped.",
+        "The pair is not claimed to be hosted-green. Actions is not re-triggered.",
+        "CPU CI remains: the workflow still installs torch from the CPU index.",
+        "A production Compose profile keeps data services off host-published interfaces and records TLS ingress, secrets injection, non-root services where applicable, bounded capture privileges, and persistent stores.",
+        "Image, dependency, and release check commands exist and are shown locally without a push.",
+        "This lease does not wire W04 or W05 source into the image. If that wiring needs their files, stop."
+      ],
+      "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+      "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+      "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+      "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+      "stop_conditions": [
+        "Stop if a write would touch a path owned by another leased item.",
+        "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+        "Preserve local demo compatibility, including POST /demo/predict.",
+        "Do not bind host port 8000.",
+        "Do not commit or push.",
+        "Do not push, open a pull request, or re-trigger GitHub Actions. Hosted verification stays unauthorized.",
+        "Do not claim hosted CI is green.",
+        "Do not edit src/inference/api.py or any path owned by W01, W02, W03, or W04.",
+        "Do not run make docker-up. It publishes host port 8000.",
+        "Do not commit secrets or real certificates.",
+        "Integrated wiring after W04 and W05 is outside this lease."
+      ],
+      "acceptance_scope": "local deploy/CI scope only",
+      "integrated_by": "W07 integration",
+      "integrated_sha": "dd865b6564038cd08975e9a33361d5bc5300e445",
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W07/REVIEW.json",
+      "review_findings": [
+        {
+          "id": "W07-INFO-1",
+          "severity": "info",
+          "blocking": false,
+          "path": "deploy/docker-compose.prod.yml",
+          "summary": "REDIS_PASSWORD is injected and is not passed to redis-server. Info note, not a blocker."
+        }
+      ],
+      "scorecard_rows_closed": false,
+      "scorecard": {
+        "rows_closed": false,
+        "recall": "unmeasured",
+        "precision": "unmeasured",
+        "latency": "unmeasured",
+        "availability": "unmeasured"
+      },
+      "hosted_ci_acceptance": "open",
+      "hosted_pair": "ubuntu-26.04 + Python 3.11",
+      "hosted_execution": "unverified",
+      "hosted_run_still_blocking": 47666542379,
+      "claimed_hosted_green": false,
+      "w04_marked": false,
+      "w05_marked": false,
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "integration": {
+        "branch": "integration",
+        "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "fast_forwarded": false,
+        "merge_commit": true,
+        "merge_strategy": "ort",
+        "merge_clean": true,
+        "parent_shas": [
+          "ab8183d92840021e2747c6ca369d786887661bb3",
+          "ff6155883c87d3ef0773354104acccaf0b75b410"
+        ],
+        "reason": "Approved candidate ff6155883c87d3ef0773354104acccaf0b75b410 merged onto integration, whose tip was the accepted W03 SHA ab8183d92840021e2747c6ca369d786887661bb3. The merge was clean. W01, W02, and W03 were not re-marked. W04 and W05 were not marked. Hosted execution of ubuntu-26.04 + Python 3.11 was not run.",
+        "primary_checkout_branch": "main",
+        "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "check_local_command": "bash deploy/check_local.sh",
+        "check_local_cwd": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "check_local_exit_code": 0,
+        "check_local_summary": "LOCAL_CHECK=pass image=ok. make docker-up was not run. Ports 6379, 8000, 3000, and 8443 stayed closed. No containers left for project sentinel-w07-localcheck.",
+        "test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_api.py tests/test_readiness.py tests/test_ingestion.py tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line -p no:cacheprovider",
+        "test_cwd": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+        "test_exit_code": 0,
+        "test_summary": "58 passed, 2 warnings in 2.29s",
+        "ports_bound": [],
+        "compose_started": false,
+        "capture_live": false,
+        "pushed": false,
+        "claimed_hosted_green": false
+      }
+    },
+    {
+      "id": "W05",
+      "objective": "After W01 and W04, add versioned alert, incident, asset, feedback, audit, and export interfaces with authentication and RBAC on synthetic fixtures.",
+      "dependencies": [
+        "W01 accepted for readiness and demo-compatibility",
+        "W04 accepted for durable-fixture scope"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "dispatch_note": "Analyst-API fixture scope accepted on local branch integration at 34058d97d0703f8f51a086f2d574129bc94990ab by fast-forward from 85783553da3d228d2cb98498974180b661368a1a. All three pytest commands exited 0. Scorecard rows, severity-as-release-scale, retention, RPO, RTO, and the hosted CI gate stay open. W06 is eligible for the coordinator to dispatch and was not dispatched. This is not a release claim.",
+      "worker": "w05-analyst-api",
+      "lease": {
+        "owner": "w05-analyst-api",
+        "state": "leased",
+        "started_at": "2026-12-06T18:51:31+0100",
+        "record": "coordination/evidence/W05/LEASE.json"
+      },
+      "base_sha": "85783553da3d228d2cb98498974180b661368a1a",
+      "candidate_sha": "34058d97d0703f8f51a086f2d574129bc94990ab",
+      "acceptance_scope": "analyst-API fixture scope only",
+      "integrated_by": "W05 integration",
+      "integrated_sha": "34058d97d0703f8f51a086f2d574129bc94990ab",
+      "fast_forwarded": true,
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W05/FIX_REVIEW.json",
+      "scorecard_rows_closed": false,
+      "severity_as_release_scale": "open",
+      "severity_scale_status": "not_a_release_scale",
+      "retention_duration": "unagreed",
+      "recovery_point_objective": "unagreed",
+      "recovery_time_objective": "unagreed",
+      "hosted_ci_acceptance": "open",
+      "accepted": true,
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "w06_marked": false,
+      "w06_dispatched": false,
+      "w06_eligible_for_coordinator": true,
+      "evidence": "coordination/evidence/W05/INTEGRATION.json",
+      "pytest_exit_codes": {
+        "analyst_api_readiness": 0,
+        "durable": 0,
+        "ingestion_dataset_features_tgn_evaluation": 0
+      }
+    },
+    {
+      "id": "W06",
+      "objective": "After W05, extend the React dashboard for search, topology, alert and incident timelines, sensor health, and feedback. Add a SIEM export with stable IDs, redaction, and persistent cursor recovery.",
+      "dependencies": [
+        "W05 accepted for analyst-API fixture scope"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "dispatch_note": "Dashboard and SIEM-fixture scope accepted on local branch integration at 5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7 by fast-forward from 34058d97d0703f8f51a086f2d574129bc94990ab. All three pytest commands exited 0. Scorecard rows and the hosted CI gate stay open. Hosted execution of Ubuntu 26.04 and Python 3.11 is still unverified. W08 is eligible for the coordinator and was not dispatched. This is not a release claim.",
+      "worker": "w06-dashboard-siem",
+      "lease": {
+        "owner": "w06-dashboard-siem",
+        "state": "leased",
+        "started_at": "2026-12-06T19:40:16+0100",
+        "record": "coordination/evidence/W06/LEASE.json"
+      },
+      "base_sha": "34058d97d0703f8f51a086f2d574129bc94990ab",
+      "candidate_sha": "5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7",
+      "acceptance_scope": "dashboard and SIEM-fixture scope only",
+      "integrated_by": "W06 integration",
+      "integrated_sha": "5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7",
+      "fast_forwarded": true,
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W06/FIX_REVIEW.json",
+      "scorecard_rows_closed": false,
+      "severity_as_release_scale": "open",
+      "severity_scale_status": "not_a_release_scale",
+      "retention_duration": "unagreed",
+      "recovery_point_objective": "unagreed",
+      "recovery_time_objective": "unagreed",
+      "hosted_ci_acceptance": "open",
+      "hosted_pair": "ubuntu-26.04 + Python 3.11",
+      "hosted_execution": "unverified",
+      "accepted": true,
+      "pushed": false,
+      "github_written": false,
+      "ledger_committed": false,
+      "w08_marked": false,
+      "w08_dispatched": false,
+      "w08_eligible_for_coordinator": true,
+      "evidence": "coordination/evidence/W06/INTEGRATION.json",
+      "pytest_exit_codes": {
+        "siem_analyst_api_readiness": 0,
+        "ingestion_dataset_features_tgn_evaluation": 0,
+        "durable": 0
+      }
+    },
+    {
+      "id": "W08",
+      "objective": "After W02-W07, verify the full ingest-to-alert path on synthetic fixtures, including overload, restart, backup/restore, and rollback. Publish the candidate SHA and operator runbooks. Measured operating envelope, RPO/RTO, and signed artifacts stay outside this acceptance.",
+      "dependencies": [
+        "W02 through W07 accepted for their local scopes"
+      ],
+      "state": "accepted",
+      "dispatch_now": false,
+      "dispatch_note": "Local ingest-to-alert fixture slice accepted on local branch integration at 141253a481b09b12025499ff2ff98fef8489e2e2 by fast-forward from 5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7. Both pytest commands exited 0. Scorecard rows, agreed RPO/RTO, retention, hosted CI ubuntu-26.04 + Python 3.11, pilot authorization, and production promotion stay open. W09 is not eligible because pilot authorization is missing. W09 was not marked and was not dispatched. This is not a release claim.",
+      "worker": "w08-release-candidate",
+      "lease": {
+        "owner": "w08-release-candidate",
+        "state": "leased",
+        "started_at": "2026-12-06T20:14:55+0100",
+        "record": "coordination/evidence/W08/LEASE.json"
+      },
+      "base_sha": "5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7",
+      "candidate_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "acceptance_scope": "local ingest-to-alert fixture slice only",
+      "integrated_by": "W08 integration",
+      "integrated_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "fast_forwarded": true,
+      "merge_commit": false,
+      "review_verdict": "approve",
+      "review_record": "coordination/evidence/W08/REVIEW.json",
+      "reviewer_integrated": false,
+      "scorecard_rows_closed": false,
+      "open_gates": [
+        "scorecard recall",
+        "precision",
+        "false positives",
+        "p95 latency",
+        "unexplained loss",
+        "availability",
+        "agreed RPO/RTO",
+        "hosted CI ubuntu-26.04 + Python 3.11",
+        "pilot authorization",
+        "production promotion"
+      ],
+      "retention_duration": "unagreed",
+      "recovery_point_objective": "unagreed",
+      "recovery_time_objective": "unagreed",
+      "hosted_ci_acceptance": "open",
+      "hosted_pair": "ubuntu-26.04 + Python 3.11",
+      "hosted_execution": "unverified",
+      "pilot_authorization": "missing",
+      "production_promotion": "not authorized",
+      "accepted": true,
+      "pushed": false,
+      "github_written": false,
+      "actions_retriggered": false,
+      "ledger_committed": false,
+      "w09_marked": false,
+      "w09_dispatched": false,
+      "w09_eligible": false,
+      "w09_ineligible_reason": "pilot authorization is missing",
+      "evidence": "coordination/evidence/W08/INTEGRATION.json",
+      "path_continuation": {
+        "accepted": true,
+        "acceptance_scope": "local scored-path fixture only",
+        "reviewed": true,
+        "review_verdict": "approve",
+        "review_record": "coordination/evidence/W08/PATH_REVIEW.json",
+        "branch": "w08-path-fix",
+        "sha": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+        "parent": "141253a481b09b12025499ff2ff98fef8489e2e2",
+        "integrated": true,
+        "integrated_sha": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+        "integration_tip_before": "141253a481b09b12025499ff2ff98fef8489e2e2",
+        "fast_forwarded": true,
+        "merge_commit": false,
+        "entry_point": "run_scored_replay",
+        "entry_order": [
+          "replay",
+          "model inference",
+          "postgresql commit",
+          "redis acknowledgement"
+        ],
+        "checkpoint_label": "fixture",
+        "production_ready": false,
+        "readiness_reason": "checkpoint_demo_only",
+        "pytest_exit_codes": {
+          "test_scored_path": 0,
+          "test_release_slice": 0,
+          "test_durable": 0,
+          "pytest_tests": 0
+        },
+        "black_exit": 1,
+        "flake8_exit": 1,
+        "lint_findings_location": "pre-existing files only",
+        "dedup_reconciliation": "Publisher.submit drops 1 repeated source identity from the accepted count (4 source, 3 accepted) and does not XADD. republish_first then writes the first accepted event again, so Redis XADD is 4. predict reads all 4 Redis bodies. DurableConsumer.handle drops that republished identity from PostgreSQL rows (3 rows, 4 ACKs). Counts match the test. Product code was not changed.",
+        "hosted_candidate_sha": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+        "hosted_run_started": false,
+        "hosted_workflow_exercises_scored_path": true,
+        "timings_label": "local fixture measurements, not a closed latency gate",
+        "scorecard_gates_passed": [],
+        "note": "Fixture path calls InferenceService.predict before ResultStore.commit, then acknowledges. Accepted as a local fixture only. Hosted CI, if later authorized, targets this SHA. The hosted run has not been started.",
+        "evidence": "coordination/evidence/W08/FAST_FORWARD.json",
+        "prior_measurement": "coordination/evidence/W08/PATH.json"
+      },
+      "lint_fast_forward": {
+        "accepted": true,
+        "acceptance_scope": "local lint and production-worker fixture only",
+        "reviewed": true,
+        "review_verdict": "approve",
+        "review_record": "coordination/evidence/W08/LINT_REVIEW.json",
+        "branch": "w08-lint-worker",
+        "sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+        "parent": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+        "integrated": true,
+        "integrated_sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+        "integration_tip_before": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+        "fast_forwarded": true,
+        "merge_commit": false,
+        "qualification_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+        "qualification_moved": false,
+        "black_exit": 0,
+        "flake8_exit": 0,
+        "python": "3.12.12",
+        "mypy_exit": 1,
+        "mypy_blocking": false,
+        "pytest_exit_codes": {
+          "focused": 0,
+          "pytest_tests": 0
+        },
+        "pytest_focused_passed": 34,
+        "pytest_tests_passed": 104,
+        "demo_checkpoint_rejected_before_predict": true,
+        "production_ready": false,
+        "readiness_reason": "checkpoint_demo_only",
+        "hosted_candidate_sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+        "hosted_run_started": false,
+        "local_only_until_authorized_push": true,
+        "hosted_workflow_pytest_includes": [
+          "tests/test_scored_path.py",
+          "tests/test_production_worker.py"
+        ],
+        "scorecard_gates_passed": [],
+        "pushed": false,
+        "evidence": "coordination/evidence/W08/LINT_FAST_FORWARD.json"
+      },
+      "hosted_public_candidate": {
+        "sha": "b25850ac623b02145dca4d7738222becc467477d",
+        "branch": "ci/sentinel-hosted-deps",
+        "hosted_ci_gate": "passed for this SHA only",
+        "applies_to_local_integration": false,
+        "local_integration_sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+        "transfer": "This pass does not transfer. 9cfdc25de76a55f38ffe072fb545e1d6ecea82f5 has a different history. Neither SHA is an ancestor of the other.",
+        "local_integration_evidence_preserved": true,
+        "run_id": 48890566412,
+        "run_url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/48890566412",
+        "conclusion": "success",
+        "runner": "ubuntu-26.04",
+        "python": "CPython 3.11.18",
+        "black": "passed",
+        "flake8": "passed",
+        "pytest": "103 passed, 1 skipped",
+        "skip": "tests/test_durable.py::test_inference_api_is_unchanged",
+        "mypy": {
+          "errors": 72,
+          "files": 12,
+          "blocking": false,
+          "visible": true
+        },
+        "codecov_tokenless_upload": {
+          "visible": true,
+          "blocking": false,
+          "summary": "logged an error and did not fail the job"
+        },
+        "gates_open": [
+          "recall",
+          "precision",
+          "false-positive rate",
+          "availability",
+          "declared-load latency",
+          "RPO",
+          "RTO",
+          "retention",
+          "pilot authorization",
+          "production promotion"
+        ],
+        "evidence": "coordination/evidence/W08/HOSTED_CI_PASS.json",
+        "skip_explanation": "coordination/evidence/W08/SKIP_INFERENCE_API.json",
+        "merge_review_brief": "coordination/evidence/MERGE_REVIEW_BRIEF.md"
+      },
+      "pytest_exit_codes": {
+        "release_slice": 0,
+        "api_readiness_ingestion_durable_siem": 0
+      }
+    }
+  ],
+  "recommended_concurrent_workers": 3,
   "budget": {
-    "quote": "SafeReaction will therefore reward particularly well-executed thesis projects with SEK 30,000–50,000, based on the quality of the work, the technical contribution and its potential value for SafeReaction’s continued development.",
-    "engineering_budget_stated": false,
-    "remaining_stated": null
+    "numeric_budget_authorized": false,
+    "remaining_authorized_budget": "local execution only; no external spend authorized",
+    "note": "No numeric spend budget is authorized. Local dispatch is not blocked for lack of a currency figure. The historical thesis sentence retained in earlier ledger sections is not this programme's budget and is not restated here."
   },
-  "next_gate": "Obtain a development plan that lists work-item IDs, dependencies, shared contracts, acceptance tests, authorization limits, and measured detection, reliability, and availability targets before any implementation worker is dispatched.",
+  "next_gate": "origin/main is merge commit 374912c16d295fc98f76790643d4a17426151ac0. Parents are 5b97c8fb06cd4a78e66408d7c036a0fd72935783 and ac27684b25706c5dde4b6623c4650aaf1945a81c. Post-merge CI https://github.com/RealTimElito/sentinel-stream/actions/runs/48958593139 succeeded: black, flake8, mypy, pytest 109 passed. Local main was not moved and stays 5b97c8fb06cd4a78e66408d7c036a0fd72935783. This record was not pushed. Detection quality, agreed RPO/RTO, pilot authorization, and production promotion stay open. Earlier hosted CI run 48890566412 passed for b25850ac623b02145dca4d7738222becc467477d only. ubuntu-26.04, CPython 3.11.18, black passed, flake8 passed, pytest 103 passed and 1 skipped. The skip is tests/test_durable.py::test_inference_api_is_unchanged. This pass does not transfer to local integration 9cfdc25de76a55f38ffe072fb545e1d6ecea82f5, which has a different history. The accepted local integration evidence stays: black exit 0 and flake8 exit 0 on Python 3.12.12, mypy non-blocking, pytest tests/ 104 passed, demo checkpoint rejected before predict, production_ready false. w08-qualification stays 78a6fd5eea79c0ff02f03ad94c881bc09dfed44c. origin/main stays 5b97c8fb06cd4a78e66408d7c036a0fd72935783. mypy 72 errors in 12 files and the Codecov tokenless upload stay visible and non-blocking. Detection quality, availability, declared-load latency, RPO, RTO, retention, pilot authorization, and production promotion stay open. Pilot authorization is missing. Sensor and network are unset. W09 was not dispatched.",
   "unmeasured": [
     "Numeric detection, reliability, and availability targets (absent from the PDF; not measured).",
     "Python 3.9 CI toolchain (not installed; tests ran on Python 3.12.12).",
@@ -209,5 +1355,1875 @@
     "Fixtures and files already on disk only.",
     "No secrets in commits.",
     "Do not reset or overwrite another worker branch."
-  ]
+  ],
+  "history": [
+    {
+      "updated_at": "2026-12-12T10:40:21+0100",
+      "kind": "post_merge_main",
+      "origin_main_sha": "374912c16d295fc98f76790643d4a17426151ac0",
+      "parents": [
+        "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "ac27684b25706c5dde4b6623c4650aaf1945a81c"
+      ],
+      "local_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "local_main_moved": false,
+      "post_merge_ci_url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/48958593139",
+      "post_merge_ci_conclusion": "success",
+      "post_merge_ci_jobs": "black, flake8, mypy, pytest 109 passed",
+      "pushed_by_this_record": false,
+      "pull_request_opened": false,
+      "deployed": false,
+      "live_capture": false,
+      "evidence": "coordination/evidence/W08/POST_MERGE.json",
+      "approved_labeled_holdout": false,
+      "detection_quality": "insufficient_evidence",
+      "recall": null,
+      "precision": null,
+      "false_positive_rate": null,
+      "dataset_downloaded": false
+    },
+    {
+      "updated_at": "2026-12-11T23:46:00+0100",
+      "kind": "w08_hosted_ci_pass",
+      "applies_to_sha": "b25850ac623b02145dca4d7738222becc467477d",
+      "applies_to_local_integration": false,
+      "local_integration_sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+      "local_integration_moved": false,
+      "local_integration_evidence_preserved": true,
+      "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "origin_main_moved": false,
+      "qualification_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+      "qualification_moved": false,
+      "run_id": 48890566412,
+      "run_url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/48890566412",
+      "conclusion": "success",
+      "runner": "ubuntu-26.04",
+      "python": "CPython 3.11.18",
+      "black": "passed",
+      "flake8": "passed",
+      "pytest": "103 passed, 1 skipped",
+      "skip": "tests/test_durable.py::test_inference_api_is_unchanged",
+      "mypy_errors": 72,
+      "mypy_files": 12,
+      "mypy_blocking": false,
+      "codecov_tokenless_upload_blocking": false,
+      "gates_passed": [
+        "hosted CI ubuntu-26.04 + Python 3.11 for b25850ac623b02145dca4d7738222becc467477d only"
+      ],
+      "gates_open": [
+        "recall",
+        "precision",
+        "false-positive rate",
+        "availability",
+        "declared-load latency",
+        "RPO",
+        "RTO",
+        "retention",
+        "pilot authorization",
+        "production promotion"
+      ],
+      "pushed_by_this_record": false,
+      "pull_request_opened": false,
+      "merged": false,
+      "evidence": "coordination/evidence/W08/HOSTED_CI_PASS.json",
+      "skip_explanation": "coordination/evidence/W08/SKIP_INFERENCE_API.json",
+      "merge_review_brief": "coordination/evidence/MERGE_REVIEW_BRIEF.md",
+      "scorecard": "coordination/evidence/W08/SCORECARD.md"
+    },
+    {
+      "updated_at": "2026-12-09T21:12:15+0100",
+      "kind": "w08_lint_fast_forward",
+      "accepted": true,
+      "acceptance_scope": "local lint and production-worker fixture only",
+      "integration_sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+      "integration_tip_before": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+      "fast_forwarded": true,
+      "merge_commit": false,
+      "qualification_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+      "qualification_moved": false,
+      "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "origin_main_updated": false,
+      "pushed": false,
+      "actions_started": false,
+      "pytest_exit_codes": {
+        "focused": 0,
+        "pytest_tests": 0
+      },
+      "black_exit": 0,
+      "flake8_exit": 0,
+      "mypy_exit": 1,
+      "mypy_blocking": false,
+      "python": "3.12.12",
+      "demo_checkpoint_rejected_before_predict": true,
+      "production_ready": false,
+      "gates_passed": [],
+      "hosted_candidate_sha": "9cfdc25de76a55f38ffe072fb545e1d6ecea82f5",
+      "hosted_run_started": false,
+      "local_only_until_authorized_push": true,
+      "hosted_workflow_pytest_includes": [
+        "tests/test_scored_path.py",
+        "tests/test_production_worker.py"
+      ],
+      "evidence": "coordination/evidence/W08/LINT_FAST_FORWARD.json",
+      "scorecard": "coordination/evidence/W08/SCORECARD.md",
+      "decision_brief": "coordination/evidence/DECISION_BRIEF.md"
+    },
+    {
+      "updated_at": "2026-12-09T20:21:50+0100",
+      "kind": "w08_scored_path_fast_forward",
+      "accepted": true,
+      "acceptance_scope": "local scored-path fixture only",
+      "integration_sha": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+      "integration_tip_before": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "fast_forwarded": true,
+      "merge_commit": false,
+      "qualification_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+      "qualification_moved": false,
+      "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "origin_main_updated": false,
+      "pushed": false,
+      "actions_started": false,
+      "pytest_exit_codes": {
+        "test_scored_path": 0,
+        "test_release_slice": 0,
+        "test_durable": 0,
+        "pytest_tests": 0
+      },
+      "black_exit": 1,
+      "flake8_exit": 1,
+      "gates_passed": [],
+      "hosted_candidate_sha": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+      "hosted_run_started": false,
+      "hosted_workflow_exercises_scored_path": true,
+      "evidence": "coordination/evidence/W08/FAST_FORWARD.json",
+      "scorecard": "coordination/evidence/W08/SCORECARD.md",
+      "decision_brief": "coordination/evidence/DECISION_BRIEF.md"
+    },
+    {
+      "updated_at": "2026-12-08T23:56:34+0100",
+      "kind": "w08_path_continuation",
+      "accepted": false,
+      "integration_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "integration_moved": false,
+      "qualification_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+      "qualification_moved": false,
+      "path_fix_sha": "fb450da34e28e1e644880a4805ab0dc7e2d61422",
+      "path_fix_parent": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "path_fix_branch": "w08-path-fix",
+      "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "origin_main_updated": false,
+      "gates_passed": [],
+      "pushed": false,
+      "actions_started": false,
+      "hosted_candidate_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "evidence": "coordination/evidence/W08/PATH.json",
+      "scorecard": "coordination/evidence/W08/SCORECARD.md",
+      "decision_brief": "coordination/evidence/DECISION_BRIEF.md"
+    },
+    {
+      "updated_at": "2026-12-08T20:43:07+0100",
+      "kind": "w08_local_qualification",
+      "measured_candidate_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "record_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+      "record_branch": "w08-qualification",
+      "integration_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+      "integration_moved": false,
+      "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "gates_passed": [],
+      "pushed": false,
+      "actions_started": false,
+      "evidence": "coordination/evidence/W08/QUALIFICATION.json",
+      "scorecard": "docs/release/SCORECARD.md",
+      "decision_brief": "coordination/evidence/DECISION_BRIEF.md"
+    },
+    {
+      "updated_at": "2026-12-06T16:02:54+0100",
+      "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+      "plan_reference_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+      "comparison": {
+        "ahead_of_plan_sha": 0,
+        "behind_plan_sha": 0,
+        "commits_since_plan_sha": [],
+        "origin_head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+        "working_tree_at_start": "clean",
+        "working_tree_after_w00": "untracked coordination/ only",
+        "other_worktrees": [],
+        "other_branches": [],
+        "open_pull_requests": [],
+        "open_issues": [],
+        "ci": {
+          "authenticated_account": "RealTimElito",
+          "writes_performed": false,
+          "latest_run": {
+            "id": 34642070016,
+            "conclusion": "success",
+            "head_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+            "jobs": [
+              "test:success",
+              "lint:success"
+            ],
+            "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/34642070016"
+          }
+        }
+      },
+      "plan": {
+        "filename": "Open-World Anomaly Detection for Acoustic Safety.pdf",
+        "path": "/home/tim/.cursor/projects/home-tim-gigglebyte-sentinel-stream/uploads/06953e44-fa04-4306-9e6b-daba6ff8692b/Open-World Anomaly Detection for Acoustic Safety.pdf",
+        "sha256": "14154ead0ba57bd590f48ee99c1cb6d6c489264aa5dfa36e90af658b5fee6565",
+        "pages": 2,
+        "kind": "SafeReaction master's thesis opportunity (acoustic anomaly detection, spring 2027)",
+        "work_item_ids_extracted": [],
+        "dependency_graph": {},
+        "shared_contracts_named": [],
+        "acceptance_tests_named": [],
+        "authorization_limits_named": [],
+        "concurrency_cap_named": null,
+        "numeric_gates_named": [],
+        "engineering_plan_present": false,
+        "unrelated_to_v1_programme": true
+      },
+      "contract_revision": {
+        "id": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory",
+        "kind": "repository interface inventory; the plan named no contracts",
+        "snapshot_dir": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory",
+        "manifest": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/MANIFEST.sha256",
+        "authorizes_edits": false,
+        "left_in_place": true,
+        "note": "Beta interface inventory only. Not a v1 contract freeze. Not modified by the contract-close attempt."
+      },
+      "work_items": [
+        {
+          "id": "W00",
+          "title": "Baseline inspection",
+          "objective": "Inspect main against the plan SHA, run supported checks, freeze a contract snapshot, and write this ledger. Do not implement features.",
+          "dependencies": [],
+          "worker": "W00 baseline worker",
+          "lease": {
+            "owner": null,
+            "expiry": null
+          },
+          "base_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+          "candidate_sha": null,
+          "write_scope": [
+            "coordination/"
+          ],
+          "budget": null,
+          "state": "accepted",
+          "acceptance_scope": "baseline inspection only",
+          "evidence": [
+            "coordination/LEDGER.md",
+            "coordination/ledger.json",
+            "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/"
+          ],
+          "review_findings": [],
+          "blockers": [
+            "Attached PDF contains no implementable work breakdown. Later items cannot be extracted or dispatched."
+          ]
+        },
+        {
+          "id": "W00",
+          "title": "Contract freeze",
+          "objective": "Freeze the v1 contracts the Markdown plan actually specifies under coordination/contracts/<integration-base>-v1-contracts/ with MANIFEST.sha256. Do not edit product source.",
+          "dependencies": [
+            "Sentinel Stream v1.0 Markdown development plan"
+          ],
+          "worker": null,
+          "lease": {
+            "owner": null,
+            "expiry": null
+          },
+          "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+          "product_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+          "candidate_sha": null,
+          "write_scope": [
+            "coordination/LEDGER.md",
+            "coordination/ledger.json"
+          ],
+          "budget": null,
+          "state": "blocked",
+          "acceptance_scope": "v1 contract freeze not completed",
+          "evidence": [
+            "coordination/LEDGER.md section W00 contract-close attempt",
+            "coordination/ledger.json v1_markdown_plan.found=false"
+          ],
+          "review_findings": [],
+          "blockers": [
+            "Sentinel Stream v1.0 Markdown plan was not found in the working tree, searched local paths, Cursor uploads, or origin/main. No v1 contracts were frozen."
+          ]
+        }
+      ],
+      "eligible_dispatch_order": [],
+      "worker_packets": [],
+      "recommended_concurrent_workers": 0,
+      "budget": {
+        "quote": "SafeReaction will therefore reward particularly well-executed thesis projects with SEK 30,000\u201350,000, based on the quality of the work, the technical contribution and its potential value for SafeReaction\u2019s continued development.",
+        "engineering_budget_stated": false,
+        "remaining_stated": null
+      },
+      "next_gate": "Obtain a development plan that lists work-item IDs, dependencies, shared contracts, acceptance tests, authorization limits, and measured detection, reliability, and availability targets before any implementation worker is dispatched.",
+      "note": "Snapshot of ledger.json before the 2026-12-06T16:27:50+0100 contract-close attempt. Baseline inspection acceptance stands."
+    },
+    {
+      "updated_at": "2026-12-06T16:27:50+0100",
+      "kind": "contract-close attempt preserved before second search",
+      "worker": "W00 contract-close",
+      "head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "product_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+      "integration_base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "v1_markdown_plan_found": false,
+      "contract_revision_v1": null,
+      "w00_contract_freeze_state": "blocked",
+      "worker_packets": [],
+      "note": "Full 16:27 narrative remains in coordination/LEDGER.md section 'W00 contract-close attempt' and in the top-level fields this pass extends. This entry marks that those fields were kept."
+    },
+    {
+      "updated_at": "2026-12-06T17:06:51+0100",
+      "kind": "state immediately before W00 contract close",
+      "worker": "W00 contract-close",
+      "head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+      "v1_markdown_plan": {
+        "found": false,
+        "kind_required": "Sentinel Stream v1.0 Markdown development plan",
+        "excluded": {
+          "filename": "Open-World Anomaly Detection for Acoustic Safety.pdf",
+          "path": "/home/tim/.cursor/projects/home-tim-gigglebyte-sentinel-stream/uploads/06953e44-fa04-4306-9e6b-daba6ff8692b/Open-World Anomaly Detection for Acoustic Safety.pdf",
+          "reason": "Unrelated SafeReaction thesis PDF. Not used as scope."
+        },
+        "searched": [
+          "working tree (same inode as /mnt/8TB1/tim/gigglebyte/sentinel-stream), including docs/ and coordination/",
+          "/tmp *plan*.md, *development*.md, *sentinel*",
+          "~/Downloads, ~/Desktop, ~/Documents",
+          "Cursor project uploads (PDF only)",
+          "~/.cursor/plans and other Cursor upload directories",
+          "filename search *sentinel*stream*.md and *development*plan*.md under /home/tim, /tmp, /mnt/8TB1/tim",
+          "phrase search for capacity profile, model manifest, W03 ingestion, v1 event contract",
+          "origin/main at 5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+          "2026-12-06T17:06 second pass: exact filename Sentinel_Stream_Agent_Development_Plan.md still absent; see second_pass_searched"
+        ],
+        "work_item_ids_extracted": [],
+        "dependencies_extracted": {},
+        "write_scopes_extracted": {},
+        "acceptance_tests_extracted": [],
+        "contracts_extracted": [],
+        "authorization_extracted": null,
+        "metric_targets_extracted": [],
+        "open_decisions_extracted": [],
+        "budget_extracted": null,
+        "concurrency_cap_extracted": null,
+        "assignment_ids_not_extracted": [
+          "W00",
+          "W01",
+          "W02",
+          "W03",
+          "W04",
+          "W07"
+        ],
+        "exact_filename": "Sentinel_Stream_Agent_Development_Plan.md",
+        "readable_path": null,
+        "sha256": null,
+        "contains_W00_through_W09": false,
+        "release_scorecard_heading_seen": false,
+        "second_pass_at": "2026-12-06T17:06:02+0100",
+        "second_pass_searched": [
+          "workspace /home/tim/gigglebyte/sentinel-stream and /mnt/8TB1/tim/gigglebyte/sentinel-stream (same inode 2065:141492926)",
+          "/tmp, ~/Downloads, ~/Desktop, ~/Documents, ~/.cursor, ~/.cursor/plans",
+          "Cursor project uploads, attachments, and agent-tools under /home/tim/.cursor/projects/home-tim-gigglebyte-sentinel-stream/ (uploads contain only the unrelated thesis PDF)",
+          "recent *.md in those trees and under ~/.cursor-server (no file of this name; no file containing a release scorecard)",
+          "filename search for Sentinel_Stream_Agent_Development_Plan.md under /home/tim, /tmp, and /mnt/8TB1/tim",
+          "parent transcript b3014ba2 names the file as attached and does not store its bytes or a path",
+          "origin/main 5b97c8fb06cd4a78e66408d7c036a0fd72935783 does not add the plan"
+        ],
+        "blocker": "Sentinel_Stream_Agent_Development_Plan.md was not opened. No file containing W00-W09 and a release scorecard was found. Contracts and packets were not invented."
+      },
+      "contract_revision_v1": null,
+      "w00_contract_freeze_accepted": false,
+      "work_items": [
+        {
+          "id": "W00",
+          "title": "Baseline inspection",
+          "objective": "Inspect main against the plan SHA, run supported checks, freeze a contract snapshot, and write this ledger. Do not implement features.",
+          "dependencies": [],
+          "worker": "W00 baseline worker",
+          "lease": {
+            "owner": null,
+            "expiry": null
+          },
+          "base_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+          "candidate_sha": null,
+          "write_scope": [
+            "coordination/"
+          ],
+          "budget": null,
+          "state": "accepted",
+          "acceptance_scope": "baseline inspection only",
+          "evidence": [
+            "coordination/LEDGER.md",
+            "coordination/ledger.json",
+            "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/"
+          ],
+          "review_findings": [],
+          "blockers": [
+            "Attached PDF contains no implementable work breakdown. Later items cannot be extracted or dispatched."
+          ]
+        },
+        {
+          "id": "W00",
+          "title": "Contract freeze",
+          "objective": "Freeze the v1 contracts the Markdown plan actually specifies under coordination/contracts/<integration-base>-v1-contracts/ with MANIFEST.sha256. Do not edit product source.",
+          "dependencies": [
+            "Sentinel Stream v1.0 Markdown development plan"
+          ],
+          "worker": null,
+          "lease": {
+            "owner": null,
+            "expiry": null
+          },
+          "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+          "product_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+          "candidate_sha": null,
+          "write_scope": [
+            "coordination/LEDGER.md",
+            "coordination/ledger.json"
+          ],
+          "budget": null,
+          "state": "blocked",
+          "acceptance_scope": "v1 contract freeze not completed",
+          "evidence": [
+            "coordination/LEDGER.md section W00 contract-close attempt",
+            "coordination/ledger.json v1_markdown_plan.found=false",
+            "coordination/LEDGER.md section W00 contract-close attempt, second search"
+          ],
+          "review_findings": [],
+          "blockers": [
+            "Sentinel_Stream_Agent_Development_Plan.md was not opened on 2026-12-06T17:06:02+0100. The 16:27 search result stands. No file with W00-W09 and a release scorecard was found. No v1 contracts were frozen."
+          ]
+        }
+      ],
+      "worker_packets": [],
+      "blocked_items": [
+        {
+          "ids_named_by_assignment_only": [
+            "W01",
+            "W02",
+            "W03",
+            "W04",
+            "W07"
+          ],
+          "blocker": "Markdown plan not found. Write scopes, acceptance cases, budgets, and contracts were not extracted and were not invented.",
+          "packets": "none prepared"
+        },
+        {
+          "id": "W00",
+          "scope": "contract freeze",
+          "blocker": "Markdown plan not found.",
+          "prior_acceptance_preserved": "baseline inspection only"
+        }
+      ],
+      "next_gate": "Place Sentinel_Stream_Agent_Development_Plan.md on a readable path that contains W00-W09 and the release scorecard. Then freeze only the contracts that file specifies. Do not dispatch implementation workers until that file is opened.",
+      "budget": {
+        "v1_plan_quote": null,
+        "engineering_budget_stated_by_v1_plan": null,
+        "remaining_stated": null,
+        "note": "No remaining budget is quoted because Sentinel_Stream_Agent_Development_Plan.md was not opened. The SEK 30,000-50,000 sentence retained in history is from the unrelated thesis PDF and is not this programme's budget.",
+        "second_pass_quote": null
+      },
+      "ci_acceptance_blocker": {
+        "run_id": 47666542379,
+        "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/47666542379",
+        "head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "fact": "actions/setup-python@v5 could not find Python 3.9 (x64) on Ubuntu 26.04. Lint and test were skipped on both jobs.",
+        "error": "The version '3.9' with architecture 'x64' was not found for Ubuntu 26.04.",
+        "blocks": "CI acceptance that requires the current GitHub workflow to be green. Independent work that can be validated locally is not stopped by this fact.",
+        "w07_scope": "Not written. A reproducible runner/Python pairing belongs in W07 only after the plan is opened and W07 is authorized. This pass did not invent that packet.",
+        "github_writes": "not authorized by this pass"
+      },
+      "unresolved_decisions": [
+        {
+          "decision": "v1 metric targets, open decisions, authorization, and budget named by Sentinel_Stream_Agent_Development_Plan.md",
+          "status": "unread; exact file not opened; no default applied",
+          "blocks": [
+            "W00 v1 contract freeze",
+            "every implementation item the plan would define, including assignment-named W01, W02, W03, W04, and W07"
+          ]
+        }
+      ],
+      "note": "Top-level fields before the contract close. The narrative remains in coordination/LEDGER.md and was not deleted."
+    },
+    {
+      "updated_at": "2026-12-06T17:57:28+0100",
+      "kind": "state immediately before W02 integration",
+      "worker": "W02 integration",
+      "previous_updated_at": "2026-12-06T17:26:15+0100",
+      "previous_worker": "W00 close",
+      "previous_next_gate": "Dispatch W01, W02, and W03 on isolated worktrees from base 5b97c8fb06cd4a78e66408d7c036a0fd72935783. No further decision is required for that dispatch. Hosted CI, pilot, and production promotion stay unauthorized.",
+      "previous_eligible_dispatch_order": [
+        "W01",
+        "W02",
+        "W03"
+      ],
+      "previous_w02_packet": {
+        "id": "W02",
+        "objective": "Version dataset lineage, seeds, dependencies, and feature processing. Split by time and by capture or environment before fitting. Prevent feature and temporal-state leakage. Compare TGN against a simple baseline, calibrate on validation data, and freeze thresholds before held-out evaluation. Produce a reproducible report and a candidate artifact. Qualify the pipeline on synthetic fixtures while approved real data is pending.",
+        "dependencies": [
+          "W00 contract freeze accepted"
+        ],
+        "state": "eligible",
+        "dispatch_now": true,
+        "worker": "unassigned",
+        "lease": "none",
+        "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "candidate_sha": "none",
+        "allowed_paths": [
+          "src/ml/training.py",
+          "src/ml/graph_construction.py",
+          "src/ml/__init__.py",
+          "src/ml/baseline.py",
+          "src/ml/evaluation.py",
+          "src/utils/feature_engineering.py",
+          "src/utils/__init__.py",
+          "scripts/train_model.py",
+          "scripts/prepare_dataset.py",
+          "scripts/download_dataset.py",
+          "configs/tgn_config.yaml",
+          "tests/test_dataset.py",
+          "tests/test_feature_engineering.py",
+          "tests/test_tgn.py",
+          "tests/test_evaluation.py",
+          "tests/fixtures/evaluation/",
+          "docs/DATASET.md",
+          "eval/"
+        ],
+        "forbidden_paths": [
+          "any path not listed in allowed_paths",
+          "src/inference/**",
+          "src/inference/api.py",
+          "src/ml/tgn_model.py",
+          "src/ml/explainability.py",
+          "src/ingestion/**",
+          "src/processing/**",
+          "scripts/create_demo_model.py",
+          "docker-compose.yml",
+          "Dockerfile.api",
+          "dashboard/**",
+          ".github/**",
+          "requirements.txt",
+          "requirements-ci.txt",
+          "requirements-durable.txt",
+          "pyproject.toml",
+          "environment.yml",
+          "Makefile",
+          "configs/inference_config.yaml",
+          "data/**",
+          "models/**",
+          "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+        ],
+        "operations_allowed": [
+          "Edit only allowed_paths.",
+          "Run fixture training and evaluation locally.",
+          "Record dependency versions inside eval/. Do not edit requirement files.",
+          "Read the rest of the repository."
+        ],
+        "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+        "acceptance_tests": [
+          "The lineage record includes dataset identity, the time split, the capture or environment split, the seed, dependency versions, and feature_version.",
+          "A fixture that leaks a future feature or a feature from another capture environment fails the leakage check and is not used to fit.",
+          "Held-out rows are not used to fit or to calibrate.",
+          "Thresholds cited by a held-out report are frozen before that report is computed.",
+          "The report compares TGN with a simple baseline on the same fixture split.",
+          "Calibration is fit on validation data only.",
+          "Any candidate artifact is sentinel.checkpoint.v1, or the report names the missing field. Fixture artifacts stay demo_only and use threshold_approval test.",
+          "The report states that the recall, precision, and false-positive scorecard rows are open and unmeasured.",
+          "scripts/download_dataset.py is not executed, and data/raw is not treated as approved held-out data."
+        ],
+        "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+        "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+        "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+        "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+        "stop_conditions": [
+          "Stop if a write would touch a path owned by another leased item.",
+          "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+          "Preserve local demo compatibility, including POST /demo/predict.",
+          "Do not bind host port 8000.",
+          "Do not commit or push.",
+          "Preserve the callable signatures already used by scripts/create_demo_model.py and src/inference/api.py: TemporalGraphDataset, TGNTrainer, collate_temporal_batch, extract_flow_features, NetworkGraphBuilder, and aggregate_flows_by_time_window. If a required change would break those callers, stop. Those callers are not in this packet.",
+          "Do not edit src/ml/tgn_model.py. If the baseline comparison cannot be done without editing it, stop and report.",
+          "Do not claim the 95 percent recall, 90 percent precision, or 1 percent false-positive gates.",
+          "Do not download datasets."
+        ]
+      },
+      "note": "W02 packet before fixture-qualification acceptance. The W00 narrative in coordination/LEDGER.md was not deleted. W01, W03, W04, and W07 packets were not changed."
+    },
+    {
+      "updated_at": "2026-12-06T18:02:01+0100",
+      "kind": "state immediately before W01 integration",
+      "worker": "W01 integration",
+      "previous_updated_at": "2026-12-06T17:57:28+0100",
+      "previous_worker": "W02 integration",
+      "previous_next_gate": "W02 fixture qualification is accepted locally on branch integration at 8d2835dadc3a96109f0919303df5465343178d35. Recall, precision, and false-positive scorecard rows stay open and unmeasured. The release quality gate is not claimed. W01 and W03 remain outside this integration. Hosted CI, pilot, and production promotion stay unauthorized.",
+      "previous_eligible_dispatch_order": [
+        "W01",
+        "W03"
+      ],
+      "previous_w01_packet": {
+        "id": "W01",
+        "objective": "Own checkpoint bootstrap and production readiness. Add a trusted manifest with digest, provenance, model and feature versions, thresholds, and an evaluation reference. Use the constrained sentinel.checkpoint.v1 format. Production stays unready and declines scoring when the checkpoint is missing, corrupt, incompatible, or demo-only. Verify activation, rollback, and demo compatibility.",
+        "dependencies": [
+          "W00 contract freeze accepted"
+        ],
+        "state": "eligible",
+        "dispatch_now": true,
+        "worker": "unassigned",
+        "lease": "none",
+        "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "candidate_sha": "none",
+        "allowed_paths": [
+          "src/inference/api.py",
+          "src/inference/__init__.py",
+          "src/inference/readiness.py",
+          "src/inference/checkpoint.py",
+          "scripts/create_demo_model.py",
+          "configs/inference_config.yaml",
+          "tests/test_api.py",
+          "tests/test_readiness.py",
+          "tests/fixtures/readiness/"
+        ],
+        "forbidden_paths": [
+          "any path not listed in allowed_paths",
+          "src/ingestion/**",
+          "src/ml/**",
+          "src/utils/**",
+          "src/processing/**",
+          "src/ml/tgn_model.py",
+          "docker-compose.yml",
+          "Dockerfile.api",
+          "dashboard/**",
+          ".github/**",
+          "requirements.txt",
+          "requirements-ci.txt",
+          "requirements-durable.txt",
+          "pyproject.toml",
+          "environment.yml",
+          "Makefile",
+          "configs/tgn_config.yaml",
+          "models/**",
+          "data/**",
+          "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+        ],
+        "operations_allowed": [
+          "Edit only allowed_paths.",
+          "Add synthetic fixture checkpoints under tests/fixtures/readiness/.",
+          "Run local tests that do not bind host port 8000, do not capture live, and do not push.",
+          "Read the rest of the repository."
+        ],
+        "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+        "acceptance_tests": [
+          "Missing checkpoint: production_ready is false, production scoring declines, and GET /health can still show the process as live.",
+          "Corrupt checkpoint: production_ready is false and production scoring declines.",
+          "Incompatible model_config or feature_version: production_ready is false and production scoring declines.",
+          "demo_only checkpoint: POST /demo/predict returns PredictionResponse, and production scoring declines.",
+          "Activation with a fixture manifest whose threshold_approval is test sets production_ready true only inside that test. The evidence says this is not release approval.",
+          "Rollback restores the previous readiness value.",
+          "GET /health liveness stays distinct from production_ready.",
+          "The built-in synthetic POST /demo/predict path still returns a score.",
+          "process_redis_stream acknowledgement is unchanged.",
+          "No release-scorecard row is reported as measured."
+        ],
+        "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+        "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+        "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+        "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+        "stop_conditions": [
+          "Stop if a write would touch a path owned by another leased item.",
+          "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+          "Preserve local demo compatibility, including POST /demo/predict.",
+          "Do not bind host port 8000.",
+          "Do not commit or push.",
+          "src/inference/api.py is owned only by this packet. Do not change process_redis_stream acknowledgement. If decline cannot be implemented without that change, stop and report.",
+          "Do not treat config threshold 0.5, or a threshold_approval of test, as a release-approved threshold.",
+          "Do not edit src/ml/graph_construction.py or src/utils/feature_engineering.py.",
+          "Do not replace or commit models/tgn_model.pt."
+        ]
+      },
+      "note": "W01 packet before readiness and demo-compatibility acceptance. W02 fixture-qualification acceptance at 8d2835dadc3a96109f0919303df5465343178d35 was not changed. W03, W04, and W07 packets were not changed."
+    },
+    {
+      "updated_at": "2026-12-06T18:08:38+0100",
+      "kind": "state immediately before W03 integration",
+      "worker": "W03 integration",
+      "previous_updated_at": "2026-12-06T18:02:01+0100",
+      "previous_worker": "W01 integration",
+      "previous_next_gate": "W01 readiness and demo-compatibility is accepted locally on branch integration at b198b5dabe3562adf5b460d04c63253343062d2a. Scorecard rows stay open and unmeasured. W02 fixture qualification remains accepted at 8d2835dadc3a96109f0919303df5465343178d35. The release quality gate is not claimed. W03 remains outside this integration. Nothing was pushed. GitHub main, from git rev-parse of origin/main and local main, is still 5b97c8fb06cd4a78e66408d7c036a0fd72935783. Hosted CI, pilot, and production promotion stay unauthorized.",
+      "previous_eligible_dispatch_order": [
+        "W03"
+      ],
+      "previous_w03_packet": {
+        "id": "W03",
+        "objective": "Extend the existing capture path with versioned adapters for Zeek connections, Suricata EVE, offline PCAP replay, and flow metadata. Carry sensor identity and provenance on sentinel.event.v1 records. Verify deterministic replay, malformed-input handling, sensor isolation, and counters for rejects, drops, and backpressure.",
+        "dependencies": [
+          "W00 contract freeze accepted"
+        ],
+        "state": "eligible",
+        "dispatch_now": true,
+        "worker": "unassigned",
+        "lease": "none",
+        "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "candidate_sha": "none",
+        "allowed_paths": [
+          "src/ingestion/capture.py",
+          "src/ingestion/__init__.py",
+          "src/ingestion/adapters/",
+          "src/ingestion/publish.py",
+          "src/ingestion/provenance.py",
+          "scripts/capture_live.py",
+          "scripts/replay_fixtures.py",
+          "tests/test_ingestion.py",
+          "tests/fixtures/ingestion/"
+        ],
+        "forbidden_paths": [
+          "any path not listed in allowed_paths",
+          "src/ingestion/redis_buffer.py",
+          "src/inference/**",
+          "src/ml/**",
+          "src/utils/**",
+          "src/processing/**",
+          "scripts/create_demo_model.py",
+          "docker-compose.yml",
+          "Dockerfile.api",
+          "dashboard/**",
+          ".github/**",
+          "requirements.txt",
+          "requirements-ci.txt",
+          "pyproject.toml",
+          "Makefile",
+          "data/**",
+          "models/**",
+          "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+        ],
+        "operations_allowed": [
+          "Edit only allowed_paths.",
+          "Parse synthetic Zeek, Suricata, PCAP, and flow-metadata fixtures offline.",
+          "Publish v1 events from src/ingestion/publish.py without editing redis_buffer.py.",
+          "Read the rest of the repository."
+        ],
+        "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+        "acceptance_tests": [
+          "Each of zeek_conn, suricata_eve, pcap_replay, and flow_metadata emits sentinel.event.v1 with sensor_id, source_id, provenance, and evidence_ref.",
+          "Replaying the same fixture twice yields the same event_id set and the same counts.",
+          "Malformed records increment the reject counter and are not emitted as accepted events.",
+          "Two sensor_id values keep separate counters.",
+          "A fixture that crosses a bounded queue increments the drop or backpressure counter.",
+          "Payload bytes from a synthetic PCAP fixture are absent from the event.",
+          "No live capture process is started. scripts/capture_live.py is not executed."
+        ],
+        "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+        "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+        "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+        "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+        "stop_conditions": [
+          "Stop if a write would touch a path owned by another leased item.",
+          "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+          "Preserve local demo compatibility, including POST /demo/predict.",
+          "Do not bind host port 8000.",
+          "Do not commit or push.",
+          "Do not execute scripts/capture_live.py and do not open a network interface.",
+          "Stop if publishing or PacketMetadata changes would require an edit to src/ingestion/redis_buffer.py or src/inference/api.py. New PacketMetadata fields must stay optional with defaults.",
+          "Do not treat an unapproved PCAP or data/raw file as approved passive replay."
+        ]
+      },
+      "note": "W03 packet before passive-ingestion fixture acceptance. W01 readiness acceptance at b198b5dabe3562adf5b460d04c63253343062d2a was not changed. W02 fixture-qualification acceptance at 8d2835dadc3a96109f0919303df5465343178d35 was not changed. W04 and W07 packets were not changed."
+    },
+    {
+      "updated_at": "2026-12-06T18:13:45+0100",
+      "kind": "state immediately before W07 integration",
+      "worker": "W07 integration",
+      "previous_updated_at": "2026-12-06T18:08:38+0100",
+      "previous_worker": "W03 integration",
+      "previous_next_gate": "W03 passive-ingestion fixture scope is accepted locally on branch integration at ab8183d92840021e2747c6ca369d786887661bb3. Scorecard rows stay open and unmeasured. W01 readiness and demo-compatibility remains accepted at b198b5dabe3562adf5b460d04c63253343062d2a. W02 fixture qualification remains accepted at 8d2835dadc3a96109f0919303df5465343178d35. The release quality gate is not claimed. W04 was not marked. Nothing was pushed. GitHub main, from git rev-parse of origin/main and local main, is still 5b97c8fb06cd4a78e66408d7c036a0fd72935783. Hosted CI, pilot, and production promotion stay unauthorized.",
+      "previous_eligible_dispatch_order": [],
+      "previous_w07_packet": {
+        "id": "W07",
+        "objective": "Own Compose, container builds, and GitHub Actions. Establish a supported runner and Python pairing and keep CPU CI. Add a production Compose profile with private data services, TLS ingress, secrets injection, non-root services where applicable, bounded capture privileges, and persistent stores. Add image, dependency, and release checks. Prepare the workflow locally. Do not push and do not re-trigger Actions. Hosted verification waits for remote-execution authorization. Integrated wiring after W04 and W05 is a later lease, not this packet.",
+        "dependencies": [
+          "W00 contract freeze accepted"
+        ],
+        "state": "eligible",
+        "dispatch_now": false,
+        "dispatch_note": "Local file preparation is eligible and is not in the first three slots. Hosted verification is not authorized. Integrated wiring waits for W04 and W05 and a later lease. Not blocked by a missing spend budget.",
+        "worker": "unassigned",
+        "lease": "none",
+        "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "candidate_sha": "none",
+        "allowed_paths": [
+          "docker-compose.yml",
+          "Dockerfile.api",
+          "dashboard/Dockerfile",
+          "dashboard/nginx.conf",
+          ".github/workflows/ci.yml",
+          "requirements.txt",
+          "requirements-ci.txt",
+          "pyproject.toml",
+          "environment.yml",
+          "Makefile",
+          "scripts/setup.sh",
+          "scripts/install_system_deps.sh",
+          "scripts/secure_transmission.sh",
+          "deploy/"
+        ],
+        "forbidden_paths": [
+          "any path not listed in allowed_paths",
+          "src/**",
+          "dashboard/src/**",
+          "dashboard/package.json",
+          "configs/**",
+          "tests/**",
+          "scripts/create_demo_model.py",
+          "scripts/train_model.py",
+          "scripts/prepare_dataset.py",
+          "scripts/download_dataset.py",
+          "scripts/capture_live.py",
+          "scripts/replay_fixtures.py",
+          "requirements-durable.txt",
+          "docs/DATASET.md",
+          "eval/**",
+          "migrations/**",
+          "data/**",
+          "models/**",
+          "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+        ],
+        "operations_allowed": [
+          "Edit only allowed_paths.",
+          "Name a runner image and Python version in the workflow file without pushing it.",
+          "Keep the CPU PyTorch install path.",
+          "Document the production profile in compose and deploy/.",
+          "Read the rest of the repository."
+        ],
+        "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+        "acceptance_tests": [
+          "The workflow names an explicit runner image and Python version as a pair. The evidence records that actions/setup-python@v5 could not find Python 3.9 on Ubuntu 26.04 in run 47666542379, so lint and test were skipped.",
+          "The pair is not claimed to be hosted-green. Actions is not re-triggered.",
+          "CPU CI remains: the workflow still installs torch from the CPU index.",
+          "A production Compose profile keeps data services off host-published interfaces and records TLS ingress, secrets injection, non-root services where applicable, bounded capture privileges, and persistent stores.",
+          "Image, dependency, and release check commands exist and are shown locally without a push.",
+          "This lease does not wire W04 or W05 source into the image. If that wiring needs their files, stop."
+        ],
+        "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+        "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+        "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+        "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+        "stop_conditions": [
+          "Stop if a write would touch a path owned by another leased item.",
+          "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+          "Preserve local demo compatibility, including POST /demo/predict.",
+          "Do not bind host port 8000.",
+          "Do not commit or push.",
+          "Do not push, open a pull request, or re-trigger GitHub Actions. Hosted verification stays unauthorized.",
+          "Do not claim hosted CI is green.",
+          "Do not edit src/inference/api.py or any path owned by W01, W02, W03, or W04.",
+          "Do not run make docker-up. It publishes host port 8000.",
+          "Do not commit secrets or real certificates.",
+          "Integrated wiring after W04 and W05 is outside this lease."
+        ]
+      },
+      "note": "W07 packet before local deploy/CI acceptance. W01 readiness acceptance at b198b5dabe3562adf5b460d04c63253343062d2a was not changed. W02 fixture-qualification acceptance at 8d2835dadc3a96109f0919303df5465343178d35 was not changed. W03 passive-ingestion acceptance at ab8183d92840021e2747c6ca369d786887661bb3 was not changed. W04 was not marked. W05 was not marked."
+    },
+    {
+      "updated_at": "2026-12-06T18:32:41+0100",
+      "kind": "state immediately before W04 integration",
+      "worker": "W04 integration",
+      "previous_updated_at": "2026-12-06T18:13:45+0100",
+      "previous_worker": "W07 integration",
+      "previous_next_gate": "W07 local deploy/CI scope is accepted on branch integration at dd865b6564038cd08975e9a33361d5bc5300e445. Hosted execution of ubuntu-26.04 + Python 3.11 is still unverified and blocks hosted CI acceptance of run 47666542379. That hosted gate stays open. The pair is not hosted-green. Scorecard rows stay open and unmeasured. W04 was not marked. W05 was not marked. W01 readiness and demo-compatibility remains accepted at b198b5dabe3562adf5b460d04c63253343062d2a. W02 fixture qualification remains accepted at 8d2835dadc3a96109f0919303df5465343178d35. W03 passive-ingestion fixture scope remains accepted at ab8183d92840021e2747c6ca369d786887661bb3. Nothing was pushed. GitHub main, from git rev-parse of origin/main and local main, is still 5b97c8fb06cd4a78e66408d7c036a0fd72935783. Hosted CI re-runs, pilot, and production promotion stay unauthorized.",
+      "previous_w04_packet": {
+        "id": "W04",
+        "objective": "Add a dedicated Redis consumer, PostgreSQL migrations, and idempotent result persistence. Commit before ACK. Reclaim stale pending records, bound retries, quarantine malformed records, and define retention and replay behavior. Prove that a worker killed after the database commit and before ACK recovers with one durable result. Verify duplicates, partial batches, out-of-order input, and broker or database failure.",
+        "dependencies": [
+          "W00 contract freeze accepted"
+        ],
+        "state": "eligible",
+        "dispatch_now": false,
+        "dispatch_note": "Paths are disjoint from W01, W02, and W03. The concurrency cap is 3 and the preferred first wave is those three, so this packet waits for a free slot. It does not edit src/inference/api.py. Later coordination with W01 is a separate lease. Not blocked by authority or budget.",
+        "worker": "unassigned",
+        "lease": "none",
+        "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+        "candidate_sha": "none",
+        "allowed_paths": [
+          "src/ingestion/redis_buffer.py",
+          "src/processing/",
+          "migrations/",
+          "requirements-durable.txt",
+          "tests/test_durable.py",
+          "tests/fixtures/durable/"
+        ],
+        "forbidden_paths": [
+          "any path not listed in allowed_paths",
+          "src/inference/api.py",
+          "src/inference/**",
+          "src/ingestion/capture.py",
+          "src/ingestion/__init__.py",
+          "src/ingestion/adapters/**",
+          "src/ingestion/publish.py",
+          "src/ingestion/provenance.py",
+          "src/ml/**",
+          "src/utils/**",
+          "docker-compose.yml",
+          "Dockerfile.api",
+          "dashboard/**",
+          ".github/**",
+          "requirements.txt",
+          "requirements-ci.txt",
+          "pyproject.toml",
+          "environment.yml",
+          "Makefile",
+          "data/**",
+          "models/**",
+          "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory/**"
+        ],
+        "operations_allowed": [
+          "Edit only allowed_paths.",
+          "Run PostgreSQL and Redis only on ephemeral test ports. Do not edit Compose files.",
+          "Pin a PostgreSQL client in requirements-durable.txt. Do not add it to W07 requirement files in this lease.",
+          "Read the rest of the repository."
+        ],
+        "contract_revision_id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+        "acceptance_tests": [
+          "A dedicated consumer, outside src/inference/api.py, reads the stream.",
+          "Migrations apply on a throwaway PostgreSQL database.",
+          "A repeated event_id produces one durable result.",
+          "ACK happens only after the durable commit.",
+          "Killing the worker after commit and before ACK recovers to one durable result.",
+          "Fixtures cover duplicates, partial batches, out-of-order event_timestamp, Redis failure, and PostgreSQL failure.",
+          "Stale pending records are reclaimed. The stale bound is recorded as an implementation bound, not a service level.",
+          "Retries are finite. The bound is recorded. Overflow is quarantine or an explicit loss count.",
+          "Malformed records are quarantined and counted.",
+          "Retention and replay behavior is defined. The retention duration is recorded as unagreed.",
+          "src/inference/api.py is unchanged by this packet.",
+          "The declared-capacity loss gate stays open."
+        ],
+        "evidence_requirements": "A sentinel.evidence.v1 record with work_id, owner, lease, base_sha, candidate_sha, file_ownership, commands, exit_codes, test_reports, reviewer_findings, integrated_sha, and gate_decision. State input_class. State that GitHub was not written and capture was not live. Reviewer findings stay empty until an independent read-only review of the exact candidate exists. Unmeasured scorecard rows stay open.",
+        "budget": "No numeric budget is authorized. Remaining authorized budget: local execution only; no external spend authorized.",
+        "provider_model": "local generalPurpose, same model as coordinator, unless the user names one",
+        "limits": "Isolated synthetic fixtures and approved passive replay only. No live capture, no pilot, no production promotion, no GitHub writes, no secrets in git, preserve local demo compatibility, stop if a write would touch a path owned by another leased item.",
+        "stop_conditions": [
+          "Stop if a write would touch a path owned by another leased item.",
+          "Stop before live capture, pilot, production promotion, GitHub writes, or putting secrets in git.",
+          "Preserve local demo compatibility, including POST /demo/predict.",
+          "Do not bind host port 8000.",
+          "Do not commit or push.",
+          "Do not edit src/inference/api.py. If the durable path cannot be proven without that edit, stop and report it for a later coordinated lease with W01.",
+          "Do not edit docker-compose.yml, Dockerfiles, or W07 requirement files. Put the database client pin in requirements-durable.txt.",
+          "Do not publish host port 8000 or the host Redis port 6379.",
+          "Do not claim zero unexplained loss inside a declared capacity. Declared capacity is unknown.",
+          "Do not invent an agreed retention duration, RPO, or RTO."
+        ]
+      },
+      "note": "W04 packet before the integration attempt. W01 readiness acceptance, W02 fixture-qualification acceptance, W03 passive-ingestion acceptance, and W07 local deploy/CI acceptance were not changed."
+    },
+    {
+      "updated_at": "2026-12-06T18:44:45+0100",
+      "kind": "state immediately before W04 fix acceptance",
+      "worker": "W04 fix",
+      "previous_updated_at": "2026-12-06T18:32:41+0100",
+      "previous_worker": "W04 integration",
+      "previous_next_gate": "W04 is merged on local branch integration at 3f6d035e3e45235e95a17064b62b3ffce6e34edb and is not accepted. Parents are dd865b6564038cd08975e9a33361d5bc5300e445 and 09e9b1101e177db116094bde1992aea5e7f5b7c9. tests/test_durable.py exited 1 because test_inference_api_is_unchanged diffs src/inference/api.py against base 5b97c8fb06cd4a78e66408d7c036a0fd72935783, and that diff is the already-accepted W01 change on the integration parent. The merge did not change api.py or publish.py. The companion pytest exited 0 (58 passed). Retention duration, RPO, RTO, and the capacity-loss gate stay open. W05 was not marked and was not dispatched. This pass does not make W05 eligible. W01 readiness and demo-compatibility remains accepted at b198b5dabe3562adf5b460d04c63253343062d2a. W02 fixture qualification remains accepted at 8d2835dadc3a96109f0919303df5465343178d35. W03 passive-ingestion fixture scope remains accepted at ab8183d92840021e2747c6ca369d786887661bb3. W07 local deploy/CI scope remains accepted at dd865b6564038cd08975e9a33361d5bc5300e445. Hosted execution of ubuntu-26.04 + Python 3.11 is still unverified and blocks hosted CI acceptance of run 47666542379. Nothing was pushed. GitHub main, from git rev-parse of origin/main and local main, is still 5b97c8fb06cd4a78e66408d7c036a0fd72935783. Hosted CI re-runs, pilot, and production promotion stay unauthorized.",
+      "previous_w04_state": "not_accepted",
+      "previous_integrated_sha": "3f6d035e3e45235e95a17064b62b3ffce6e34edb",
+      "note": "W04 was merged at 3f6d035e3e45235e95a17064b62b3ffce6e34edb and was not accepted because tests/test_durable.py exited 1. This history entry records that state before the guard fix. W01, W02, W03, and W07 acceptance records were not changed."
+    }
+  ],
+  "worker": "W08 integration",
+  "same_inode": {
+    "device": 2065,
+    "inode": 141492926
+  },
+  "product_sha": "30533d27aeaeb1d0095987e5a3ad36ab4df3cd81",
+  "integration_base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+  "v1_markdown_plan": {
+    "found": true,
+    "path": "coordination/Sentinel_Stream_Agent_Development_Plan.md",
+    "sha256": "db246eb9d4fa029a830667c3d3d55fa6e5edf43dd6851f6a37fa35305ec49538",
+    "contains_W00_through_W09": true,
+    "release_scorecard_heading_seen": true,
+    "readable": true,
+    "recorded_at": "2026-12-06T17:26:15+0100"
+  },
+  "contract_revision_v1": {
+    "id": "5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+    "directory": "coordination/contracts/5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts",
+    "manifest": "coordination/contracts/5b97c8fb06cd4a78e66408d7c036a0fd72935783-v1-contracts/MANIFEST.sha256",
+    "manifest_sha256": "2f119a42dfa747109bd516cbe8a195ea06e490c3839587b8e0670a795551bc88",
+    "manifest_entries": [
+      "d6730d58a063fd17ce172e3dd421f81f87e8defcb123555f934ddc9cd36ec4d0  ./00-revision.md",
+      "fda035870702d0dec407155cbd3ecc854ab9f4b677d17de0969ffe55bbbfa262  ./01-event-schema.md",
+      "f81f0e65c275e1872c5636c840f8ce7c376010d1ed3d68d0517b8b8ff9935583  ./02-alert-schema.md",
+      "022b7511a221d407b3d2a56766ac64e1eb25d04272d68bd45d9a4ab938f733c6  ./03-stream-semantics.md",
+      "c97d31cf5f574212b9c6fd596f5ae053ac25578968db4c381e27158b037d2008  ./04-model-readiness.md",
+      "8f8be534a29329f63a83fdcef2017403990f94b3595dc6767f6e8abea82cd9e9  ./05-fixtures-and-capacity.md",
+      "6ccdca59f6b0c932db16ca555ea31bb871afdbc4d2dc78fb52f6c8164236ea17  ./06-evidence-format.md",
+      "3d47a64904db4d4abd5306de69bfce2f76c7b491ac4bf2cc947e7cc08fcc5da6  ./07-release-scorecard.md"
+    ],
+    "status": "frozen for review; scorecard unmeasured",
+    "product_source_edited": false,
+    "inventory_left_untouched": "coordination/contracts/30533d27aeaeb1d0095987e5a3ad36ab4df3cd81-repo-interface-inventory"
+  },
+  "unresolved_decisions": [
+    {
+      "decision": "None for local dispatch of W01, W02, and W03.",
+      "status": "no decision required",
+      "blocks": []
+    }
+  ],
+  "ci_environment_note": {
+    "fact": "GitHub Actions run 47666542379 failed on 5b97c8f because Python 3.9 is unavailable on Ubuntu 26.04.",
+    "blocks": [
+      "any later acceptance that requires the current GitHub CI workflow to be green"
+    ],
+    "does_not_define_write_scope": true
+  },
+  "blocked_items": [
+    {
+      "id": "hosted CI acceptance",
+      "blocker": "Run 47666542379 failed in actions/setup-python@v5 because Python 3.9 is missing on Ubuntu 26.04. Hosted execution of ubuntu-26.04 + Python 3.11 is still unverified and blocks hosted CI acceptance of that run. Re-runs are not authorized.",
+      "does_not_block": "Local W07 deploy/CI acceptance. Local W01, W02, and W03 acceptance."
+    },
+    {
+      "id": "W09",
+      "blocker": "Pilot authorization is missing. Production promotion is not granted. W08 local ingest-to-alert fixture acceptance does not make W09 eligible. W09 was not dispatched. Pilot false-alert budget, observation window, and approved replay corpus are unagreed."
+    }
+  ],
+  "checks_this_pass": {
+    "reused": [
+      "pytest 11 passed on product SHA 30533d27",
+      "dashboard production build OK",
+      "isolated compose smoke OK",
+      "GitHub CI run 34642070016 green on 30533d27"
+    ],
+    "rerun": [],
+    "skipped_rerun_reason": "Product source is unchanged versus 30533d27.",
+    "read_this_pass": [
+      "git fetch origin",
+      "git ls-remote origin refs/heads/main",
+      "git diff 30533d27 excluding coordination/"
+    ]
+  },
+  "github_writes_this_pass": false,
+  "committed_this_pass": false,
+  "w00_contract_freeze_accepted": true,
+  "baseline_inspection_accepted": true,
+  "ci_acceptance_blocker": {
+    "run_id": 47666542379,
+    "url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/47666542379",
+    "head_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "fact": "actions/setup-python@v5 could not find Python 3.9 on Ubuntu 26.04. Lint and test were skipped.",
+    "blocks": "Hosted CI acceptance of run 47666542379. Hosted execution of ubuntu-26.04 + Python 3.11 is still unverified.",
+    "does_not_block": "Local W07 deploy/CI acceptance. Local validation.",
+    "w07_scope": "The local workflow names ubuntu-26.04 and Python 3.11. Hosted execution of that pair was not run and remains unverified. It still blocks hosted CI acceptance of run 47666542379. The pair is not hosted-green. Push and hosted re-runs are not authorized.",
+    "github_writes": "not authorized",
+    "retriggered": false,
+    "hosted_pair": "ubuntu-26.04 + Python 3.11",
+    "hosted_execution": "unverified",
+    "claimed_hosted_green": false
+  },
+  "unrelated_thesis_pdf": {
+    "filename": "Open-World Anomaly Detection for Acoustic Safety.pdf",
+    "path": "/home/tim/.cursor/projects/home-tim-gigglebyte-sentinel-stream/uploads/06953e44-fa04-4306-9e6b-daba6ff8692b/Open-World Anomaly Detection for Acoustic Safety.pdf",
+    "sha256": "14154ead0ba57bd590f48ee99c1cb6d6c489264aa5dfa36e90af658b5fee6565",
+    "used_as_scope": false,
+    "used_as_budget": false
+  },
+  "development_specification": {
+    "filename": "Sentinel_Stream_Agent_Development_Plan.md",
+    "path": "coordination/Sentinel_Stream_Agent_Development_Plan.md",
+    "sha256": "db246eb9d4fa029a830667c3d3d55fa6e5edf43dd6851f6a37fa35305ec49538",
+    "kind": "Sentinel Stream development specification",
+    "contains_W00_through_W09": true,
+    "release_scorecard_heading_seen": true,
+    "engineering_plan_present": true,
+    "thesis_pdf_used": false
+  },
+  "unknowns": [
+    {
+      "unknown": "Agreed threat categories, and the method for recall, precision, counts, and uncertainty",
+      "owner": "W02",
+      "blocks": "W02 quality-gate acceptance; W08 and W09 quality gates",
+      "does_not_block": "W02 fixture qualification"
+    },
+    {
+      "unknown": "Recall >= 95% and precision >= 90% on held-out data",
+      "owner": "W02",
+      "blocks": "W02 quality-gate acceptance; W08 and W09 quality gates",
+      "does_not_block": "Fixture reports that stay unqualified"
+    },
+    {
+      "unknown": "False positives <= 1% on realistic benign traffic",
+      "owner": "W02",
+      "blocks": "W02 quality-gate acceptance; W09",
+      "does_not_block": "Fixture-only pipeline tests"
+    },
+    {
+      "unknown": "False alerts per 1,000 hosts per day and the pilot budget",
+      "owner": "W09",
+      "blocks": "W09. Pilot budget is not agreed",
+      "does_not_block": "Local fixture qualification of W02"
+    },
+    {
+      "unknown": "Reference hardware",
+      "owner": "W08",
+      "blocks": "W08 operating envelope",
+      "does_not_block": "Local fixture tests"
+    },
+    {
+      "unknown": "Input mix, offered rate, and burst",
+      "owner": "W08",
+      "blocks": "W08 declared capacity and latency gate",
+      "does_not_block": "Local fixture tests"
+    },
+    {
+      "unknown": "Queue limits as declared capacity",
+      "owner": "W08",
+      "blocks": "W08 declared capacity",
+      "does_not_block": "W04 fixture accounting proofs"
+    },
+    {
+      "unknown": "Inference p95 < 200 ms at declared load; e2e latency and queue lag reported separately",
+      "owner": "W08",
+      "blocks": "W08 latency gate. Declared load is unmeasured",
+      "does_not_block": "W01 local readiness tests"
+    },
+    {
+      "unknown": "Zero unexplained processing loss within declared capacity",
+      "owner": "W04 for reconciliation; W08 for declared capacity",
+      "blocks": "W04 and W08 loss gate",
+      "does_not_block": "W04 commit-before-ACK fixture proof"
+    },
+    {
+      "unknown": "99.9% availability, the SLI, and the observation duration",
+      "owner": "W08 for the SLI; W09 for the window",
+      "blocks": "W08 and W09",
+      "does_not_block": "Local recovery tests"
+    },
+    {
+      "unknown": "RPO and RTO",
+      "owner": "W08",
+      "blocks": "W08 acceptance of recovery objectives",
+      "does_not_block": "W04 local commit-before-ACK proof"
+    },
+    {
+      "unknown": "Release-candidate rollback and access-control checks",
+      "owner": "W08 for release rollback; W05 for access control; W01 for fixture readiness rollback only",
+      "blocks": "W08 acceptance of those release claims",
+      "does_not_block": "W01 fixture readiness rollback; W01-W04 work that does not add auth"
+    },
+    {
+      "unknown": "Retention duration",
+      "owner": "W04",
+      "blocks": "W08 and W09 retention claims",
+      "does_not_block": "Local fixture tests"
+    },
+    {
+      "unknown": "Severity scale",
+      "owner": "W05",
+      "blocks": "W09 interpretation of severity",
+      "does_not_block": "Alert schema fixture tests"
+    },
+    {
+      "unknown": "feature_version value",
+      "owner": "W02",
+      "blocks": "A release manifest with production_ready true",
+      "does_not_block": "W01 decline, demo, activation, and rollback tests"
+    },
+    {
+      "unknown": "Approved passive replay corpus",
+      "owner": "not designated",
+      "blocks": "Held-out quality numbers and W09",
+      "does_not_block": "Synthetic fixture qualification"
+    },
+    {
+      "unknown": "Supported hosted runner and Python pair",
+      "owner": "W07",
+      "blocks": "Hosted CI acceptance of run 47666542379",
+      "does_not_block": "Local validation already recorded at the product SHA",
+      "note": "The local workflow names ubuntu-26.04 and Python 3.11. Hosted execution of that pair was not run and remains unverified. This unknown stays open and still blocks hosted CI acceptance of run 47666542379."
+    },
+    {
+      "unknown": "Pilot authorization",
+      "owner": "not granted",
+      "blocks": "W09",
+      "does_not_block": "Local implementation on fixtures"
+    },
+    {
+      "unknown": "Production promotion authorization",
+      "owner": "not granted",
+      "blocks": "W09 promotion",
+      "does_not_block": "Local preparation that does not promote"
+    }
+  ],
+  "authorization": {
+    "local_w00_close": true,
+    "local_implementation_on_isolated_fixtures": true,
+    "github_writes": false,
+    "hosted_ci_reruns": false,
+    "pilot": false,
+    "production_promotion": false,
+    "decision_required_before_dispatch_of_W01_W02_W03": null
+  },
+  "committed": false,
+  "pushed": false,
+  "w02_integration": {
+    "recorded_at": "2026-12-06T17:57:28+0100",
+    "state": "accepted",
+    "acceptance_scope": "fixture qualification only",
+    "quality_gate": "open",
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+    "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+    "integrated_sha_contains_candidate": true,
+    "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "fast_forwarded": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W02/REVIEW.json",
+    "blocking_findings": [],
+    "weight_file_judgment": "The missing *.pt weight file was not a fixture-qualification defect.",
+    "test_command": "TORCH_DEVICE=cpu PYTHONPATH=. /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line",
+    "test_exit_code": 0,
+    "test_summary": "25 passed, 1 warning in 1.73s",
+    "scorecard_rows_open": [
+      {
+        "row": "Recall >= 95% on held-out data",
+        "status": "open",
+        "measured": false
+      },
+      {
+        "row": "Precision >= 90% on held-out data",
+        "status": "open",
+        "measured": false
+      },
+      {
+        "row": "False positives <= 1% on realistic benign traffic",
+        "status": "open",
+        "measured": false
+      }
+    ],
+    "pushed": false,
+    "pull_request_opened": false,
+    "ledger_committed": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false
+  },
+  "w01_integration": {
+    "recorded_at": "2026-12-06T18:02:01+0100",
+    "state": "accepted",
+    "acceptance_scope": "readiness/demo-compatibility only",
+    "scorecard_rows_closed": false,
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "a514547196acb055a2ba81a0c8f52180bae1ca90",
+    "candidate_branch": "w01-model-readiness",
+    "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a",
+    "integrated_sha_contains_candidate": true,
+    "verified_integration_head": "b198b5dabe3562adf5b460d04c63253343062d2a",
+    "integration_head_drift": false,
+    "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "parent_shas": [
+      "8d2835dadc3a96109f0919303df5465343178d35",
+      "a514547196acb055a2ba81a0c8f52180bae1ca90"
+    ],
+    "fast_forwarded": false,
+    "merge_commit": true,
+    "merge_strategy": "ort",
+    "merge_clean": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W01/REVIEW.json",
+    "blocking_findings": [],
+    "review_findings": [
+      {
+        "id": "W01-INFO-1",
+        "severity": "info",
+        "blocking": false,
+        "path": "venv",
+        "summary": "Redis is missing from the project venv.",
+        "detail": "Judged an environment gap, not a product defect. process_redis_stream was unchanged. The candidate was not sent back for fixes."
+      }
+    ],
+    "test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_api.py tests/test_readiness.py -q --tb=line",
+    "test_exit_code": 0,
+    "test_summary": "10 passed, 2 warnings in 2.08s",
+    "companion_w02_test_exit_code": 0,
+    "companion_w02_test_summary": "25 passed, 1 warning in 1.72s",
+    "scorecard": {
+      "recall": "unmeasured",
+      "precision": "unmeasured",
+      "latency": "unmeasured",
+      "availability": "unmeasured",
+      "rows_closed": false
+    },
+    "w02_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "fixture qualification only",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "quality_gate": "open"
+    },
+    "primary_checkout_branch": "main",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_check": "git rev-parse origin/main and git rev-parse HEAD; this pass did not fetch",
+    "evidence": "coordination/evidence/W01/INTEGRATION.json",
+    "pushed": false,
+    "pull_request_opened": false,
+    "ledger_committed": false,
+    "github_written": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false,
+    "w02_marked_by_this_worker": false
+  },
+  "w03_integration": {
+    "recorded_at": "2026-12-06T18:08:38+0100",
+    "state": "accepted",
+    "acceptance_scope": "passive-ingestion fixture scope only",
+    "scorecard_rows_closed": false,
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "c0eade6310b7b0ef5353d9f99be35d294de3e2d9",
+    "candidate_branch": "w03-ingestion",
+    "integrated_sha": "ab8183d92840021e2747c6ca369d786887661bb3",
+    "integrated_sha_contains_candidate": true,
+    "verified_integration_head": "ab8183d92840021e2747c6ca369d786887661bb3",
+    "integration_head_drift": false,
+    "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "parent_shas": [
+      "b198b5dabe3562adf5b460d04c63253343062d2a",
+      "c0eade6310b7b0ef5353d9f99be35d294de3e2d9"
+    ],
+    "fast_forwarded": false,
+    "merge_commit": true,
+    "merge_strategy": "ort",
+    "merge_clean": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W03/REVIEW.json",
+    "blocking_findings": [],
+    "review_findings": [
+      {
+        "id": "redis-v1-field-boundary",
+        "severity": "none",
+        "blocking": false,
+        "path": "src/ingestion/redis_buffer.py",
+        "summary": "The Redis v1-field boundary is acceptable and belongs to W04.",
+        "detail": "redis_buffer.py was not edited. Durable stream identity remains W04. The candidate was not sent back for fixes."
+      },
+      {
+        "id": "feature-version-unassigned",
+        "severity": "none",
+        "blocking": false,
+        "summary": "feature_version unassigned is not a W03 defect.",
+        "detail": "The production feature_version value belongs to W02."
+      },
+      {
+        "id": "pcap-non-tcpudp-port-zero",
+        "severity": "low",
+        "blocking": false,
+        "summary": "The ICMP ports-0 note is non-blocking."
+      }
+    ],
+    "test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_ingestion.py -q --tb=line -p no:cacheprovider",
+    "test_exit_code": 0,
+    "test_summary": "23 passed in 0.17s",
+    "replay_exit_code": 0,
+    "replay_summary": "nine synthetic fixtures, live_capture false, exit 0",
+    "companion_test_exit_code": 0,
+    "companion_test_summary": "35 passed, 2 warnings in 2.14s",
+    "scorecard": {
+      "rows_closed": false,
+      "recall": "unmeasured",
+      "precision": "unmeasured",
+      "latency": "unmeasured",
+      "availability": "unmeasured"
+    },
+    "w01_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "readiness/demo-compatibility only",
+      "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a"
+    },
+    "w02_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "fixture qualification only",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "quality_gate": "open"
+    },
+    "w04_marked_by_this_worker": false,
+    "primary_checkout_branch": "main",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_check": "git rev-parse origin/main and git rev-parse HEAD; this pass did not fetch",
+    "evidence": "coordination/evidence/W03/INTEGRATION.json",
+    "pushed": false,
+    "pull_request_opened": false,
+    "ledger_committed": false,
+    "github_written": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false
+  },
+  "w07_integration": {
+    "recorded_at": "2026-12-06T18:13:45+0100",
+    "state": "accepted",
+    "acceptance_scope": "local deploy/CI scope only",
+    "scorecard_rows_closed": false,
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "ff6155883c87d3ef0773354104acccaf0b75b410",
+    "candidate_branch": "w07-deploy-ci",
+    "integrated_sha": "dd865b6564038cd08975e9a33361d5bc5300e445",
+    "integrated_sha_contains_candidate": true,
+    "verified_integration_head": "dd865b6564038cd08975e9a33361d5bc5300e445",
+    "integration_head_drift": false,
+    "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "parent_shas": [
+      "ab8183d92840021e2747c6ca369d786887661bb3",
+      "ff6155883c87d3ef0773354104acccaf0b75b410"
+    ],
+    "fast_forwarded": false,
+    "merge_commit": true,
+    "merge_strategy": "ort",
+    "merge_clean": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W07/REVIEW.json",
+    "blocking_findings": [],
+    "review_findings": [
+      {
+        "id": "W07-INFO-1",
+        "severity": "info",
+        "blocking": false,
+        "path": "deploy/docker-compose.prod.yml",
+        "summary": "REDIS_PASSWORD is injected and is not passed to redis-server.",
+        "detail": "Info note, not a blocker. redis-server is started without the password. Current clients do not send AUTH. The candidate was not sent back."
+      }
+    ],
+    "check_local_command": "bash deploy/check_local.sh",
+    "check_local_exit_code": 0,
+    "check_local_summary": "LOCAL_CHECK=pass image=ok. make docker-up was not run. Ports 6379, 8000, 3000, and 8443 stayed closed. No containers left.",
+    "test_command": "PYTHONPATH=. TORCH_DEVICE=cpu /home/tim/gigglebyte/sentinel-stream/venv/bin/python -m pytest tests/test_api.py tests/test_readiness.py tests/test_ingestion.py tests/test_dataset.py tests/test_feature_engineering.py tests/test_tgn.py tests/test_evaluation.py -q --tb=line -p no:cacheprovider",
+    "test_exit_code": 0,
+    "test_summary": "58 passed, 2 warnings in 2.29s",
+    "hosted_pair": "ubuntu-26.04 + Python 3.11",
+    "hosted_execution": "unverified",
+    "hosted_ci_acceptance": "open",
+    "hosted_run_still_blocking": 47666542379,
+    "claimed_hosted_green": false,
+    "scorecard": {
+      "rows_closed": false,
+      "recall": "unmeasured",
+      "precision": "unmeasured",
+      "latency": "unmeasured",
+      "availability": "unmeasured"
+    },
+    "w01_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "readiness/demo-compatibility only",
+      "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a"
+    },
+    "w02_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "fixture qualification only",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "quality_gate": "open"
+    },
+    "w03_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "passive-ingestion fixture scope only",
+      "integrated_sha": "ab8183d92840021e2747c6ca369d786887661bb3"
+    },
+    "w04_marked_by_this_worker": false,
+    "w05_marked_by_this_worker": false,
+    "primary_checkout_branch": "main",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_check": "git rev-parse origin/main and git rev-parse HEAD; this pass did not fetch",
+    "evidence": "coordination/evidence/W07/INTEGRATION.json",
+    "pushed": false,
+    "pull_request_opened": false,
+    "force_push": false,
+    "ledger_committed": false,
+    "github_written": false,
+    "actions_retriggered": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false
+  },
+  "w04_integration": {
+    "recorded_at": "2026-12-06T18:44:45+0100",
+    "state": "accepted",
+    "acceptance_scope": "durable-fixture scope only",
+    "scorecard_rows_closed": false,
+    "retention_duration": "unagreed",
+    "recovery_point_objective": "unagreed",
+    "recovery_time_objective": "unagreed",
+    "capacity_loss_gate": "open",
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "09e9b1101e177db116094bde1992aea5e7f5b7c9",
+    "candidate_branch": "w04-durable",
+    "integrated_sha": "85783553da3d228d2cb98498974180b661368a1a",
+    "integrated_sha_contains_candidate": true,
+    "verified_integration_head": "85783553da3d228d2cb98498974180b661368a1a",
+    "integration_head_drift": false,
+    "base_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "parent_shas": [
+      "dd865b6564038cd08975e9a33361d5bc5300e445",
+      "09e9b1101e177db116094bde1992aea5e7f5b7c9"
+    ],
+    "fast_forwarded": false,
+    "merge_commit": true,
+    "merge_strategy": "ort",
+    "merge_clean": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W04/REVIEW.json",
+    "blocking_findings": [],
+    "durable_test_exit_code": 0,
+    "durable_test_summary": "23 passed in 2.47s",
+    "companion_test_exit_code": 0,
+    "companion_test_summary": "58 passed, 2 warnings in 2.46s",
+    "containers_removed": true,
+    "w01_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "readiness/demo-compatibility only",
+      "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a"
+    },
+    "w02_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "fixture qualification only",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "quality_gate": "open"
+    },
+    "w03_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "passive-ingestion fixture scope only",
+      "integrated_sha": "ab8183d92840021e2747c6ca369d786887661bb3"
+    },
+    "w07_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "local deploy/CI scope only",
+      "integrated_sha": "dd865b6564038cd08975e9a33361d5bc5300e445",
+      "hosted_ci_acceptance": "open"
+    },
+    "w05_marked_by_this_worker": false,
+    "w05_dispatched": false,
+    "w05_eligible_from_this_pass": false,
+    "primary_checkout_branch": "main",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_check": "git rev-parse origin/main and git rev-parse HEAD on the primary checkout; this pass did not fetch and did not push",
+    "evidence": "coordination/evidence/W04/FIX.json",
+    "pushed": false,
+    "pull_request_opened": false,
+    "force_push": false,
+    "ledger_committed": false,
+    "github_written": false,
+    "actions_retriggered": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false,
+    "previous_state": "not_accepted",
+    "previous_acceptance_scope": "not accepted; durable pytest on the integrated SHA exited 1",
+    "previous_integrated_sha": "3f6d035e3e45235e95a17064b62b3ffce6e34edb",
+    "previous_durable_test_exit_code": 1,
+    "previous_durable_test_summary": "1 failed, 22 passed in 2.61s",
+    "fix_parent_sha": "3f6d035e3e45235e95a17064b62b3ffce6e34edb",
+    "compose_project": "w04-fix-durable",
+    "w05_eligible": true,
+    "w05_packet_written": false,
+    "resolved_integration_blocker": {
+      "id": "integrated-tree-api-py-differs-from-base",
+      "severity": "blocking-for-acceptance",
+      "blocking": false,
+      "path": "tests/test_durable.py",
+      "summary": "test_inference_api_is_unchanged failed on the integrated SHA.",
+      "detail": "git diff --exit-code 5b97c8fb06cd4a78e66408d7c036a0fd72935783 -- src/inference/api.py returned 1. The difference is the W01 readiness edit already contained in parent dd865b6564038cd08975e9a33361d5bc5300e445. The W04 merge did not modify src/inference/api.py. The candidate diff against the base does not include api.py. The review rerun of 23 passed was on the w04-durable worktree, whose api.py still matched the base.",
+      "resolved": true,
+      "resolution": "tests/test_durable.py on 85783553da3d228d2cb98498974180b661368a1a diffs 5b97c8fb06cd4a78e66408d7c036a0fd72935783..09e9b1101e177db116094bde1992aea5e7f5b7c9 for src/inference/api.py. Durable pytest exited 0."
+    }
+  },
+  "w05_integration": {
+    "recorded_at": "2026-12-06T19:31:58+0100",
+    "state": "accepted",
+    "acceptance_scope": "analyst-API fixture scope only",
+    "scorecard_rows_closed": false,
+    "severity_as_release_scale": "open",
+    "severity_scale_status": "not_a_release_scale",
+    "retention_duration": "unagreed",
+    "recovery_point_objective": "unagreed",
+    "recovery_time_objective": "unagreed",
+    "hosted_ci_acceptance": "open",
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "34058d97d0703f8f51a086f2d574129bc94990ab",
+    "candidate_branch": "w05-analyst-api",
+    "integrated_sha": "34058d97d0703f8f51a086f2d574129bc94990ab",
+    "integrated_sha_contains_candidate": true,
+    "verified_integration_head": "34058d97d0703f8f51a086f2d574129bc94990ab",
+    "integration_head_drift": false,
+    "base_sha": "85783553da3d228d2cb98498974180b661368a1a",
+    "parent_shas": [
+      "dafc53a90d7c55a5a952784860c1824d84b2fcbd"
+    ],
+    "fast_forwarded": true,
+    "merge_commit": false,
+    "merge_strategy": "fast-forward",
+    "merge_clean": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W05/FIX_REVIEW.json",
+    "blocking_findings": [],
+    "pytest_exit_codes": {
+      "analyst_api_readiness": 0,
+      "durable": 0,
+      "ingestion_dataset_features_tgn_evaluation": 0
+    },
+    "analyst_api_readiness_summary": "17 passed, 2 warnings in 2.53s",
+    "durable_test_summary": "23 passed in 2.58s",
+    "companion_test_summary": "48 passed, 1 warning in 1.96s",
+    "containers_removed": true,
+    "volumes_removed": true,
+    "network_removed": true,
+    "compose_project": "w05-integration",
+    "ports_bound_during_tests": [
+      "127.0.0.1:16379",
+      "127.0.0.1:15432"
+    ],
+    "ports_not_published": [
+      6379,
+      8000,
+      3000,
+      8443
+    ],
+    "w01_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "readiness/demo-compatibility only",
+      "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a"
+    },
+    "w02_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "fixture qualification only",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "quality_gate": "open"
+    },
+    "w03_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "passive-ingestion fixture scope only",
+      "integrated_sha": "ab8183d92840021e2747c6ca369d786887661bb3"
+    },
+    "w04_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "durable-fixture scope only",
+      "integrated_sha": "85783553da3d228d2cb98498974180b661368a1a",
+      "retention_duration": "unagreed",
+      "recovery_point_objective": "unagreed",
+      "recovery_time_objective": "unagreed",
+      "capacity_loss_gate": "open"
+    },
+    "w07_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "local deploy/CI scope only",
+      "integrated_sha": "dd865b6564038cd08975e9a33361d5bc5300e445",
+      "hosted_ci_acceptance": "open"
+    },
+    "w06_marked_by_this_worker": false,
+    "w06_dispatched": false,
+    "w06_eligible_for_coordinator": true,
+    "primary_checkout_branch": "main",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_check": "git rev-parse origin/main and git rev-parse HEAD on the primary checkout; this pass did not fetch and did not push",
+    "evidence": "coordination/evidence/W05/INTEGRATION.json",
+    "pushed": false,
+    "pull_request_opened": false,
+    "force_push": false,
+    "ledger_committed": false,
+    "github_written": false,
+    "actions_retriggered": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false,
+    "w05_branch_reset": false
+  },
+  "w06_integration": {
+    "recorded_at": "2026-12-06T20:05:41+0100",
+    "state": "accepted",
+    "acceptance_scope": "dashboard and SIEM-fixture scope only",
+    "scorecard_rows_closed": false,
+    "severity_as_release_scale": "open",
+    "severity_scale_status": "not_a_release_scale",
+    "retention_duration": "unagreed",
+    "recovery_point_objective": "unagreed",
+    "recovery_time_objective": "unagreed",
+    "hosted_ci_acceptance": "open",
+    "hosted_pair": "ubuntu-26.04 + Python 3.11",
+    "hosted_execution": "unverified",
+    "release_quality_gate_claimed": false,
+    "candidate_sha": "5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7",
+    "candidate_branch": "w06-dashboard-siem",
+    "integrated_sha": "5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7",
+    "integrated_sha_contains_candidate": true,
+    "verified_integration_head": "5beb0d51e8f0dcfbf49cb274d8230545eb53e2f7",
+    "integration_head_drift": false,
+    "base_sha": "34058d97d0703f8f51a086f2d574129bc94990ab",
+    "parent_shas": [
+      "d4140a478c3dee91ecf240049758129307f61dcf"
+    ],
+    "fast_forwarded": true,
+    "merge_commit": false,
+    "merge_strategy": "fast-forward",
+    "merge_clean": true,
+    "branch": "integration",
+    "worktree": "/home/tim/gigglebyte/sentinel-stream-wt/integration",
+    "review_verdict": "approve",
+    "review_record": "coordination/evidence/W06/FIX_REVIEW.json",
+    "blocking_findings": [],
+    "pytest_exit_codes": {
+      "siem_analyst_api_readiness": 0,
+      "ingestion_dataset_features_tgn_evaluation": 0,
+      "durable": 0
+    },
+    "siem_analyst_api_readiness_summary": "22 passed, 2 warnings in 2.67s",
+    "companion_test_summary": "48 passed, 1 warning in 2.05s",
+    "durable_test_summary": "23 passed in 2.78s",
+    "npm_build_exit_code": 0,
+    "npm_build_tracked_files_changed": false,
+    "package_lock_committed": false,
+    "containers_removed": true,
+    "volumes_removed": true,
+    "network_removed": true,
+    "compose_project": "w06-integration",
+    "ports_bound_during_tests": [
+      "127.0.0.1:16379",
+      "127.0.0.1:15432"
+    ],
+    "ports_not_published": [
+      6379,
+      8000,
+      3000,
+      8443
+    ],
+    "w01_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "readiness/demo-compatibility only",
+      "integrated_sha": "b198b5dabe3562adf5b460d04c63253343062d2a"
+    },
+    "w02_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "fixture qualification only",
+      "integrated_sha": "8d2835dadc3a96109f0919303df5465343178d35",
+      "quality_gate": "open"
+    },
+    "w03_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "passive-ingestion fixture scope only",
+      "integrated_sha": "ab8183d92840021e2747c6ca369d786887661bb3"
+    },
+    "w04_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "durable-fixture scope only",
+      "integrated_sha": "85783553da3d228d2cb98498974180b661368a1a",
+      "retention_duration": "unagreed",
+      "recovery_point_objective": "unagreed",
+      "recovery_time_objective": "unagreed",
+      "capacity_loss_gate": "open"
+    },
+    "w05_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "analyst-API fixture scope only",
+      "integrated_sha": "34058d97d0703f8f51a086f2d574129bc94990ab"
+    },
+    "w07_acceptance_preserved": {
+      "state": "accepted",
+      "acceptance_scope": "local deploy/CI scope only",
+      "integrated_sha": "dd865b6564038cd08975e9a33361d5bc5300e445",
+      "hosted_ci_acceptance": "open",
+      "hosted_execution": "unverified"
+    },
+    "w08_marked_by_this_worker": false,
+    "w08_dispatched": false,
+    "w08_eligible_for_coordinator": true,
+    "primary_checkout_branch": "main",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_check": "git rev-parse origin/main and git rev-parse HEAD on the primary checkout; this pass did not fetch and did not push",
+    "evidence": "coordination/evidence/W06/INTEGRATION.json",
+    "pushed": false,
+    "pull_request_opened": false,
+    "force_push": false,
+    "ledger_committed": false,
+    "github_written": false,
+    "actions_retriggered": false,
+    "other_branches_merged": [],
+    "other_branches_touched": false,
+    "w06_branch_reset": false
+  },
+  "w08_qualification": {
+    "recorded_at": "2026-12-08T20:43:07+0100",
+    "state": "measured",
+    "gates_passed": [],
+    "measured_candidate_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+    "record_sha": "78a6fd5eea79c0ff02f03ad94c881bc09dfed44c",
+    "record_branch": "w08-qualification",
+    "record_parent_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+    "src_changed": false,
+    "integration_moved": false,
+    "integration_sha": "141253a481b09b12025499ff2ff98fef8489e2e2",
+    "primary_checkout_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "origin_main_sha": "5b97c8fb06cd4a78e66408d7c036a0fd72935783",
+    "pushed": false,
+    "pull_request_opened": false,
+    "actions_retriggered": false,
+    "hosted_execution": "unverified",
+    "claimed_hosted_green": false,
+    "pilot_authorization": "missing",
+    "production_promotion": "not authorized",
+    "w09_dispatched": false,
+    "w09_eligible": false,
+    "scorecard": "docs/release/SCORECARD.md",
+    "measurement_evidence": "coordination/evidence/W08/QUALIFICATION.json",
+    "workflow_evidence": "coordination/evidence/W08/LOCAL_WORKFLOW.json",
+    "decision_brief": "coordination/evidence/DECISION_BRIEF.md",
+    "inference_p95_ms": 0.843,
+    "inference_burst_p95_ms": 1.06,
+    "end_to_end_p95_ms": 3.719,
+    "queue_lag_p95_ms": 3.362,
+    "latency_gate": "open",
+    "flow_replay_counts": [1, 1, 1, 1],
+    "flow_replay_unexplained_loss": 0,
+    "overload_counts": [3, 1, 1, 1],
+    "overload_delta_records": 2,
+    "capacity_gate": "open",
+    "restore_data_loss_rows": 0,
+    "restore_recovery_time_seconds": 0.037552,
+    "recovery_meets_proposal": false,
+    "recovery_agreement": "open",
+    "recall": "insufficient evidence",
+    "precision": "insufficient evidence",
+    "false_positive_rate": "insufficient evidence",
+    "availability": "insufficient evidence",
+    "local_python": "3.12.12",
+    "black_exit": 1,
+    "flake8_exit": 1,
+    "mypy_exit": 1,
+    "pytest_exit": 0,
+    "pytest_summary": "99 passed, 2 warnings in 9.37s"
+  },
+  "development_fold_campaign": {
+    "recorded_at": "2026-12-12T22:25:00+0100",
+    "draft_pr": "https://github.com/RealTimElito/sentinel-stream/pull/8",
+    "head": "0eafd7669800dedc9628eecb635ddb90621607ac",
+    "merged": false,
+    "ci_url": "https://github.com/RealTimElito/sentinel-stream/actions/runs/49027889268",
+    "ci_conclusion": "success",
+    "holdout_scored": false,
+    "validation_sha256": "0d4ce12f8de1bfca4dd403c3b7c0f8386f5dd39ecd1121a546d3de6fba194a0d",
+    "development_rows": 1911322,
+    "development_prevalence": 0.14047083641584202,
+    "deployable_models": [],
+    "scorecard_gates_met": false,
+    "tgn_retrained": false
+  }
 }
