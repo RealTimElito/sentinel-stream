@@ -25,6 +25,8 @@ The publisher page is `https://www.unb.ca/cic/datasets/ddos-2019.html`. It calls
 
 The page permits research use when the use cites the CICDDoS2019 dataset and the related paper. That citation condition leaves the length fact unresolved. The registration form at `http://cicresearch.ca/CICDataset/CICDDoS2019/` was not submitted. This repository does not vendor the bytes.
 
+`docs/research/CICDDOS2019_DOCUMENTATION_CHECK.md` records a public-documentation check made on 2026-12-21. The paper is closed access, and no page read there states the capture tool, the snaplen, or that `orig_len` holds the on-wire length. CIC-DDoS2019 does not move to an acquisition decision. That note names the two routes that could close the length gate: a publisher statement, or an approved header-only inspection. Neither has started.
+
 ## IoT-23
 
 IoT-23 remains blocked by the per-capture README versus the FAQ.
