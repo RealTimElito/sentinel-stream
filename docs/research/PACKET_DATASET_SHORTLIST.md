@@ -46,7 +46,7 @@ Pages: `https://www.unb.ca/cic/datasets/ddos-2019.html`. The download URL on tha
 
 License. The dataset page says the dataset may be redistributed, republished, and mirrored in any form if the use cites the CICDDoS2019 dataset and the related paper. There is no SPDX identifier. Research use is permitted under that citation condition. This repository does not vendor the bytes.
 
-Length. The page calls the pcaps raw captured files and says a new feature extractor may use them. It does not state a snaplen, and it does not state that the pcap original-length field holds the pre-capture on-wire length. **UNRESOLVED.** The CICFlowMeter-V3 CSV is a different artifact. Its length columns are not on-wire length.
+Length. The page calls the pcaps raw captured files and says a new feature extractor may use them. It does not state a snaplen, and it does not state that the pcap original-length field holds the pre-capture on-wire length. **UNRESOLVED.** The CICFlowMeter-V3 CSV is a different artifact. Its length columns are not on-wire length. The 2026-12-21 check in `docs/research/CICDDOS2019_DOCUMENTATION_CHECK.md` read the paper metadata, the CICFlowMeter pages, and the mirrors. Capture tool, snaplen, original length, and pcap versus pcapng stay **UNRESOLVED.**
 
 Time and headers. Attack clocks are printed as hour ranges on a first day and a second day, without a timezone and without a year. Packet timestamp resolution, microsecond versus nanosecond pcap magic, and which headers were stored are **UNRESOLVED.**
 
