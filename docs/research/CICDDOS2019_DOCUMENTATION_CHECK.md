@@ -63,7 +63,7 @@ CIC-DDoS2019 stays pursuit rank 1 and does not move to an acquisition decision o
 
 Two routes can close the length gate. Each needs its own approval before it starts.
 
-1. A publisher statement. A short question to CIC asking for the capture tool, the snaplen, and whether `orig_len` equals the on-wire frame length. Drafted, unsent, in `docs/research/CICDDOS2019_CLARIFICATION_REQUEST.md`.
+1. A publisher statement. A short question to CIC asking for the capture tool, the snaplen, and whether `orig_len` equals the on-wire frame length. Sent on 2026-12-22, reply pending; the sent text is in `docs/research/CICDDOS2019_CLARIFICATION_REQUEST.md`.
 2. A bounded header inspection. Read only the pcap global header and a sample of record headers, and record `snaplen`, link type, magic, and the count of records with `caplen < orig_len`. Behind the registration form, this likely means fetching at least one whole archive. That is a dataset download and is not approved.
 
 Until one of those is recorded in a new qualification note, `can_emit_contract` stays false for CIC-DDoS2019, and `production_ready` stays false.

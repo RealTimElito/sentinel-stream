@@ -1,17 +1,19 @@
 # Request for clarification: CIC-DDoS2019 packet captures
 
-Unsent draft, 21 December 2026. This letter has not been sent.
+Drafted 21 December 2026. Sent on 2026-12-22 (reported by the user at 21:38 +0100; exact send time not recorded) through One.com webmail. Reply pending. No CIC-DDoS2019 byte is fetched until a reply is recorded in a new qualification note.
 
-Canadian Institute for Cybersecurity, University of New Brunswick  
-cic@unb.ca
+From: Tim Eriksson <tim@gigglebyte.se>  
+To: Canadian Institute for Cybersecurity, University of New Brunswick, cic@unb.ca  
+Cc: none  
+Subject: CIC-DDoS2019 pcaps: capture settings, packet lengths, and label times
 
 Source of the address: https://www.unb.ca/cic/about/contact.html, which lists "Email: cic@unb.ca" under "Contact us". The CIC-DDoS2019 dataset page, https://www.unb.ca/cic/datasets/ddos-2019.html, links to that contact page.
 
-Subject: CIC-DDoS2019 pcaps: capture settings, packet lengths, and label times
+Body as sent:
 
 Hello,
 
-I am preparing a non-commercial research evaluation of passive network detection that may use the CIC-DDoS2019 packet captures. I have read the dataset page, https://www.unb.ca/cic/datasets/ddos-2019.html. I have not registered or downloaded the dataset. Any copy would be kept locally, and any use would cite the CICDDoS2019 dataset and the related paper, as the page asks.
+I am preparing an independent research evaluation of passive network detection that may use the CIC-DDoS2019 packet captures. I have read the dataset page, https://www.unb.ca/cic/datasets/ddos-2019.html. I have not registered or downloaded the dataset. Any copy would be kept locally, and any use would cite the CICDDoS2019 dataset and the related paper, as the page asks.
 
 The method needs the original on-wire length of every packet and complete Ethernet, IPv4, and TCP or UDP headers. Truncated packets are acceptable only if each record still holds the original length. The dataset page does not state the capture settings, so I would be grateful for answers to these questions.
 
@@ -35,6 +37,6 @@ The method needs the original on-wire length of every packet and complete Ethern
 
 Thank you.
 
-[Name]  
-[Affiliation]  
-[Contact]
+Tim Eriksson  
+Independent researcher, GiggleByte AB  
+tim@gigglebyte.se

@@ -33,7 +33,7 @@ IoT-23 remains blocked by the per-capture README versus the FAQ.
 
 The Stratosphere Datasets FAQ, `https://www.stratosphereips.org/datasets-faq`, says a citation is enough and that permission is not required. The MCFP index states that the licence is CC-BY and links `https://creativecommons.org/licenses/by/2.0/`. The capture README for CTU-IoT-Malware-Capture-34-1, and the same sentence on CTU-IoT-Malware-Capture-1-1, says authorization from the Stratosphere Lab is required to use the files. Those statements disagree. Research use is not recorded as permitted while the authorization sentence stands. Snaplen versus original length is also unresolved on the pages that were read. The authorization conflict is sufficient to keep a local copy closed.
 
-The unsent letter is `docs/research/IOT23_CLARIFICATION_REQUEST.md`. It has not been sent. This note does not send it. A later reply would still have to be recorded in a new qualification note before any byte is fetched. The shortlist places IoT-23 at pursuit rank 14. The 2026-12-15 eligibility list still names the same pcaps as its strongest later candidate, and that older rank stays closed for the same authorization sentence.
+The letter is `docs/research/IOT23_CLARIFICATION_REQUEST.md`. It was sent on 2026-12-22, after this note was written. The reply is pending. A later reply would still have to be recorded in a new qualification note before any byte is fetched. The shortlist places IoT-23 at pursuit rank 14. The 2026-12-15 eligibility list still names the same pcaps as its strongest later candidate, and that older rank stays closed for the same authorization sentence.
 
 ## What stays closed
 
