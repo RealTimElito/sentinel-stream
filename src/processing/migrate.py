@@ -14,6 +14,27 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 """
 
 
+def missing_migrations(dsn: str, directory: str | Path) -> list[str]:
+    """Return ``*.sql`` filenames that are not recorded in ``schema_migrations``.
+
+    Reads the catalog only. Does not create ``schema_migrations`` and does
+    not apply SQL. An absent table means every file in ``directory`` is missing.
+    """
+    required = [path.name for path in sorted(Path(directory).glob("*.sql"))]
+    with psycopg.connect(dsn, autocommit=True, connect_timeout=5) as conn:
+        found = conn.execute("""
+            SELECT 1
+            FROM information_schema.tables
+            WHERE table_schema = 'public' AND table_name = 'schema_migrations'
+            """).fetchone()
+        if found is None:
+            return required
+        recorded = {
+            str(row[0]) for row in conn.execute("SELECT version FROM schema_migrations").fetchall()
+        }
+    return [name for name in required if name not in recorded]
+
+
 def apply_migrations(dsn: str, directory: str | Path) -> list[str]:
     """Apply unapplied ``*.sql`` files in filename order.
 
